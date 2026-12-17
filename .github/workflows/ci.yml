@@ -1,0 +1,81 @@
+# Checks every pull request and every push to master. On master, once the checks
+# pass, tags and publishes any version in CHANGELOG.md that has no tag yet.
+# Rules: docs/release-standard.md.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Never cancel master: it may be publishing a release.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Version and changelog
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: python3 scripts/release.py check "$BASE"
+      - name: API version matches the app version
+        run: |
+          app=$(node -p "require('./package.json').version")
+          api=$(sed -n 's/^  version: *//p' lib/api-spec/openapi.yaml | head -n 1 | tr -d "\"'")
+          if [ "$app" != "$api" ]; then
+            echo "package.json is $app but lib/api-spec/openapi.yaml is $api. Keep them the same."
+            exit 1
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10
+      - run: pnpm install --frozen-lockfile
+      - name: Type check
+        run: pnpm run typecheck
+      # Only what goes live: the API and the frontend. The design mockups
+      # package is not deployed and is not built here.
+      - name: Build the API
+        run: pnpm --filter @workspace/api-server run build
+      - name: Build the frontend
+        run: pnpm --filter @workspace/aiwatch run build
+
+  release:
+    name: Release
+    needs: checks
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tag and publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/release.py pending > pending.txt
+          while read -r version commit; do
+            python3 scripts/release.py notes "$version" > notes.md
+            gh release create "v$version" --target "$commit" \
+              --title "Version $version" --notes-file notes.md --latest < /dev/null
+          done < pending.txt
