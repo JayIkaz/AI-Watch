@@ -21,7 +21,8 @@ lib/
   ingestion/               Vendor and news ingestion (RSS and API sources)
   integrations-anthropic-ai/  Claude client used for classification and summaries
 scripts/                   Seed, ingest and backfill scripts
-.github/workflows/         Scheduled ingestion and logo backfill
+.github/workflows/         Checks and releases (ci.yml), scheduled ingestion, logo backfill
+docs/                      Release standard and open items
 ```
 
 ## Stack
@@ -126,7 +127,7 @@ The frontend and the API are deployed as separate Vercel projects from the same 
 
 ## Contributing
 
-Open a pull request against `master`. Run `pnpm run typecheck` first.
+Open a pull request against `master`. Run `pnpm run typecheck` first. Versions, the changelog, checks and releases follow [`docs/release-standard.md`](docs/release-standard.md). What each version changed is in [`CHANGELOG.md`](CHANGELOG.md). Known gaps are in [`docs/open-items.md`](docs/open-items.md).
 
 ## Licence
 
