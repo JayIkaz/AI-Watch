@@ -1,137 +1,137 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aukizan.com/</loc>
+    <loc>https://www.aukizan.com/</loc>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/daily-brief</loc>
+    <loc>https://www.aukizan.com/daily-brief</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/pricing</loc>
+    <loc>https://www.aukizan.com/pricing</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/model-releases</loc>
+    <loc>https://www.aukizan.com/model-releases</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/api-changes</loc>
+    <loc>https://www.aukizan.com/api-changes</loc>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/regulation</loc>
+    <loc>https://www.aukizan.com/regulation</loc>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors</loc>
+    <loc>https://www.aukizan.com/vendors</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/categories</loc>
+    <loc>https://www.aukizan.com/categories</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/news</loc>
+    <loc>https://www.aukizan.com/news</loc>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/anthropic</loc>
+    <loc>https://www.aukizan.com/vendors/anthropic</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/openai</loc>
+    <loc>https://www.aukizan.com/vendors/openai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/google-deepmind</loc>
+    <loc>https://www.aukizan.com/vendors/google-deepmind</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/meta-ai</loc>
+    <loc>https://www.aukizan.com/vendors/meta-ai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/mistral</loc>
+    <loc>https://www.aukizan.com/vendors/mistral</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/deepseek</loc>
+    <loc>https://www.aukizan.com/vendors/deepseek</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/replit</loc>
+    <loc>https://www.aukizan.com/vendors/replit</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/xai</loc>
+    <loc>https://www.aukizan.com/vendors/xai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/perplexity</loc>
+    <loc>https://www.aukizan.com/vendors/perplexity</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/aws-bedrock</loc>
+    <loc>https://www.aukizan.com/vendors/aws-bedrock</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/azure-ai</loc>
+    <loc>https://www.aukizan.com/vendors/azure-ai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/cohere</loc>
+    <loc>https://www.aukizan.com/vendors/cohere</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/cursor</loc>
+    <loc>https://www.aukizan.com/vendors/cursor</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/github-copilot</loc>
+    <loc>https://www.aukizan.com/vendors/github-copilot</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/groq</loc>
+    <loc>https://www.aukizan.com/vendors/groq</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/huggingface</loc>
+    <loc>https://www.aukizan.com/vendors/huggingface</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/replicate</loc>
+    <loc>https://www.aukizan.com/vendors/replicate</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aukizan.com/vendors/together-ai</loc>
+    <loc>https://www.aukizan.com/vendors/together-ai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
