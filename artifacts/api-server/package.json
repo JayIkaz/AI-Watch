@@ -19,8 +19,8 @@
     "express": "^5",
     "express-rate-limit": "^7",
     "jose": "^6",
-    "pino": "^9",
-    "pino-http": "^10",
+    "pino": "^10",
+    "pino-http": "^11",
     "zod": "catalog:"
   },
   "devDependencies": {
