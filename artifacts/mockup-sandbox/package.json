@@ -60,7 +60,7 @@
     "react-day-picker": "^9.11.1",
     "react-dom": "catalog:",
     "react-hook-form": "^7.93.0",
-    "react-resizable-panels": "^2.1.9",
+    "react-resizable-panels": "^4.27.5",
     "sonner": "^2.0.8",
     "tailwind-merge": "catalog:",
     "tailwindcss": "catalog:",
