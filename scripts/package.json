@@ -15,7 +15,7 @@
     "@workspace/db": "workspace:*",
     "@workspace/ingestion": "workspace:*",
     "drizzle-orm": "catalog:",
-    "pg": "^8.20.0"
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/node": "catalog:",
