@@ -7,6 +7,13 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-20
+
+### Security
+- Zod updated from 3 to 4.6.6. This closes a memory exhaustion issue when
+  validating oversized collections. The API's validation and the account
+  settings form now run on Zod 4. Error responses from the API are unchanged.
+
 ## [1.0.1] - 2026-12-18
 
 ### Security
@@ -30,6 +37,7 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/JayIkaz/AI-Watch/releases/tag/v1.0.0
