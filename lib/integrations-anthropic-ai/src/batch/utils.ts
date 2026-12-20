@@ -113,13 +113,9 @@ export async function batchProcessWithSSE<T, R>(
           minTimeout,
           maxTimeout,
           factor: 2,
-          onFailedAttempt: (error) => {
-            if (!isRateLimitError(error)) {
-              throw new AbortError(
-                error instanceof Error ? error : new Error(String(error))
-              );
-            }
-          },
+          // Retry rate limits only. p-retry passes a context object, so the
+          // error to test is context.error.
+          shouldRetry: ({ error }) => isRateLimitError(error),
         }
       );
       results.push(result);
