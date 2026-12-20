@@ -7,6 +7,15 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-20
+
+### Fixed
+- The API was unavailable for about 35 minutes on 20 December after an update
+  to the Anthropic SDK: every request failed until the previous deployment was
+  restored. The API build now includes the tracing library the new SDK needs,
+  and the checks now load the built API, so this kind of failure is caught
+  before it reaches production.
+
 ## [1.0.2] - 2026-12-20
 
 ### Security
@@ -37,7 +46,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/JayIkaz/AI-Watch/releases/tag/v1.0.0

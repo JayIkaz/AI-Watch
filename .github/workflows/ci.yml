@@ -52,6 +52,14 @@ jobs:
       # package is not deployed and is not built here.
       - name: Build the API
         run: pnpm --filter @workspace/api-server run build
+      # Vercel loads dist/app.mjs. A dependency left external that the bundle
+      # cannot resolve passes type check and build but fails every request,
+      # so load the bundle the way Vercel does. The database URL is a dummy:
+      # loading must not need a connection.
+      - name: Load the API bundle
+        env:
+          DATABASE_URL: postgres://ci:ci@127.0.0.1:1/ci
+        run: node -e "import('./artifacts/api-server/dist/app.mjs').then(() => process.exit(0), (e) => { console.error(e); process.exit(1); })"
       - name: Build the frontend
         run: pnpm --filter @workspace/aiwatch run build
 
