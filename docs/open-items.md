@@ -27,10 +27,3 @@ ships. Last reviewed 2026-12-20.
   version and commit it is running (for example `/api/version`) and to include
   both in error logs. Not built yet.
 
-## Tidy-up
-- **Replit leftovers.** `replit.md`, `.replit`, `.replitignore` and
-  `scripts/post-merge.sh` describe the old Replit set-up (Replit Auth,
-  `db push` after every merge).
-- **`db push` in the README.** Getting started tells people to push the schema.
-  Migrations in `lib/db/drizzle/` include hand-written RLS policies, which a
-  push can remove.
