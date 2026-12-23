@@ -47,7 +47,9 @@ pnpm run typecheck
 Copy the environment variables below into your shell or an `.env` file, then:
 
 ```bash
-# Push the database schema
+# Push the database schema (only for a brand-new, empty local database --
+# migrations in lib/db/drizzle/ include hand-written RLS policies that a
+# push can remove from a database that already has them)
 pnpm --filter @workspace/db run push
 
 # Seed vendors, categories and sample updates
