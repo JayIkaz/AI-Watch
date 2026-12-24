@@ -297,7 +297,7 @@ export function Layout({ children }: LayoutProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col md:flex-row text-foreground overflow-hidden">
+    <div className="min-h-screen flex flex-col md:flex-row text-foreground overflow-hidden">
 
       {/* ── Desktop sidebar (hidden on mobile) ─────────────────────────────── */}
       <aside className="hidden md:flex w-64 flex-shrink-0 border-r border-border bg-card flex-col z-20 h-screen sticky top-0">
@@ -345,7 +345,7 @@ export function Layout({ children }: LayoutProps) {
       </AnimatePresence>
 
       {/* ── Main content ────────────────────────────────────────────────────── */}
-      <main className="flex-1 relative overflow-y-auto h-screen bg-gradient-to-br from-background via-background to-secondary/20">
+      <main className="flex-1 relative overflow-y-auto h-screen bg-gradient-to-br from-transparent via-transparent to-secondary/20">
 
         {/* Top header bar */}
         <div className="sticky top-0 z-10 h-14 md:h-16 w-full bg-background border-b border-border flex items-center justify-between px-4 md:px-6">

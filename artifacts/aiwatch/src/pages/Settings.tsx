@@ -4,11 +4,12 @@ import { Layout } from "@/components/Layout";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Key, Save, AlertCircle, Trash2, Plus, Copy, Check, Sun, Moon, Monitor, AlignJustify, LayoutList, Zap } from "lucide-react";
+import { Key, Save, AlertCircle, Trash2, Plus, Copy, Check, Sun, Moon, Monitor, AlignJustify, LayoutList, Zap, Snowflake } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useFeedPrefs } from "@/contexts/FeedPrefsContext";
 import { cn } from "@/lib/utils";
+import { isSnowSeason } from "@/lib/snowSeason";
 
 const prefsSchema = z.object({
   digestFrequency: z.enum(["none", "daily", "weekly"]),
@@ -25,7 +26,7 @@ export default function Settings() {
   const [createdKey, setCreatedKey] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, snow, setSnow } = useTheme();
   const { density, setDensity, highImpactOnly, setHighImpactOnly } = useFeedPrefs();
 
   const { data: prefs, isLoading: prefsLoading } = useGetUserPreferences({});
@@ -131,6 +132,42 @@ export default function Settings() {
               ))}
             </div>
           </div>
+
+          {/* Snow: the setting is only shown while it has an effect */}
+          {isSnowSeason() && <div className="bg-card border border-border rounded-2xl p-6 md:p-8 shadow-lg">
+            <h2 className="text-lg font-display font-bold text-foreground mb-1">Backdrop</h2>
+            <p className="text-sm text-muted-foreground mb-6">Decoration shown behind every page.</p>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={snow}
+              onClick={() => setSnow(!snow)}
+              className={cn(
+                "flex w-full items-center gap-4 p-4 rounded-xl border text-left transition-all",
+                snow ? "border-primary/40 bg-primary/5" : "border-border bg-background hover:border-border/80"
+              )}
+            >
+              <span className={cn(
+                "w-10 h-10 rounded-xl flex items-center justify-center shrink-0",
+                snow ? "bg-primary/20" : "bg-secondary"
+              )}>
+                <Snowflake className={cn("w-5 h-5", snow ? "text-primary" : "text-muted-foreground")} />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className={cn("block text-sm font-medium", snow ? "text-primary" : "text-foreground")}>Falling snow</span>
+                <span className="block text-xs text-muted-foreground mt-0.5">Always off when your device is set to reduce motion</span>
+              </span>
+              <span className={cn(
+                "relative w-11 h-6 rounded-full transition-colors shrink-0",
+                snow ? "bg-primary" : "bg-secondary border border-border"
+              )}>
+                <span className={cn(
+                  "absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-all",
+                  snow ? "left-[22px]" : "left-0.5"
+                )} />
+              </span>
+            </button>
+          </div>}
 
           {/* Feed Density */}
           <div className="bg-card border border-border rounded-2xl p-6 md:p-8 shadow-lg">
