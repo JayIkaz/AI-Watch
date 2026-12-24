@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { SantaHat } from "./SantaHat";
 
 const NAME = "Aukizan";
 const TAGLINE = "AI signal, ranked by credibility";
@@ -46,10 +47,8 @@ export function AnimatedBrand() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: intro ? 0.2 : 0, duration: 0.4, ease: "easeOut" }}
         >
-          <motion.img
-            src={`${import.meta.env.BASE_URL}images/logo.png`}
-            alt="Aukizan"
-            className="w-6 h-6 object-contain"
+          <motion.div
+            className="relative w-6 h-6"
             style={{ transformOrigin: "50% 90%" }}
             animate={reduce ? undefined : { rotate: [0, -10, 8, -4, 0] }}
             transition={{
@@ -64,7 +63,14 @@ export function AnimatedBrand() {
                 ? undefined
                 : { rotate: -12, scale: 1.08, transition: { duration: 0.25, repeat: 0, delay: 0 } }
             }
-          />
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}images/logo.png`}
+              alt="Aukizan"
+              className="w-full h-full object-contain"
+            />
+            <SantaHat />
+          </motion.div>
         </motion.div>
       </motion.div>
 

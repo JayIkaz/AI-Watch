@@ -7,6 +7,17 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-24
+
+### Added
+- The Aukizan owl wears a Santa hat from 1 December to 6 January each year, in
+  the sidebar, the phone header and on the login page.
+
+### Changed
+- The "Falling snow" switch under Settings, Appearance is now "Festive
+  decorations" and controls both the snow and the hat. Anyone who had turned
+  the snow off keeps both off.
+
 ## [1.1.0] - 2026-12-24
 
 ### Added
@@ -53,7 +64,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.1...v1.0.2

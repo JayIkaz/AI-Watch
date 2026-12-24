@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useTheme } from "@/contexts/ThemeContext";
-import { isSnowSeason } from "@/lib/snowSeason";
+import { isFestiveSeason } from "@/lib/festiveSeason";
 
 interface Flake {
   x: number;
@@ -59,9 +59,9 @@ function createSprite(colour: string): HTMLCanvasElement {
  * all content, so page wrappers must not paint an opaque background.
  */
 export function SnowBackdrop() {
-  const { snow } = useTheme();
+  const { festive } = useTheme();
   const reduceMotion = useReducedMotion();
-  return snow && !reduceMotion && isSnowSeason() ? <SnowCanvas /> : null;
+  return festive && !reduceMotion && isFestiveSeason() ? <SnowCanvas /> : null;
 }
 
 function SnowCanvas() {
