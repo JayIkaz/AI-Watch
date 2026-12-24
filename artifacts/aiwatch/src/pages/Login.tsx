@@ -1,4 +1,5 @@
 import { ShieldAlert } from "lucide-react";
+import { SantaHat } from "@/components/SantaHat";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function Login() {
@@ -21,11 +22,14 @@ export default function Login() {
           
           <div className="flex flex-col items-center text-center mb-10">
             <div className="relative flex items-center justify-center w-20 h-20 rounded-2xl bg-primary/10 border border-primary/30 mb-6">
-              <img 
-                src={`${import.meta.env.BASE_URL}images/logo.png`} 
-                alt="Aukizan Logo" 
-                className="w-12 h-12 object-contain"
-              />
+              <div className="relative w-12 h-12">
+                <img
+                  src={`${import.meta.env.BASE_URL}images/logo.png`}
+                  alt="Aukizan Logo"
+                  className="w-full h-full object-contain"
+                />
+                <SantaHat />
+              </div>
             </div>
             <h1 className="text-3xl font-display font-bold text-white tracking-tight mb-2">
               Aukizan

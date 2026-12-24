@@ -22,6 +22,7 @@ import { NotificationBell } from "./NotificationPanel";
 import { OfflineBanner } from "./OfflineBanner";
 import { NewsTicker } from "./NewsTicker";
 import { AnimatedBrand } from "./AnimatedBrand";
+import { SantaHat } from "./SantaHat";
 import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -353,11 +354,14 @@ export function Layout({ children }: LayoutProps) {
           {/* Mobile: logo + name on the left */}
           <div className="flex items-center gap-2 md:hidden">
             <div className="w-7 h-7 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-              <img
-                src={`${import.meta.env.BASE_URL}images/logo.png`}
-                alt="Aukizan"
-                className="w-4 h-4 object-contain"
-              />
+              <div className="relative w-4 h-4">
+                <img
+                  src={`${import.meta.env.BASE_URL}images/logo.png`}
+                  alt="Aukizan"
+                  className="w-full h-full object-contain"
+                />
+                <SantaHat />
+              </div>
             </div>
             <span className="font-display font-bold text-base tracking-tight text-foreground">Aukizan</span>
           </div>

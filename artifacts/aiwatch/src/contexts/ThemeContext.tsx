@@ -6,16 +6,16 @@ interface ThemeContextValue {
   theme: Theme;
   setTheme: (t: Theme) => void;
   resolvedTheme: "dark" | "light";
-  snow: boolean;
-  setSnow: (on: boolean) => void;
+  festive: boolean;
+  setFestive: (on: boolean) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: "light",
   setTheme: () => {},
   resolvedTheme: "light",
-  snow: true,
-  setSnow: () => {},
+  festive: true,
+  setFestive: () => {},
 });
 
 function getSystemTheme(): "dark" | "light" {
@@ -27,7 +27,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return (localStorage.getItem("aiwatch-theme") as Theme) ?? "light";
   });
 
-  const [snow, setSnowState] = useState(() => localStorage.getItem("aiwatch-snow") !== "off");
+  const [festive, setFestiveState] = useState(() => localStorage.getItem("aiwatch-snow") !== "off");
 
   const resolvedTheme: "dark" | "light" = theme === "system" ? getSystemTheme() : theme;
 
@@ -53,13 +53,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setThemeState(t);
   };
 
-  const setSnow = (on: boolean) => {
+  const setFestive = (on: boolean) => {
     localStorage.setItem("aiwatch-snow", on ? "on" : "off");
-    setSnowState(on);
+    setFestiveState(on);
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme, snow, setSnow }}>
+    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme, festive, setFestive }}>
       {children}
     </ThemeContext.Provider>
   );
