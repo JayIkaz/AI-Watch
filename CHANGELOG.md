@@ -7,6 +7,13 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
+### Added
+- Snow falls behind every page from 1 December to 6 January each year, in both
+  the light and dark themes. It can be turned off under Settings, Appearance,
+  and stays off on devices set to reduce motion.
+
 ## [1.0.3] - 2026-12-20
 
 ### Fixed
@@ -46,7 +53,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.0...v1.0.1

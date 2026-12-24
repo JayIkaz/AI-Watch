@@ -5,9 +5,9 @@ export default function Login() {
   const { signIn } = useAuth();
 
   return (
-    <div className="min-h-screen w-full relative flex items-center justify-center bg-background overflow-hidden selection:bg-primary/30">
-      {/* Background Image & Overlay */}
-      <div className="absolute inset-0 z-0">
+    <div className="min-h-screen w-full relative flex items-center justify-center overflow-hidden selection:bg-primary/30">
+      {/* Background Image & Overlay, behind the snow */}
+      <div className="absolute inset-0 -z-20">
         <img 
           src={`${import.meta.env.BASE_URL}images/login-bg.png`} 
           alt="Dashboard Background" 
