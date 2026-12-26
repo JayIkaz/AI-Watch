@@ -4,7 +4,7 @@ import { anthropic } from "@workspace/integrations-anthropic-ai";
 import crypto from "crypto";
 import { fetchFeedItems } from "./rss";
 import { fetchListingItems } from "./listing";
-import { getSource, teaser, MIN_SUMMARY_CHARS } from "./article";
+import { getSource, MIN_SUMMARY_CHARS } from "./article";
 
 function ruleBasedClassify(title: string, content: string, sourceUrl: string): {
   categorySlug: string;
@@ -149,14 +149,14 @@ async function runIngestionForSource(sourceId: number, vendorId: number): Promis
 
         if (existing) continue;
 
-        const { title, text: sourceText } = await getSource(item);
+        const { title, text: sourceText, teaser } = await getSource(item);
         const classified = await classifyAndSummarizeWithFallback(title, sourceText, item.sourceUrl);
         const { categorySlug, confidence, highImpact } = classified;
 
         // With too little text the model fills the gaps, so show the vendor's own
         // words instead (or nothing: the card hides an empty summary).
         const enoughText = sourceText.length >= MIN_SUMMARY_CHARS;
-        const summary = enoughText ? classified.summary : teaser(item.content);
+        const summary = enoughText ? classified.summary : teaser;
         const whyItMatters = enoughText && highImpact ? classified.whyItMatters : null;
 
         let [category] = await db
