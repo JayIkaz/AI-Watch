@@ -485,13 +485,7 @@ function NewsScanStatus({ onTrigger, isPending }: { onTrigger: () => void; isPen
   const lastRunAt = status?.lastRunAt ? new Date(status.lastRunAt) : null;
   const totalItems = status?.totalItems ?? 0;
 
-  // Mock derived stats
-  const newItems = Math.min(18, Math.floor(totalItems * 0.06));
-  const highInterestCount = Math.ceil(newItems * 0.22);
-  const lowConfidenceCount = Math.ceil(newItems * 0.39);
-  const nextScanMins = lastRunAt
-    ? Math.max(0, 15 - Math.floor((Date.now() - lastRunAt.getTime()) / 60000))
-    : 14;
+  const recent = status?.last24Hours;
 
   return (
     <div className="bg-card border border-border rounded-2xl p-4 shadow-lg">
@@ -523,29 +517,27 @@ function NewsScanStatus({ onTrigger, isPending }: { onTrigger: () => void; isPen
             <span className="text-foreground/70">{formatDistanceToNow(lastRunAt, { addSuffix: true })}</span>
           </div>
         )}
-        <div className="flex justify-between">
-          <span className="text-muted-foreground">Sources scanned</span>
-          <span className="text-foreground/70">43</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="text-muted-foreground">New items found</span>
-          <span className="text-foreground/70">{newItems}</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="text-muted-foreground">Flagged high interest</span>
-          <span className="text-amber font-medium">{highInterestCount}</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="text-muted-foreground">Unverified / Chatter</span>
-          <span className="text-raspberry/80">{lowConfidenceCount}</span>
-        </div>
-        {!isRunning && (
+        {status?.activeSources !== undefined && (
           <div className="flex justify-between">
-            <span className="text-muted-foreground">Next scan</span>
-            <span className="text-foreground/70">
-              {nextScanMins <= 0 ? "Any moment…" : `in ${nextScanMins} min${nextScanMins === 1 ? "" : "s"}`}
-            </span>
+            <span className="text-muted-foreground">Sources</span>
+            <span className="text-foreground/70">{status.activeSources}</span>
           </div>
+        )}
+        {recent && (
+          <>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Added in last 24 hours</span>
+              <span className="text-foreground/70">{recent.added}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">High interest</span>
+              <span className="text-amber font-medium">{recent.highInterest}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Unverified / Chatter</span>
+              <span className="text-raspberry/80">{recent.lowConfidence}</span>
+            </div>
+          </>
         )}
         <div className="flex justify-between border-t border-border/40 pt-1.5 mt-1">
           <span className="text-muted-foreground">Total in database</span>

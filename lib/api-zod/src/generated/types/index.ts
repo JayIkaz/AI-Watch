@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.0.2
+ * OpenAPI spec version: 1.5.0
  */
 
 export * from './apiKeyCreated';
@@ -39,6 +39,7 @@ export * from './newsCredibility';
 export * from './newsItem';
 export * from './newsItemSourceType';
 export * from './newsStatus';
+export * from './newsStatusLast24Hours';
 export * from './regulationItem';
 export * from './regulationType';
 export * from './regulationUrgency';
