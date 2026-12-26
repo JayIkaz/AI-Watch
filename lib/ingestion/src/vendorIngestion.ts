@@ -5,6 +5,7 @@ import crypto from "crypto";
 import { fetchFeedItems } from "./rss";
 import { fetchListingItems } from "./listing";
 import { getSource, MIN_SUMMARY_CHARS } from "./article";
+import { isVendorPostOnTopic } from "./topic";
 
 function ruleBasedClassify(title: string, content: string, sourceUrl: string): {
   categorySlug: string;
@@ -124,7 +125,7 @@ async function classifyAndSummarizeWithFallback(title: string, content: string, 
   }
 }
 
-async function runIngestionForSource(sourceId: number, vendorId: number): Promise<{ created: number; errors: number }> {
+async function runIngestionForSource(sourceId: number, vendorId: number, vendorSlug: string): Promise<{ created: number; errors: number }> {
   const [source] = await db.select().from(ingestionSourcesTable).where(eq(ingestionSourcesTable.id, sourceId));
   if (!source) return { created: 0, errors: 0 };
 
@@ -137,6 +138,8 @@ async function runIngestionForSource(sourceId: number, vendorId: number): Promis
 
     for (const item of items) {
       try {
+        if (!isVendorPostOnTopic(vendorSlug, item.title)) continue;
+
         const hash = crypto
           .createHash("sha256")
           .update(`${vendorId}:${item.sourceUrl}`)
@@ -229,6 +232,7 @@ export async function runFullIngestion(vendorSlugs?: string[]): Promise<{ proces
       .select({
         source: ingestionSourcesTable,
         vendorId: ingestionSourcesTable.vendorId,
+        vendorSlug: vendorsTable.slug,
       })
       .from(ingestionSourcesTable)
       .leftJoin(vendorsTable, eq(ingestionSourcesTable.vendorId, vendorsTable.id))
@@ -243,8 +247,8 @@ export async function runFullIngestion(vendorSlugs?: string[]): Promise<{ proces
       sources = sources.filter((s) => allowedVendorIds.has(s.vendorId));
     }
 
-    for (const { source } of sources) {
-      const { created, errors } = await runIngestionForSource(source.id, source.vendorId);
+    for (const { source, vendorSlug } of sources) {
+      const { created, errors } = await runIngestionForSource(source.id, source.vendorId, vendorSlug ?? "");
       totalProcessed += created + errors;
       totalCreated += created;
       totalErrors += errors;
