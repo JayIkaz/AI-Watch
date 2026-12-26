@@ -3,12 +3,17 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.0.2
+ * OpenAPI spec version: 1.5.0
  */
+import type { NewsStatusLast24Hours } from './newsStatusLast24Hours';
 
 export interface NewsStatus {
   isRunning: boolean;
   /** @nullable */
   lastRunAt?: Date | null;
   totalItems: number;
+  /** News sources currently switched on */
+  activeSources?: number;
+  /** News items added in the last 24 hours */
+  last24Hours?: NewsStatusLast24Hours;
 }

@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
-import { db, newsItemsTable } from "@workspace/db";
-import { desc, eq, and, or, ilike, inArray, count, sql, SQL } from "drizzle-orm";
+import { db, newsItemsTable, newsSourcesTable } from "@workspace/db";
+import { desc, eq, and, or, ilike, inArray, count, max, sql, SQL } from "drizzle-orm";
 import { runNewsIngestion, withAdvisoryLock, isLockHeld, NEWS_INGESTION_LOCK_KEY } from "@workspace/ingestion";
 import { requireAdmin } from "../middlewares/requireAdmin";
 import { adminTriggerRateLimit } from "../middlewares/rateLimit";
@@ -69,7 +69,10 @@ router.get("/v1/news", async (req, res) => {
     const rows = await db.select()
       .from(newsItemsTable)
       .where(where)
-      .orderBy(desc(newsItemsTable.detectedAt))
+      // By publication date, so older stories from a newly added source do not
+      // appear as new. LEAST guards against a future date pinning a story to the
+      // top, and ignores a missing one. The id keeps paging stable on ties.
+      .orderBy(desc(sql`LEAST(${newsItemsTable.publishedAt}, ${newsItemsTable.detectedAt})`), desc(newsItemsTable.id))
       .limit(limit)
       .offset(offset);
 
@@ -94,17 +97,32 @@ router.post("/v1/news/trigger", requireAdmin, adminTriggerRateLimit, async (req,
 
 router.get("/v1/news/status", async (req, res) => {
   try {
-    const [lastItem] = await db.select({ detectedAt: newsItemsTable.detectedAt })
-      .from(newsItemsTable)
-      .orderBy(desc(newsItemsTable.detectedAt))
-      .limit(1);
+    const [sources] = await db
+      .select({ active: count(), lastRunAt: max(newsSourcesTable.lastCheckedAt) })
+      .from(newsSourcesTable)
+      .where(eq(newsSourcesTable.active, true));
 
-    const [{ total }] = await db.select({ total: count() }).from(newsItemsTable);
+    // detected_at is stored in UTC without a time zone.
+    const recent = sql`${newsItemsTable.detectedAt} > (now() AT TIME ZONE 'utc') - interval '24 hours'`;
+    const [items] = await db
+      .select({
+        total: count(),
+        added: sql<number>`count(*) FILTER (WHERE ${recent})`.mapWith(Number),
+        highInterest: sql<number>`count(*) FILTER (WHERE ${recent} AND ${newsItemsTable.highInterest})`.mapWith(Number),
+        lowConfidence: sql<number>`count(*) FILTER (WHERE ${recent} AND ${newsItemsTable.credibilityRating} IN ('unverified', 'gossip'))`.mapWith(Number),
+      })
+      .from(newsItemsTable);
 
     res.json({
       isRunning: await isLockHeld(NEWS_INGESTION_LOCK_KEY),
-      lastRunAt: lastItem?.detectedAt ?? null,
-      totalItems: total,
+      lastRunAt: sources.lastRunAt ?? null,
+      totalItems: items.total,
+      activeSources: sources.active,
+      last24Hours: {
+        added: items.added,
+        highInterest: items.highInterest,
+        lowConfidence: items.lowConfidence,
+      },
     });
   } catch (err) {
     req.log.error(err);

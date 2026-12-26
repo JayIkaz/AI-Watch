@@ -3,6 +3,7 @@ import { eq, inArray } from "drizzle-orm";
 import { anthropic } from "@workspace/integrations-anthropic-ai";
 import crypto from "crypto";
 import { fetchFeedItems } from "./rss";
+import { isOnTopic } from "./topic";
 import { teaser, MIN_SUMMARY_CHARS } from "./article";
 
 const KNOWN_AI_VENDORS = [
@@ -143,14 +144,6 @@ Respond with JSON only:
   };
 }
 
-function mentionsAI(title: string, content: string): boolean {
-  const combined = (title + " " + content).toLowerCase();
-  const aiTerms = ["ai", "artificial intelligence", "machine learning", "llm", "large language model",
-    "chatgpt", "claude", "gemini", "gpt", "llama", "neural", "openai", "anthropic", "deepmind",
-    "mistral", "deepseek", "model", "inference", "transformer", "generative"];
-  return aiTerms.some(term => combined.includes(term));
-}
-
 export async function runNewsIngestion(): Promise<{ processed: number; created: number; errors: number }> {
   let processed = 0;
   let created = 0;
@@ -163,7 +156,7 @@ export async function runNewsIngestion(): Promise<{ processed: number; created: 
       const items = await fetchFeedItems(source.url, { maxItems: 15 });
 
       for (const item of items) {
-        if (!mentionsAI(item.title, item.content)) continue;
+        if (!isOnTopic(source.sourceType, item.title, item.content)) continue;
 
         const hash = crypto.createHash("sha256").update(`news:${item.sourceUrl}`).digest("hex");
         const [existing] = await db.select({ id: newsItemsTable.id }).from(newsItemsTable)

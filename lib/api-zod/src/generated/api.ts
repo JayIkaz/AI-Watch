@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.4.0
+ * OpenAPI spec version: 1.5.0
  */
 import * as zod from 'zod';
 
@@ -409,7 +409,13 @@ export const TriggerNewsIngestionResponse = zod.object({
 export const GetNewsStatusResponse = zod.object({
   "isRunning": zod.boolean(),
   "lastRunAt": zod.date().nullish(),
-  "totalItems": zod.int()
+  "totalItems": zod.int(),
+  "activeSources": zod.int().optional().describe('News sources currently switched on'),
+  "last24Hours": zod.object({
+  "added": zod.int(),
+  "highInterest": zod.int(),
+  "lowConfidence": zod.int().describe('Rated unverified or gossip')
+}).optional().describe('News items added in the last 24 hours')
 })
 
 

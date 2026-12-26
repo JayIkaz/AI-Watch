@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.4.0
+ * OpenAPI spec version: 1.5.0
  */
 export interface AuthUser {
   id: string;
@@ -174,11 +174,25 @@ export interface ListRegulationsResponse {
   total: number;
 }
 
+/**
+ * News items added in the last 24 hours
+ */
+export type NewsStatusLast24Hours = {
+  added: number;
+  highInterest: number;
+  /** Rated unverified or gossip */
+  lowConfidence: number;
+};
+
 export interface NewsStatus {
   isRunning: boolean;
   /** @nullable */
   lastRunAt?: string | null;
   totalItems: number;
+  /** News sources currently switched on */
+  activeSources?: number;
+  /** News items added in the last 24 hours */
+  last24Hours?: NewsStatusLast24Hours;
 }
 
 export interface VendorCount {

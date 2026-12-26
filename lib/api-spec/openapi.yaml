@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Api
-  version: 1.4.0
+  version: 1.5.0
   description: AIWatch API - Unified AI update intelligence feed
 servers:
   - url: /api
@@ -775,6 +775,21 @@ components:
           nullable: true
         totalItems:
           type: integer
+        activeSources:
+          type: integer
+          description: News sources currently switched on
+        last24Hours:
+          type: object
+          description: News items added in the last 24 hours
+          properties:
+            added:
+              type: integer
+            highInterest:
+              type: integer
+            lowConfidence:
+              type: integer
+              description: Rated unverified or gossip
+          required: [added, highInterest, lowConfidence]
       required: [isRunning, totalItems]
 
     VendorCount:

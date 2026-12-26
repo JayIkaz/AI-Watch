@@ -7,6 +7,24 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-26
+
+### Added
+- The News Scan panel shows real figures: sources switched on, and items added,
+  high interest and unverified in the last 24 hours. The public API returns the
+  same figures from `/api/v1/news/status`.
+
+### Removed
+- The "Next scan" countdown. It did not match when scans run.
+
+### Fixed
+- News is sorted by publication date, so older stories from a newly added
+  source no longer appear as new.
+- Stories from general outlets are kept only when they mention AI. The check
+  matched parts of words, so many unrelated stories were included.
+- "Last scan" shows when sources were last checked, not when the last new story
+  was found.
+
 ## [1.4.0] - 2026-12-26
 
 ### Added
@@ -90,7 +108,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.2.0...v1.3.0
