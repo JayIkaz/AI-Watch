@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Api
-  version: 1.3.1
+  version: 1.4.0
   description: AIWatch API - Unified AI update intelligence feed
 servers:
   - url: /api
@@ -384,6 +384,11 @@ paths:
         - name: credibility
           in: query
           description: Filter by credibility rating (comma-separated for multiple)
+          schema:
+            type: string
+        - name: sourceType
+          in: query
+          description: "Filter by source type: major-outlet, tech-blog, newsletter, social or forum (comma-separated for multiple)"
           schema:
             type: string
         - name: highInterest

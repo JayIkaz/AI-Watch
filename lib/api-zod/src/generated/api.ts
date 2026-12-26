@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.0.2
+ * OpenAPI spec version: 1.4.0
  */
 import * as zod from 'zod';
 
@@ -318,6 +318,7 @@ export const listNewsQueryOffsetMin = 0;
 
 export const ListNewsQueryParams = zod.object({
   "credibility": zod.coerce.string().optional().describe('Filter by credibility rating (comma-separated for multiple)'),
+  "sourceType": zod.coerce.string().optional().describe('Filter by source type: major-outlet, tech-blog, newsletter, social or forum (comma-separated for multiple)'),
   "highInterest": zod.coerce.boolean().optional(),
   "keyword": zod.coerce.string().optional(),
   "vendor": zod.coerce.string().optional(),

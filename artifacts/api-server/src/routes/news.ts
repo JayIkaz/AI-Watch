@@ -1,15 +1,18 @@
 import { Router, type IRouter } from "express";
 import { db, newsItemsTable } from "@workspace/db";
-import { desc, eq, and, or, ilike, count, sql, SQL } from "drizzle-orm";
+import { desc, eq, and, or, ilike, inArray, count, sql, SQL } from "drizzle-orm";
 import { runNewsIngestion, withAdvisoryLock, isLockHeld, NEWS_INGESTION_LOCK_KEY } from "@workspace/ingestion";
 import { requireAdmin } from "../middlewares/requireAdmin";
 import { adminTriggerRateLimit } from "../middlewares/rateLimit";
 
 const router: IRouter = Router();
 
+type NewsSourceType = (typeof newsItemsTable.sourceType.enumValues)[number];
+const SOURCE_TYPES: readonly string[] = newsItemsTable.sourceType.enumValues;
+
 router.get("/v1/news", async (req, res) => {
   try {
-    const { credibility, vendor, highInterest, keyword } = req.query as Record<string, string>;
+    const { credibility, sourceType, vendor, highInterest, keyword } = req.query as Record<string, string>;
     const limit = Math.min(Number(req.query.limit) || 20, 100);
     const offset = Number(req.query.offset) || 0;
 
@@ -22,6 +25,19 @@ router.get("/v1/news", async (req, res) => {
       } else if (ratings.length > 1) {
         conditions.push(or(...ratings.map(r => eq(newsItemsTable.credibilityRating, r)))!);
       }
+    }
+
+    if (sourceType) {
+      const types = String(sourceType).split(",").map((t) => t.trim()).filter(Boolean);
+      const unknown = types.filter((t) => !SOURCE_TYPES.includes(t));
+      if (unknown.length > 0) {
+        res.status(400).json({
+          error: "bad_request",
+          message: `Unknown sourceType. Use one or more of: ${SOURCE_TYPES.join(", ")}`,
+        });
+        return;
+      }
+      if (types.length > 0) conditions.push(inArray(newsItemsTable.sourceType, types as NewsSourceType[]));
     }
 
     if (vendor) {

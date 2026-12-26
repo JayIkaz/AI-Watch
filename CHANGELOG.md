@@ -7,6 +7,17 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-26
+
+### Added
+- News & Gossip can be filtered by source type: Major Outlet, Tech Blog and
+  Newsletter. The public API accepts the same filter as `sourceType` on
+  `/api/v1/news`.
+
+### Removed
+- Social Media and Community Forum no longer appear as source types, because
+  nothing is collected from them.
+
 ## [1.3.1] - 2026-12-26
 
 ### Fixed
@@ -79,7 +90,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.1.0...v1.2.0
