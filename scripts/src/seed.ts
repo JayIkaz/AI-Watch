@@ -17,7 +17,7 @@ const vendors = [
     description: "AI safety company building reliable, interpretable, and steerable AI systems. Creator of the Claude model family.",
     websiteUrl: "https://anthropic.com",
     sources: [
-      { sourceType: "rss", url: "https://www.anthropic.com/rss.xml" },
+      { sourceType: "listing", url: "https://www.anthropic.com/news" },
     ],
   },
   {

@@ -4,12 +4,14 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./listing": "./src/listing.ts"
   },
   "dependencies": {
     "@workspace/db": "workspace:*",
     "@workspace/integrations-anthropic-ai": "workspace:*",
     "drizzle-orm": "catalog:",
+    "node-html-parser": "^9.0.23",
     "rss-parser": "^3.13.0"
   },
   "devDependencies": {

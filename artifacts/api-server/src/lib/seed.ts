@@ -19,7 +19,7 @@ const categories = [
 ];
 
 const vendors = [
-  { slug: "anthropic", name: "Anthropic", tier: 1, active: true, description: "AI safety company building reliable, interpretable, and steerable AI systems. Creator of the Claude model family.", websiteUrl: "https://anthropic.com", sources: [{ sourceType: "rss", url: "https://www.anthropic.com/rss.xml" }] },
+  { slug: "anthropic", name: "Anthropic", tier: 1, active: true, description: "AI safety company building reliable, interpretable, and steerable AI systems. Creator of the Claude model family.", websiteUrl: "https://anthropic.com", sources: [{ sourceType: "listing", url: "https://www.anthropic.com/news" }] },
   { slug: "openai", name: "OpenAI", tier: 1, active: true, description: "AI research company building safe and beneficial artificial general intelligence. Creator of ChatGPT, GPT-4, and the o-series.", websiteUrl: "https://openai.com", sources: [{ sourceType: "rss", url: "https://openai.com/news/rss.xml" }] },
   { slug: "google-deepmind", name: "Google DeepMind", tier: 1, active: true, description: "Google's AI research lab combining DeepMind and Google Brain. Creator of the Gemini model family.", websiteUrl: "https://deepmind.google", sources: [{ sourceType: "rss", url: "https://blog.google/technology/ai/rss/" }] },
   { slug: "meta-ai", name: "Meta AI", tier: 1, active: true, description: "Meta's AI research division. Creator of the Llama open-source model series.", websiteUrl: "https://ai.meta.com", sources: [{ sourceType: "rss", url: "https://ai.meta.com/blog/rss/" }] },
