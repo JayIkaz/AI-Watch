@@ -2,7 +2,7 @@ import { useListUpdates, getListUpdatesQueryKey } from "@workspace/api-client-re
 import { Layout } from "@/components/Layout";
 import { Loader2, Zap, BookOpen, ExternalLink, ShieldAlert, ArrowRight, DollarSign, Cpu, Code2 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { cn, getCategoryColor, decodeHtml } from "@/lib/utils";
+import { cn, getCategoryColor, decodeHtml, getPublishedDate } from "@/lib/utils";
 import { Link } from "wouter";
 
 function getRecommendedAction(slug: string): string {
@@ -77,7 +77,7 @@ export default function DailyBrief() {
             {formatted}
           </h1>
           <p className="text-muted-foreground">
-            The 5 most important AI intelligence signals you need to know today.
+            The latest high-impact updates from AI vendors.
           </p>
         </div>
 
@@ -149,7 +149,7 @@ export default function DailyBrief() {
                           {item.category.name}
                         </span>
                         <span className="text-xs text-muted-foreground">
-                          {formatDistanceToNow(new Date(item.detectedAt), { addSuffix: true })}
+                          {formatDistanceToNow(getPublishedDate(item), { addSuffix: true })}
                         </span>
                       </div>
 

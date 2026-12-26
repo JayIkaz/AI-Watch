@@ -37,3 +37,14 @@ export function getCategoryColor(slug: string) {
   };
   return colors[slug] || "text-sky bg-sky/10 border-sky/20";
 }
+
+/**
+ * When a vendor published an update. Falls back to the time Aukizan collected
+ * it if there is no publication date, or if that date is later than collection.
+ */
+export function getPublishedDate(item: { publishedAt?: string | null; detectedAt: string }): Date {
+  const detected = new Date(item.detectedAt);
+  if (!item.publishedAt) return detected;
+  const published = new Date(item.publishedAt);
+  return published < detected ? published : detected;
+}

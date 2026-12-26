@@ -6,7 +6,7 @@ import {
   ShieldAlert, ThumbsUp, ThumbsDown, Bell, Zap,
   ChevronDown, ChevronUp, Users
 } from "lucide-react";
-import { cn, decodeHtml } from "@/lib/utils";
+import { cn, decodeHtml, getPublishedDate } from "@/lib/utils";
 import { useFeedPrefs } from "@/contexts/FeedPrefsContext";
 import { useLikes } from "@/contexts/LikesContext";
 import { useToast } from "@/hooks/use-toast";
@@ -108,8 +108,8 @@ export function UpdateCard({ update }: UpdateCardProps) {
                 {update.category.name}
               </span>
               <span aria-hidden="true" className="text-xs text-muted-foreground">·</span>
-              <span className="text-xs text-muted-foreground shrink-0" title={new Date(update.detectedAt).toLocaleString()}>
-                {formatDistanceToNow(new Date(update.detectedAt), { addSuffix: true })}
+              <span className="text-xs text-muted-foreground shrink-0" title={getPublishedDate(update).toLocaleString()}>
+                {formatDistanceToNow(getPublishedDate(update), { addSuffix: true })}
               </span>
             </div>
           </div>
