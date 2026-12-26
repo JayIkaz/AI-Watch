@@ -70,7 +70,9 @@ export async function sendEmail(
   const settings = emailSettings();
   if (!settings) return false;
   try {
-    const response = await fetch(process.env.RESEND_API_URL || "https://api.resend.com/emails", {
+    // Vercel type-checks this file with settings in which the global Response
+    // type is empty, so name the parts that are used.
+    const response = (await fetch(process.env.RESEND_API_URL || "https://api.resend.com/emails", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${settings.apiKey}`,
@@ -79,7 +81,7 @@ export async function sendEmail(
       },
       body: JSON.stringify({ from: settings.from, to: [to], reply_to: settings.replyTo, ...message }),
       signal: AbortSignal.timeout(10_000),
-    });
+    })) as unknown as { ok: boolean; status: number; json(): Promise<unknown> };
     if (!response.ok) {
       const body = (await response.json().catch(() => null)) as { name?: string } | null;
       logger.error({ status: response.status, reason: body?.name }, "Email was not accepted");
