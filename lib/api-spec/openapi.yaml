@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Api
-  version: 1.6.3
+  version: 1.7.0
   description: AIWatch API - Unified AI update intelligence feed
 servers:
   - url: /api
@@ -699,7 +699,7 @@ components:
 
     RegulationUrgency:
       type: string
-      enum: [deadline_approaching, enforcement_live, proposed_draft, adopted_future]
+      enum: [deadline_approaching, enforcement_live, in_effect, proposed_draft, adopted_future]
 
     RegulationItem:
       type: object

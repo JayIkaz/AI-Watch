@@ -24,6 +24,7 @@ export const jurisdictionEnum = pgEnum("jurisdiction", [
 export const regulationUrgencyEnum = pgEnum("regulation_urgency", [
   "deadline_approaching",
   "enforcement_live",
+  "in_effect",
   "proposed_draft",
   "adopted_future",
 ]);
@@ -60,4 +61,4 @@ export type InsertRegulationItem = z.infer<typeof insertRegulationItemSchema>;
 export type RegulationItemRow = typeof regulationItemsTable.$inferSelect;
 export type RegulationType = "legislation" | "enforcement" | "guidance" | "court_ruling" | "standards" | "executive_action";
 export type Jurisdiction = "eu" | "us_federal" | "us_state" | "uk" | "china" | "international";
-export type RegulationUrgency = "deadline_approaching" | "enforcement_live" | "proposed_draft" | "adopted_future";
+export type RegulationUrgency = "deadline_approaching" | "enforcement_live" | "in_effect" | "proposed_draft" | "adopted_future";

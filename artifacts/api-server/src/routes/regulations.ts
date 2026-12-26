@@ -36,7 +36,7 @@ router.get("/v1/regulations", async (req, res) => {
 
     if (urgency) {
       const statuses = urgency.split(",").map(u => u.trim()) as Array<
-        "deadline_approaching" | "enforcement_live" | "proposed_draft" | "adopted_future"
+        "deadline_approaching" | "enforcement_live" | "in_effect" | "proposed_draft" | "adopted_future"
       >;
       conditions.push(
         statuses.length === 1

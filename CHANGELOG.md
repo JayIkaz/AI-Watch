@@ -7,6 +7,18 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-26
+
+### Added
+- Regulation & Policy covers the UK: automated decisions, AI agents and
+  consumer law, chatbots and online safety, and copyright.
+- An "In effect" status for rules that apply without active enforcement. The
+  public API returns it as `in_effect` in the `urgency` field.
+
+### Fixed
+- Regulation summaries were cut off after three lines, with no way to read the
+  rest.
+
 ## [1.6.3] - 2026-12-26
 
 ### Fixed
@@ -143,7 +155,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.3...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.3...v1.7.0
 [1.6.3]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.0...v1.6.1

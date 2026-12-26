@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.6.0
+ * OpenAPI spec version: 1.7.0
  */
 import * as zod from 'zod';
 
@@ -378,7 +378,7 @@ export const ListRegulationsResponse = zod.object({
   "regulationType": zod.enum(['legislation', 'enforcement', 'guidance', 'court_ruling', 'standards', 'executive_action']),
   "jurisdiction": zod.enum(['eu', 'us_federal', 'us_state', 'uk', 'china', 'international']),
   "jurisdictionDetail": zod.string().nullish(),
-  "urgency": zod.enum(['deadline_approaching', 'enforcement_live', 'proposed_draft', 'adopted_future']),
+  "urgency": zod.enum(['deadline_approaching', 'enforcement_live', 'in_effect', 'proposed_draft', 'adopted_future']),
   "deadlineDate": zod.date().nullish(),
   "deadlineLabel": zod.string().nullish(),
   "detectedAt": zod.date(),

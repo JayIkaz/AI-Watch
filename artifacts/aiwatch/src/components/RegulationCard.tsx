@@ -110,7 +110,7 @@ export function RegulationCard({ item, vendorNames }: RegulationCardProps) {
       )}
 
       {/* Summary */}
-      <p className="text-sm text-muted-foreground leading-relaxed mb-3 line-clamp-3">
+      <p className="text-sm text-muted-foreground leading-relaxed mb-3">
         {item.summary}
       </p>
 

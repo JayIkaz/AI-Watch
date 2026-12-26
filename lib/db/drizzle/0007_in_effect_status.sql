@@ -1,0 +1,1 @@
+ALTER TYPE "public"."regulation_urgency" ADD VALUE IF NOT EXISTS 'in_effect' BEFORE 'proposed_draft';
