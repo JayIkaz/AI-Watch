@@ -127,6 +127,8 @@ A GitHub Actions workflow (`.github/workflows/ingest.yml`) runs ingestion at 17 
 
 The frontend and the API are deployed as separate Vercel projects from the same repository. Merging to `master` deploys to production. The API runs as a single serverless function (`artifacts/api-server/api/index.js`) with all paths rewritten to it.
 
+The frontend uses Vercel Web Analytics, which must be switched on in the frontend project. It records page paths only, without query strings (see `artifacts/aiwatch/src/components/SiteAnalytics.tsx`).
+
 ## Contributing
 
 Open a pull request against `master`. Run `pnpm run typecheck` first. Versions, the changelog, checks and releases follow [`docs/release-standard.md`](docs/release-standard.md). What each version changed is in [`CHANGELOG.md`](CHANGELOG.md). Known gaps are in [`docs/open-items.md`](docs/open-items.md).

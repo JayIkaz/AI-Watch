@@ -2,6 +2,7 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SnowBackdrop } from "@/components/SnowBackdrop";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { FeedPrefsProvider } from "@/contexts/FeedPrefsContext";
@@ -69,6 +70,7 @@ function App() {
               <Router />
             </WouterRouter>
             <Toaster />
+            <SiteAnalytics />
           </TooltipProvider>
           </LikesProvider>
           </AuthProvider>
