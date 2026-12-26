@@ -1,0 +1,147 @@
+import { parse, type HTMLElement } from "node-html-parser";
+
+const USER_AGENT = "AIWatch/1.0";
+const TIMEOUT_MS = 15000;
+const MAX_HTML_CHARS = 3_000_000;
+const MAX_ARTICLE_CHARS = 6000;
+const MIN_POST_CHARS = 500;
+
+/** Below this, there is too little text to summarise without inventing detail. */
+export const MIN_SUMMARY_CHARS = 200;
+/** Above this, the feed's own text is enough and the page is not fetched. */
+const ENOUGH_FEED_CHARS = 1000;
+
+// See PageResponse in listing.ts for why the global Response type is not used.
+interface TextResponse {
+  ok: boolean;
+  status: number;
+  url: string;
+  headers: { get(name: string): string | null };
+  text(): Promise<string>;
+}
+
+async function get(url: string): Promise<TextResponse> {
+  return (await fetch(url, {
+    headers: { "User-Agent": USER_AGENT },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })) as unknown as TextResponse;
+}
+
+function pathMatches(pattern: string, path: string): boolean {
+  const anchored = pattern.endsWith("$");
+  const body = (anchored ? pattern.slice(0, -1) : pattern)
+    .split("*")
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join(".*");
+  return new RegExp(`^${body}${anchored ? "$" : ""}`).test(path);
+}
+
+/** Applies robots.txt: our own group if there is one, otherwise "*". The longest matching rule wins, and Allow wins a tie. */
+export function isAllowedByRobots(robotsTxt: string, path: string): boolean {
+  const groups = new Map<string, Array<{ allow: boolean; pattern: string }>>();
+  let agents: string[] = [];
+  let readingRules = false;
+
+  for (const rawLine of robotsTxt.split(/\r?\n/)) {
+    const match = rawLine.replace(/#.*/, "").match(/^\s*([A-Za-z-]+)\s*:\s*(.*?)\s*$/);
+    if (!match) continue;
+    const field = match[1].toLowerCase();
+    const value = match[2];
+
+    if (field === "user-agent") {
+      if (readingRules) agents = [];
+      readingRules = false;
+      const agent = value.toLowerCase();
+      agents.push(agent);
+      if (!groups.has(agent)) groups.set(agent, []);
+    } else if (field === "allow" || field === "disallow") {
+      readingRules = true;
+      if (!value) continue;
+      for (const agent of agents) groups.get(agent)?.push({ allow: field === "allow", pattern: value });
+    }
+  }
+
+  const rules = groups.get("aiwatch") ?? groups.get("*") ?? [];
+  let best: { allow: boolean; pattern: string } | null = null;
+  for (const rule of rules) {
+    if (!pathMatches(rule.pattern, path)) continue;
+    if (!best || rule.pattern.length > best.pattern.length || (rule.pattern.length === best.pattern.length && rule.allow)) {
+      best = rule;
+    }
+  }
+  return best?.allow ?? true;
+}
+
+const robotsCache = new Map<string, Promise<string | null>>();
+
+/** The site's robots.txt, "" if it has none, or null if it could not be read. */
+function robotsFor(origin: string): Promise<string | null> {
+  let cached = robotsCache.get(origin);
+  if (!cached) {
+    cached = get(`${origin}/robots.txt`)
+      .then(async (res) => (res.ok ? await res.text() : res.status === 404 ? "" : null))
+      .catch(() => null);
+    robotsCache.set(origin, cached);
+  }
+  return cached;
+}
+
+function readContainer(container: HTMLElement): string {
+  const parts: string[] = [];
+  const seen = new Set<string>();
+  let length = 0;
+  for (const node of container.querySelectorAll("h2, h3, p, li")) {
+    const text = node.text.replace(/\s+/g, " ").trim();
+    // Pages often repeat a block for mobile and desktop.
+    if (!text || seen.has(text)) continue;
+    seen.add(text);
+    parts.push(text);
+    length += text.length + 1;
+    if (length >= MAX_ARTICLE_CHARS) break;
+  }
+  return parts.join("\n").slice(0, MAX_ARTICLE_CHARS);
+}
+
+export function extractArticleText(html: string): string {
+  const root = parse(html);
+  for (const node of root.querySelectorAll("script, style, noscript, nav, header, footer, aside, form")) node.remove();
+
+  // <article> is also used for link cards, so take the longest one, and only if
+  // it is long enough to be the post. Otherwise read <main>.
+  const longest = (selector: string) =>
+    root.querySelectorAll(selector).map(readContainer).reduce((a, b) => (b.length > a.length ? b : a), "");
+  const article = longest("article");
+  return article.length >= MIN_POST_CHARS ? article : longest("main") || article;
+}
+
+/**
+ * Text to classify and summarise a vendor's own post from. Feeds often carry
+ * one sentence or nothing, so the page itself is read when the site allows it.
+ * Falls back to the feed's text on any problem. Not used for news publishers.
+ */
+export async function getSourceText(url: string, feedText: string): Promise<string> {
+  if (feedText.length >= ENOUGH_FEED_CHARS) return feedText;
+  try {
+    const { protocol, origin, pathname, search } = new URL(url);
+    if (protocol !== "https:") return feedText;
+
+    const robots = await robotsFor(origin);
+    if (robots === null || !isAllowedByRobots(robots, pathname + search)) return feedText;
+
+    const res = await get(url);
+    if (!res.ok || !(res.headers.get("content-type") ?? "").includes("text/html")) return feedText;
+    const html = await res.text();
+    if (html.length > MAX_HTML_CHARS) return feedText;
+
+    const article = extractArticleText(html);
+    return article.length > feedText.length ? article : feedText;
+  } catch (err) {
+    console.warn("[ingestion] could not read article, using feed text:", String(err).substring(0, 80));
+    return feedText;
+  }
+}
+
+/** The feed's own words, tidied, for when there is too little to summarise. Can be empty. */
+export function teaser(feedText: string): string {
+  return feedText.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}

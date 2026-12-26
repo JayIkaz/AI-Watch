@@ -5,7 +5,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./listing": "./src/listing.ts"
+    "./listing": "./src/listing.ts",
+    "./article": "./src/article.ts",
+    "./rss": "./src/rss.ts"
   },
   "dependencies": {
     "@workspace/db": "workspace:*",
