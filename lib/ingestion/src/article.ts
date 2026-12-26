@@ -87,11 +87,25 @@ export function robotsFor(origin: string): Promise<string | null> {
   return cached;
 }
 
+const TEXT_TAGS = "h2, h3, p, li";
+
+/** Elements holding a sentence or more directly, for pages that put paragraphs in plain <div>s. */
+function proseBlocks(container: HTMLElement): HTMLElement[] {
+  return container.querySelectorAll("div, span, section, h2, h3, p, li").filter((node) =>
+    node.childNodes.some((child) => child.nodeType === 3 && child.text.trim().length >= 40),
+  );
+}
+
 function readContainer(container: HTMLElement): string {
+  const tagged = joinText(container.querySelectorAll(TEXT_TAGS));
+  return tagged.length >= MIN_POST_CHARS ? tagged : [tagged, joinText(proseBlocks(container))].reduce((a, b) => (b.length > a.length ? b : a));
+}
+
+function joinText(nodes: HTMLElement[]): string {
   const parts: string[] = [];
   const seen = new Set<string>();
   let length = 0;
-  for (const node of container.querySelectorAll("h2, h3, p, li")) {
+  for (const node of nodes) {
     const text = node.text.replace(/\s+/g, " ").trim();
     // Pages often repeat a block for mobile and desktop.
     if (!text || seen.has(text)) continue;
@@ -108,11 +122,17 @@ export function extractArticleText(html: string): string {
   for (const node of root.querySelectorAll("script, style, noscript, nav, header, footer, aside, form")) node.remove();
 
   // <article> is also used for link cards, so take the longest one, and only if
-  // it is long enough to be the post. Otherwise read <main>.
+  // it is long enough to be the post. Otherwise try <main>, then the whole page:
+  // some sites mark up neither.
   const longest = (selector: string) =>
     root.querySelectorAll(selector).map(readContainer).reduce((a, b) => (b.length > a.length ? b : a), "");
-  const article = longest("article");
-  return article.length >= MIN_POST_CHARS ? article : longest("main") || article;
+  let best = "";
+  for (const selector of ["article", "main", "body"]) {
+    const text = longest(selector);
+    if (text.length >= MIN_POST_CHARS) return text;
+    if (text.length > best.length) best = text;
+  }
+  return best;
 }
 
 /** The post's own title, without the site's name on the end. */
@@ -127,6 +147,13 @@ export function extractTitle(html: string, url: string): string | null {
   const site = new URL(url).hostname.split(".").at(-2)?.slice(0, 5) ?? "";
   const namesSite = ending && ending[2].toLowerCase().replace(/[^a-z0-9]/g, "").includes(site);
   return ending && namesSite && ending[1].includes(" ") ? ending[1] : title;
+}
+
+/** The one-line description a site gives search engines and link previews. */
+export function extractDescription(html: string): string {
+  const root = parse(html);
+  const meta = root.querySelector('meta[property="og:description"]') ?? root.querySelector('meta[name="description"]');
+  return (meta?.getAttribute("content") ?? "").replace(/\s+/g, " ").trim();
 }
 
 async function readPage(url: string): Promise<string | null> {
@@ -152,8 +179,8 @@ async function readPage(url: string): Promise<string | null> {
  * often carry one sentence or nothing, so the page itself is read when the site
  * allows it. Falls back to what the feed gave. Not used for news publishers.
  */
-export async function getSource(item: FeedItem): Promise<{ title: string; text: string }> {
-  const given = { title: item.title, text: item.content };
+export async function getSource(item: FeedItem): Promise<{ title: string; text: string; teaser: string }> {
+  const given = { title: item.title, text: item.content, teaser: teaser(item.content) };
   if (item.content.length >= ENOUGH_FEED_CHARS && !item.titleIsGuess) return given;
 
   const html = await readPage(item.sourceUrl);
@@ -162,6 +189,7 @@ export async function getSource(item: FeedItem): Promise<{ title: string; text: 
   return {
     title: (item.titleIsGuess && extractTitle(html, item.sourceUrl)) || item.title,
     text: article.length > item.content.length ? article : item.content,
+    teaser: given.teaser || extractDescription(html),
   };
 }
 

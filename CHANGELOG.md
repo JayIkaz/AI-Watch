@@ -7,6 +7,12 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-26
+
+### Fixed
+- Posts from Meta AI and SpaceX Super Intelligence (Grok) appeared without a
+  summary, because the text on their pages was not recognised.
+
 ## [1.6.0] - 2026-12-26
 
 ### Added
@@ -124,7 +130,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.1...v1.4.0
