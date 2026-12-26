@@ -2,6 +2,7 @@ import {
   Building2,
   CalendarCheck,
   CalendarClock,
+  CircleCheck,
   FileEdit,
   FileText,
   Gavel,
@@ -90,6 +91,13 @@ export const URGENCY_CONFIG: Record<Urgency, TagConfig> = {
     bg: "bg-amber/10",
     border: "border-amber/30",
     icon: Gavel,
+  },
+  in_effect: {
+    label: "In effect",
+    color: "text-teal",
+    bg: "bg-teal/10",
+    border: "border-teal/30",
+    icon: CircleCheck,
   },
   proposed_draft: {
     label: "Proposed draft",

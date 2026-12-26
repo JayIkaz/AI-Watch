@@ -50,6 +50,13 @@
       "when": 1789938979320,
       "tag": "0006_rls_vendor_aliases",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798321744608,
+      "tag": "0007_in_effect_status",
+      "breakpoints": true
     }
   ]
 }

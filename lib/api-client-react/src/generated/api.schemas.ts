@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.6.0
+ * OpenAPI spec version: 1.7.0
  */
 export interface AuthUser {
   id: string;
@@ -139,6 +139,7 @@ export type RegulationUrgency = typeof RegulationUrgency[keyof typeof Regulation
 export const RegulationUrgency = {
   deadline_approaching: 'deadline_approaching',
   enforcement_live: 'enforcement_live',
+  in_effect: 'in_effect',
   proposed_draft: 'proposed_draft',
   adopted_future: 'adopted_future',
 } as const;
