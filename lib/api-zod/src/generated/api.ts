@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.5.0
+ * OpenAPI spec version: 1.6.0
  */
 import * as zod from 'zod';
 
@@ -120,7 +120,7 @@ export const ListUpdatesResponse = zod.object({
   "id": zod.int(),
   "title": zod.string(),
   "summary": zod.string().nullish(),
-  "rawContent": zod.string().nullish(),
+  "rawContent": zod.string().nullish().describe('Always null. The source\'s own text is not republished. Use sourceUrl.'),
   "sourceUrl": zod.string().nullish(),
   "publishedAt": zod.date().nullish(),
   "detectedAt": zod.date(),
@@ -158,7 +158,7 @@ export const GetUpdateResponse = zod.object({
   "id": zod.int(),
   "title": zod.string(),
   "summary": zod.string().nullish(),
-  "rawContent": zod.string().nullish(),
+  "rawContent": zod.string().nullish().describe('Always null. The source\'s own text is not republished. Use sourceUrl.'),
   "sourceUrl": zod.string().nullish(),
   "publishedAt": zod.date().nullish(),
   "detectedAt": zod.date(),
@@ -196,7 +196,7 @@ export const FlagUpdateResponse = zod.object({
   "id": zod.int(),
   "title": zod.string(),
   "summary": zod.string().nullish(),
-  "rawContent": zod.string().nullish(),
+  "rawContent": zod.string().nullish().describe('Always null. The source\'s own text is not republished. Use sourceUrl.'),
   "sourceUrl": zod.string().nullish(),
   "publishedAt": zod.date().nullish(),
   "detectedAt": zod.date(),
@@ -331,7 +331,7 @@ export const ListNewsResponse = zod.object({
   "id": zod.int(),
   "title": zod.string(),
   "summary": zod.string().nullish(),
-  "rawContent": zod.string().nullish(),
+  "rawContent": zod.string().nullish().describe('Always null. The source\'s own text is not republished. Use sourceUrl.'),
   "sourceUrl": zod.string().nullish(),
   "sourceName": zod.string(),
   "sourceType": zod.enum(['major-outlet', 'tech-blog', 'newsletter', 'social', 'forum']),

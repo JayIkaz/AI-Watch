@@ -94,6 +94,7 @@ async function classifyNewsItem(title: string, content: string, sourceName: stri
   credibilityReason: string;
   mentionedVendors: string[];
   highInterest: boolean;
+  aboutAI: boolean;
 }> {
   const prompt = `You are classifying an AI industry news item for a platform tracking AI developments.
 
@@ -113,7 +114,8 @@ Tasks:
    - "unverified": From lesser-known blogs, newsletters, or sources without named insiders — plausible but unconfirmed
    - "gossip": From social media (X/Twitter, Reddit, Hacker News), anonymous sources, or speculative rumors
 3. List which AI companies/products are mentioned (from: OpenAI, Anthropic, Google DeepMind, Meta AI, Mistral, DeepSeek, xAI, Grok, Replit, Perplexity, HuggingFace, Cohere, Groq, Replicate, AWS Bedrock, Azure AI, Cursor, GitHub Copilot, Together AI, or their products like ChatGPT, Claude, Gemini, Llama, GPT-4, etc.)
-4. Is this high-interest? (true if it involves major funding, acquisitions, leadership changes, regulatory action, or significant controversy)
+4. Is this story about AI? Answer true if AI, an AI company's products or business, AI chips or data centres, or the effects of AI on people is a main subject. Answer false if AI is only mentioned in passing, such as one item in a list or a gift guide, or if the story is about something else that a technology company or its staff did.
+5. Is this high-interest? (true if it involves major funding, acquisitions, leadership changes, regulatory action, or significant controversy)
 
 Respond with JSON only:
 {
@@ -121,6 +123,7 @@ Respond with JSON only:
   "credibilityRating": "<verified|likely|unverified|gossip>",
   "credibilityReason": "<one sentence explaining why this rating>",
   "mentionedVendors": ["<vendor name>", ...],
+  "aboutAI": <true|false>,
   "highInterest": <true|false>
 }`;
 
@@ -141,6 +144,7 @@ Respond with JSON only:
     credibilityReason: parsed.credibilityReason ?? "",
     mentionedVendors: Array.isArray(parsed.mentionedVendors) ? parsed.mentionedVendors : [],
     highInterest: parsed.highInterest ?? false,
+    aboutAI: parsed.aboutAI !== false,
   };
 }
 
@@ -177,6 +181,11 @@ export async function runNewsIngestion(): Promise<{ processed: number; created: 
           } catch {
             classification = ruleBasedClassifyNews(item.title, item.content, source.name, source.sourceType);
           }
+
+          // General outlets mention AI in passing all the time. Nothing is stored
+          // for a rejected story, so it is asked about again until it leaves the
+          // feed, which costs a fraction of a penny.
+          if (source.sourceType === "major-outlet" && "aboutAI" in classification && !classification.aboutAI) continue;
 
           const [inserted] = await db.insert(newsItemsTable).values({
             title: item.title,

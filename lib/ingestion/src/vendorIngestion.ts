@@ -4,7 +4,7 @@ import { anthropic } from "@workspace/integrations-anthropic-ai";
 import crypto from "crypto";
 import { fetchFeedItems } from "./rss";
 import { fetchListingItems } from "./listing";
-import { getSourceText, teaser, MIN_SUMMARY_CHARS } from "./article";
+import { getSource, teaser, MIN_SUMMARY_CHARS } from "./article";
 
 function ruleBasedClassify(title: string, content: string, sourceUrl: string): {
   categorySlug: string;
@@ -149,8 +149,8 @@ async function runIngestionForSource(sourceId: number, vendorId: number): Promis
 
         if (existing) continue;
 
-        const sourceText = await getSourceText(item.sourceUrl, item.content);
-        const classified = await classifyAndSummarizeWithFallback(item.title, sourceText, item.sourceUrl);
+        const { title, text: sourceText } = await getSource(item);
+        const classified = await classifyAndSummarizeWithFallback(title, sourceText, item.sourceUrl);
         const { categorySlug, confidence, highImpact } = classified;
 
         // With too little text the model fills the gaps, so show the vendor's own
@@ -171,7 +171,7 @@ async function runIngestionForSource(sourceId: number, vendorId: number): Promis
         if (!category) continue;
 
         await db.insert(updatesTable).values({
-          title: item.title,
+          title,
           summary,
           // The feed's text only. The full article is read to write the summary and not kept.
           rawContent: item.content,
