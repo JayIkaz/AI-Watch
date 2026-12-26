@@ -76,11 +76,20 @@ export function parseListing(html: string, pageUrl: string, maxItems = 20): Feed
   return items;
 }
 
+// Vercel type-checks this file with settings that leave the global Response type
+// empty, so its build fails on response.ok even though CI passes. Name the parts
+// used here instead of relying on that type.
+interface PageResponse {
+  ok: boolean;
+  status: number;
+  text(): Promise<string>;
+}
+
 export async function fetchListingItems(url: string, opts?: { maxItems?: number }): Promise<FeedItem[]> {
-  const response = await fetch(url, {
+  const response = (await fetch(url, {
     headers: { "User-Agent": "AIWatch/1.0", Accept: "text/html" },
     signal: AbortSignal.timeout(30000),
-  });
+  })) as unknown as PageResponse;
   if (!response.ok) throw new Error(`Status code ${response.status}`);
   return parseListing(await response.text(), url, opts?.maxItems ?? 20);
 }
