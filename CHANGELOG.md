@@ -7,6 +7,15 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-26
+
+### Fixed
+- AI summaries no longer add details that the source did not give. Summaries of
+  vendor posts are now written from the full post where the site allows it, and
+  where there is too little text the source's own words are shown instead.
+- "High impact" is now kept for new models, price changes, breaking changes and
+  policy changes that customers must act on. Most posts were being marked.
+
 ## [1.3.0] - 2026-12-26
 
 ### Added
@@ -70,7 +79,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.0.3...v1.1.0
