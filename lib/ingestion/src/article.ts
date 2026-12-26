@@ -1,4 +1,5 @@
 import { parse, type HTMLElement } from "node-html-parser";
+import type { FeedItem } from "./rss";
 
 const USER_AGENT = "AIWatch/1.0";
 const TIMEOUT_MS = 15000;
@@ -75,7 +76,7 @@ export function isAllowedByRobots(robotsTxt: string, path: string): boolean {
 const robotsCache = new Map<string, Promise<string | null>>();
 
 /** The site's robots.txt, "" if it has none, or null if it could not be read. */
-function robotsFor(origin: string): Promise<string | null> {
+export function robotsFor(origin: string): Promise<string | null> {
   let cached = robotsCache.get(origin);
   if (!cached) {
     cached = get(`${origin}/robots.txt`)
@@ -114,31 +115,54 @@ export function extractArticleText(html: string): string {
   return article.length >= MIN_POST_CHARS ? article : longest("main") || article;
 }
 
-/**
- * Text to classify and summarise a vendor's own post from. Feeds often carry
- * one sentence or nothing, so the page itself is read when the site allows it.
- * Falls back to the feed's text on any problem. Not used for news publishers.
- */
-export async function getSourceText(url: string, feedText: string): Promise<string> {
-  if (feedText.length >= ENOUGH_FEED_CHARS) return feedText;
+/** The post's own title, without the site's name on the end. */
+export function extractTitle(html: string, url: string): string | null {
+  const root = parse(html);
+  const meta = root.querySelector('meta[property="og:title"]')?.getAttribute("content");
+  const title = (meta || root.querySelector("h1")?.text || "").replace(/\s+/g, " ").trim();
+  if (!title.includes(" ")) return null;
+
+  // "Introducing North Code | Cohere": drop the last part if it names the site.
+  const ending = title.match(/^(.+) [|\\\-–—·•] ([^|\\]{2,40})$/);
+  const site = new URL(url).hostname.split(".").at(-2)?.slice(0, 5) ?? "";
+  const namesSite = ending && ending[2].toLowerCase().replace(/[^a-z0-9]/g, "").includes(site);
+  return ending && namesSite && ending[1].includes(" ") ? ending[1] : title;
+}
+
+async function readPage(url: string): Promise<string | null> {
   try {
     const { protocol, origin, pathname, search } = new URL(url);
-    if (protocol !== "https:") return feedText;
+    if (protocol !== "https:") return null;
 
     const robots = await robotsFor(origin);
-    if (robots === null || !isAllowedByRobots(robots, pathname + search)) return feedText;
+    if (robots === null || !isAllowedByRobots(robots, pathname + search)) return null;
 
     const res = await get(url);
-    if (!res.ok || !(res.headers.get("content-type") ?? "").includes("text/html")) return feedText;
+    if (!res.ok || !(res.headers.get("content-type") ?? "").includes("text/html")) return null;
     const html = await res.text();
-    if (html.length > MAX_HTML_CHARS) return feedText;
-
-    const article = extractArticleText(html);
-    return article.length > feedText.length ? article : feedText;
+    return html.length > MAX_HTML_CHARS ? null : html;
   } catch (err) {
     console.warn("[ingestion] could not read article, using feed text:", String(err).substring(0, 80));
-    return feedText;
+    return null;
   }
+}
+
+/**
+ * The title and text to classify and summarise a vendor's own post from. Feeds
+ * often carry one sentence or nothing, so the page itself is read when the site
+ * allows it. Falls back to what the feed gave. Not used for news publishers.
+ */
+export async function getSource(item: FeedItem): Promise<{ title: string; text: string }> {
+  const given = { title: item.title, text: item.content };
+  if (item.content.length >= ENOUGH_FEED_CHARS && !item.titleIsGuess) return given;
+
+  const html = await readPage(item.sourceUrl);
+  if (!html) return given;
+  const article = extractArticleText(html);
+  return {
+    title: (item.titleIsGuess && extractTitle(html, item.sourceUrl)) || item.title,
+    text: article.length > item.content.length ? article : item.content,
+  };
 }
 
 /** The feed's own words, tidied, for when there is too little to summarise. Can be empty. */

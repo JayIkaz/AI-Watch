@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import { db, newsItemsTable, newsSourcesTable } from "@workspace/db";
-import { desc, eq, and, or, ilike, inArray, count, max, sql, SQL } from "drizzle-orm";
+import { desc, eq, and, or, ilike, inArray, count, max, getTableColumns, sql, SQL } from "drizzle-orm";
 import { runNewsIngestion, withAdvisoryLock, isLockHeld, NEWS_INGESTION_LOCK_KEY } from "@workspace/ingestion";
 import { requireAdmin } from "../middlewares/requireAdmin";
 import { adminTriggerRateLimit } from "../middlewares/rateLimit";
@@ -8,6 +8,10 @@ import { adminTriggerRateLimit } from "../middlewares/rateLimit";
 const router: IRouter = Router();
 
 type NewsSourceType = (typeof newsItemsTable.sourceType.enumValues)[number];
+// The publisher's own text is stored to write summaries from. It is theirs, so
+// it is never sent out.
+const { rawContent: _rawContent, ...PUBLIC_COLUMNS } = getTableColumns(newsItemsTable);
+
 const SOURCE_TYPES: readonly string[] = newsItemsTable.sourceType.enumValues;
 
 router.get("/v1/news", async (req, res) => {
@@ -66,7 +70,7 @@ router.get("/v1/news", async (req, res) => {
 
     const where = conditions.length > 0 ? and(...conditions) : undefined;
 
-    const rows = await db.select()
+    const rows = await db.select(PUBLIC_COLUMNS)
       .from(newsItemsTable)
       .where(where)
       // By publication date, so older stories from a newly added source do not
@@ -76,7 +80,8 @@ router.get("/v1/news", async (req, res) => {
       .limit(limit)
       .offset(offset);
 
-    res.json({ news: rows, total: rows.length });
+    // rawContent is deprecated and always null: see openapi.yaml.
+    res.json({ news: rows.map((row) => ({ ...row, rawContent: null })), total: rows.length });
   } catch (err) {
     req.log.error(err);
     res.status(500).json({ error: "internal_error", message: "Failed to fetch news" });

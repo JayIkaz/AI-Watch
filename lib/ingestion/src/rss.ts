@@ -26,6 +26,8 @@ export interface FeedItem {
   content: string;
   sourceUrl: string;
   publishedAt: Date | null;
+  /** The title was picked out of a list page and may be wrong. Prefer the post's own. */
+  titleIsGuess?: boolean;
 }
 
 const parser = new RssParserCtor({

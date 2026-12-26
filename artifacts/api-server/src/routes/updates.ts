@@ -114,7 +114,7 @@ router.get("/v1/updates", async (req, res) => {
       id: r.update.id,
       title: r.update.title,
       summary: r.update.summary,
-      rawContent: r.update.rawContent,
+      rawContent: null, // deprecated: see openapi.yaml
       sourceUrl: r.update.sourceUrl,
       publishedAt: r.update.publishedAt,
       detectedAt: r.update.detectedAt,
@@ -171,7 +171,7 @@ router.get("/v1/updates/:id", async (req, res) => {
       id: row.update.id,
       title: row.update.title,
       summary: row.update.summary,
-      rawContent: row.update.rawContent,
+      rawContent: null, // deprecated: see openapi.yaml
       sourceUrl: row.update.sourceUrl,
       publishedAt: row.update.publishedAt,
       detectedAt: row.update.detectedAt,
@@ -228,7 +228,7 @@ router.patch("/v1/updates/:id/flag", requireAdmin, async (req, res) => {
       id: row.update.id,
       title: row.update.title,
       summary: row.update.summary,
-      rawContent: row.update.rawContent,
+      rawContent: null, // deprecated: see openapi.yaml
       sourceUrl: row.update.sourceUrl,
       publishedAt: row.update.publishedAt,
       detectedAt: row.update.detectedAt,

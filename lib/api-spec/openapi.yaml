@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Api
-  version: 1.5.0
+  version: 1.6.0
   description: AIWatch API - Unified AI update intelligence feed
 servers:
   - url: /api
@@ -644,6 +644,8 @@ components:
         rawContent:
           type: string
           nullable: true
+          deprecated: true
+          description: Always null. The source's own text is not republished. Use sourceUrl.
         sourceUrl:
           type: string
           nullable: true
@@ -873,6 +875,8 @@ components:
         rawContent:
           type: string
           nullable: true
+          deprecated: true
+          description: Always null. The source's own text is not republished. Use sourceUrl.
         sourceUrl:
           type: string
           nullable: true

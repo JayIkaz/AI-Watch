@@ -7,6 +7,22 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-26
+
+### Added
+- Announcements from Cohere, Cursor, DeepSeek, Groq, Meta AI, Replit and xAI
+  (now SpaceX Super Intelligence). They have no working RSS feed, so posts are
+  read from their news pages.
+
+### Deprecated
+- `rawContent` in the public API is now always null, and will be removed in the
+  next major version. It held the source's own text, which is not ours to
+  republish. Use `sourceUrl` to reach the original.
+
+### Fixed
+- Stories from general outlets that mention AI only in passing, such as gift
+  guides, are no longer added.
+
 ## [1.5.0] - 2026-12-26
 
 ### Added
@@ -108,7 +124,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.3.0...v1.3.1

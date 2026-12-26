@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.5.0
+ * OpenAPI spec version: 1.6.0
  */
 export interface AuthUser {
   id: string;
@@ -81,7 +81,11 @@ export interface NewsItem {
   title: string;
   /** @nullable */
   summary?: string | null;
-  /** @nullable */
+  /**
+     * Always null. The source's own text is not republished. Use sourceUrl.
+     * @deprecated
+     * @nullable
+     */
   rawContent?: string | null;
   /** @nullable */
   sourceUrl?: string | null;
@@ -262,7 +266,11 @@ export interface Update {
   title: string;
   /** @nullable */
   summary?: string | null;
-  /** @nullable */
+  /**
+     * Always null. The source's own text is not republished. Use sourceUrl.
+     * @deprecated
+     * @nullable
+     */
   rawContent?: string | null;
   /** @nullable */
   sourceUrl?: string | null;
