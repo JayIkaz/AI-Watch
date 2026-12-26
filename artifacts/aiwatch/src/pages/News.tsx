@@ -97,6 +97,9 @@ const SOURCE_TYPE_LABELS: Record<string, string> = {
   "forum":        "Community Forum",
 };
 
+// Only types with a live source. Add "social" or "forum" here when one is added.
+const FILTERABLE_SOURCE_TYPES = ["major-outlet", "tech-blog", "newsletter"];
+
 // ── Recommended action derivation ────────────────────────────────────────────
 function deriveAction(item: NewsItem): string {
   if (item.credibilityRating === "gossip")     return "Ignore";
@@ -563,7 +566,7 @@ export default function News() {
 
   // On mount: if no filter params in URL, restore last session's filters from sessionStorage
   useEffect(() => {
-    const hasParams = searchParams.get("ratings") || searchParams.get("impacts") || searchParams.get("hi") || searchParams.get("tr");
+    const hasParams = searchParams.get("ratings") || searchParams.get("impacts") || searchParams.get("src") || searchParams.get("hi") || searchParams.get("tr");
     if (!hasParams) {
       const stored = sessionStorage.getItem("news-filters");
       if (stored) {
@@ -584,7 +587,7 @@ export default function News() {
   // Whenever filter params change, persist them to sessionStorage
   useEffect(() => {
     const saved: Record<string, string> = {};
-    ["ratings", "impacts", "hi", "tr"].forEach(key => {
+    ["ratings", "impacts", "src", "hi", "tr"].forEach(key => {
       const val = searchParams.get(key);
       if (val) saved[key] = val;
     });
@@ -594,6 +597,8 @@ export default function News() {
   // Filter state stored in URL params for persistence across navigation
   const selectedRatings: NewsCredibility[] = (searchParams.get("ratings")?.split(",").filter(Boolean) ?? []) as NewsCredibility[];
   const selectedImpacts: ImpactFilter[] = (searchParams.get("impacts")?.split(",").filter(Boolean) ?? []) as ImpactFilter[];
+  // The API rejects unknown types, so ignore any in a hand-edited or old link.
+  const selectedSourceTypes = (searchParams.get("src")?.split(",") ?? []).filter(t => FILTERABLE_SOURCE_TYPES.includes(t));
   const highInterestOnly = searchParams.get("hi") === "1";
   const selectedTimeRange = (searchParams.get("tr") as TimeRange) || null;
 
@@ -609,6 +614,7 @@ export default function News() {
   const { data, isLoading, isFetching, isError: isErrorNews } = useListNews(
     {
       credibility: selectedRatings.length > 0 ? selectedRatings.join(",") : undefined,
+      sourceType: selectedSourceTypes.length > 0 ? selectedSourceTypes.join(",") : undefined,
       highInterest: highInterestOnly ? true : undefined,
       keyword: searchQuery,
       limit,
@@ -616,7 +622,7 @@ export default function News() {
     },
     {
       query: {
-        queryKey: ["/api/v1/news", selectedRatings.join(","), highInterestOnly, page, searchQuery],
+        queryKey: ["/api/v1/news", selectedRatings.join(","), selectedSourceTypes.join(","), highInterestOnly, page, searchQuery],
         refetchInterval: 30000,
         placeholderData: keepPreviousData,
         staleTime: 5 * 60 * 1000,
@@ -642,6 +648,15 @@ export default function News() {
     });
   };
 
+  const toggleSourceType = (t: string) => {
+    updateParam(next => {
+      const current = next.get("src")?.split(",").filter(Boolean) ?? [];
+      const updated = current.includes(t) ? current.filter(x => x !== t) : [...current, t];
+      if (updated.length) next.set("src", updated.join(","));
+      else next.delete("src");
+    });
+  };
+
   const toggleTimeRange = (t: TimeRange) => {
     updateParam(next => {
       if (next.get("tr") === t) next.delete("tr");
@@ -654,6 +669,7 @@ export default function News() {
       const next = new URLSearchParams(prev);
       next.delete("ratings");
       next.delete("impacts");
+      next.delete("src");
       next.delete("hi");
       next.delete("tr");
       return next;
@@ -661,7 +677,7 @@ export default function News() {
     setPage(0);
   };
 
-  const hasActiveFilters = selectedRatings.length > 0 || selectedImpacts.length > 0 || highInterestOnly || selectedTimeRange !== null;
+  const hasActiveFilters = selectedRatings.length > 0 || selectedImpacts.length > 0 || selectedSourceTypes.length > 0 || highInterestOnly || selectedTimeRange !== null;
 
   // Client-side filtering: impact and time range (not sent to API)
   const cutoffDate: Date | null = selectedTimeRange === "24h"
@@ -699,7 +715,7 @@ export default function News() {
           <div className="mb-6">
             <h1 className="text-3xl font-display font-bold text-foreground mb-2">News & Gossip</h1>
             <p className="text-muted-foreground leading-relaxed">
-              AI industry news from major outlets, tech blogs, social media, and community sources — rated by source quality, corroboration, and confidence.
+              AI industry news from major outlets, tech blogs and newsletters — rated by source quality, corroboration, and confidence.
             </p>
           </div>
 
@@ -738,6 +754,26 @@ export default function News() {
                     )}
                   >
                     {cfg.label}
+                  </button>
+                );
+              })}
+
+              {/* Source type chips */}
+              {FILTERABLE_SOURCE_TYPES.map(type => {
+                const active = selectedSourceTypes.includes(type);
+                return (
+                  <button
+                    key={type}
+                    onClick={() => toggleSourceType(type)}
+                    aria-pressed={active}
+                    className={cn(
+                      "flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all",
+                      active
+                        ? "bg-primary/10 border-primary/40 text-primary"
+                        : "bg-card border-border text-muted-foreground"
+                    )}
+                  >
+                    {SOURCE_TYPE_LABELS[type]}
                   </button>
                 );
               })}
@@ -817,6 +853,12 @@ export default function News() {
                 <button key={i} onClick={() => toggleImpact(i)}
                   className={cn("inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full border font-medium", IMPACT_CONFIG[i].color, IMPACT_CONFIG[i].bg, IMPACT_CONFIG[i].border)}>
                   {i} ×
+                </button>
+              ))}
+              {selectedSourceTypes.map(type => (
+                <button key={type} onClick={() => toggleSourceType(type)}
+                  className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full border font-medium text-primary bg-primary/10 border-primary/30">
+                  {SOURCE_TYPE_LABELS[type]} ×
                 </button>
               ))}
               {highInterestOnly && (
@@ -987,14 +1029,25 @@ export default function News() {
               <div className="mb-5">
                 <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Source Type</h4>
                 <div className="space-y-1.5">
-                  {Object.entries(SOURCE_TYPE_LABELS).map(([key, label]) => (
-                    <div key={key} className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-muted-foreground border border-border/40">
-                      <List className="w-3.5 h-3.5 shrink-0" />
-                      {label}
-                    </div>
-                  ))}
+                  {FILTERABLE_SOURCE_TYPES.map(type => {
+                    const active = selectedSourceTypes.includes(type);
+                    return (
+                      <button
+                        key={type}
+                        onClick={() => toggleSourceType(type)}
+                        aria-pressed={active}
+                        className={cn(
+                          "w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium border transition-all text-left",
+                          active ? "bg-primary/10 border-primary/40 text-primary" : "bg-background border-border text-muted-foreground hover:text-foreground hover:bg-foreground/5"
+                        )}
+                      >
+                        <List className="w-3.5 h-3.5 shrink-0" />
+                        {SOURCE_TYPE_LABELS[type]}
+                        {active && <span className="ml-auto w-2 h-2 rounded-full bg-current opacity-80" />}
+                      </button>
+                    );
+                  })}
                 </div>
-                <p className="text-xs text-muted-foreground mt-2 px-1 opacity-60">Source-type filtering coming soon.</p>
               </div>
 
               {/* Time range */}

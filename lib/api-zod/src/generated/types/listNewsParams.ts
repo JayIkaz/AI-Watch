@@ -3,12 +3,14 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.0.2
+ * OpenAPI spec version: 1.4.0
  */
 
 export type ListNewsParams = {
   /** Filter by credibility rating (comma-separated for multiple) */
   credibility?: string;
+  /** Filter by source type: major-outlet, tech-blog, newsletter, social or forum (comma-separated for multiple) */
+  sourceType?: string;
   highInterest?: boolean;
   keyword?: string;
   vendor?: string;
