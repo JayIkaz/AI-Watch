@@ -7,6 +7,12 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-26
+
+### Fixed
+- AWS announcements that are not about AI, such as database updates and new
+  server types, no longer fill the feed and the Daily Brief.
+
 ## [1.6.2] - 2026-12-26
 
 ### Fixed
@@ -137,7 +143,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.2...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.3...HEAD
+[1.6.3]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.5.0...v1.6.0
