@@ -7,7 +7,7 @@ import { publicRead } from "./rls";
 export const ingestionSourcesTable = pgTable("ingestion_sources", {
   id: serial("id").primaryKey(),
   vendorId: integer("vendor_id").notNull().references(() => vendorsTable.id),
-  sourceType: text("source_type").notNull(), // rss, blog, changelog, x
+  sourceType: text("source_type").notNull(), // rss, or listing (a newsroom page, see lib/ingestion/src/listing.ts)
   url: text("url").notNull(),
   active: boolean("active").notNull().default(true),
   lastCheckedAt: timestamp("last_checked_at"),

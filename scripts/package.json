@@ -8,6 +8,7 @@
     "seed": "tsx ./src/seed.ts",
     "seed-regulations": "tsx ./src/seed-regulations.ts",
     "ingest": "tsx ./src/ingest.ts",
+    "check-listing": "tsx ./src/check-listing.ts",
     "backfill-logos": "tsx ./src/backfill-vendor-logos.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

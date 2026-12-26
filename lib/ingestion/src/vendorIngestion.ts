@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { anthropic } from "@workspace/integrations-anthropic-ai";
 import crypto from "crypto";
 import { fetchFeedItems } from "./rss";
+import { fetchListingItems } from "./listing";
 
 function ruleBasedClassify(title: string, content: string, sourceUrl: string): {
   categorySlug: string;
@@ -123,7 +124,8 @@ async function runIngestionForSource(sourceId: number, vendorId: number): Promis
   let errors = 0;
 
   try {
-    const items = await fetchFeedItems(source.url, { maxItems: 20 });
+    const fetchItems = source.sourceType === "listing" ? fetchListingItems : fetchFeedItems;
+    const items = await fetchItems(source.url, { maxItems: 20 });
 
     for (const item of items) {
       try {
