@@ -7,6 +7,15 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-26
+
+### Fixed
+- Security incidents that some customers must act on are now marked high
+  impact. The rule left them out.
+- The feed and the Daily Brief now show when a vendor published an update. They
+  showed when Aukizan collected it, so older posts could look new.
+- The Daily Brief no longer says its updates are from today.
+
 ## [1.7.0] - 2026-12-26
 
 ### Added
@@ -155,7 +164,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.3...v1.7.0
 [1.6.3]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.1...v1.6.2
