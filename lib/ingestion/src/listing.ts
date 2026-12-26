@@ -47,7 +47,7 @@ const LAYOUTS: Record<string, RowLayout | LinkLayout> = {
 
 const MONTH = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?";
 const DATE_PATTERN = new RegExp(
-  `(?<![\\p{L}\\p{N}])(?:${MONTH} \\d{1,2},? 20\\d{2}|\\d{1,2} ${MONTH},? 20\\d{2}|20\\d{2}[-/]\\d{1,2}[-/]\\d{1,2})(?!\\d)`,
+  `(?<![\\p{L}\\p{N}.])(?:${MONTH} \\d{1,2},? 20\\d{2}|\\d{1,2} ${MONTH},? 20\\d{2}|20\\d{2}[-/]\\d{1,2}[-/]\\d{1,2})(?!\\d)`,
   "iu",
 );
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -78,16 +78,32 @@ function leafTexts(node: HTMLElement): string[] {
   const texts: string[] = [];
   const visit = (el: HTMLElement) => {
     if (["SCRIPT", "STYLE", "NOSCRIPT", "SVG"].includes(el.tagName)) return;
+    // Neighbouring text belongs together: some sites split "Dec 21, 2026".
+    let run = "";
+    const endRun = () => {
+      const text = cleanText(run);
+      if (text) texts.push(text);
+      run = "";
+    };
     for (const child of el.childNodes) {
-      if (child.nodeType === 1) visit(child as HTMLElement);
-      else if (child.nodeType === 3) {
-        const text = cleanText(child.text);
-        if (text) texts.push(text);
-      }
+      if (child.nodeType === 1) {
+        endRun();
+        visit(child as HTMLElement);
+      } else if (child.nodeType === 3) run += child.text;
     }
+    endRun();
   };
   visit(node);
   return texts;
+}
+
+/** Reads each part on its own: joined up, "Grok 4.6" and "Aug 2026" would give 6 August. */
+function dateIn(node: HTMLElement): Date | null {
+  for (const text of leafTexts(node)) {
+    const date = findDate(text);
+    if (date) return date;
+  }
+  return null;
 }
 
 const withoutDate = (text: string) => cleanText(text.replace(DATE_PATTERN, " "));
@@ -126,12 +142,12 @@ function readLinks(root: HTMLElement, pageUrl: string, layout: LinkLayout): Feed
     // Widen from the link until a date is in view, stopping before the block
     // takes in another post, whose date and title would be the wrong ones.
     let block: HTMLElement = link;
-    let publishedAt = findDate(leafTexts(block).join(" "));
+    let publishedAt = dateIn(block);
     while (!publishedAt && block.parentNode) {
       const parent: HTMLElement = block.parentNode;
       if (parent.querySelectorAll("a[href]").some((a) => (postOf(a) ?? sourceUrl) !== sourceUrl)) break;
       block = parent;
-      publishedAt = findDate(leafTexts(block).join(" "));
+      publishedAt = dateIn(block);
     }
     if (!publishedAt) return [];
 

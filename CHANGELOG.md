@@ -7,6 +7,13 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-26
+
+### Fixed
+- Some vendor posts showed the wrong day, because a version number such as
+  "Grok 4.6" next to a month was read as part of the date.
+- An existing model reaching another platform is no longer marked high impact.
+
 ## [1.6.1] - 2026-12-26
 
 ### Fixed
@@ -130,7 +137,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.4.0...v1.5.0
