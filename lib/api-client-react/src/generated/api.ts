@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.0.2
+ * OpenAPI spec version: 1.8.0
  */
 import {
   useMutation,
@@ -38,7 +38,11 @@ import type {
   ListVendors200,
   ListVendorsParams,
   NewsStatus,
+  SubscriberInput,
+  SubscriberStatus,
+  SubscriberToken,
   TriggerIngestionBody,
+  UnsubscribeParams,
   Update,
   UpdatesResponse,
   User,
@@ -1594,4 +1598,228 @@ export function useGetIngestionStatus<TData = Awaited<ReturnType<typeof getInges
 
 
 
+
+export const getCreateSubscriberUrl = () => {
+
+
+
+
+  return `/api/v1/subscribers`
+}
+
+/**
+ * @summary Ask for the weekly brief. Sends a confirmation email
+ */
+export const createSubscriber = async (subscriberInput: SubscriberInput, options?: Parameters<typeof customFetch>[1]): Promise<SubscriberStatus> => {
+
+  return customFetch<SubscriberStatus>(getCreateSubscriberUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(subscriberInput)
+  }
+);}
+
+
+
+
+
+export const getCreateSubscriberMutationKey = () => ['createSubscriber'] as const;
+
+export const getCreateSubscriberMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSubscriber>>, TError,CreateSubscriberMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createSubscriber>>, TError,CreateSubscriberMutationVariables, TContext> => {
+
+const mutationKey = getCreateSubscriberMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSubscriber>>, CreateSubscriberMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createSubscriber(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateSubscriberMutationResult = NonNullable<Awaited<ReturnType<typeof createSubscriber>>>
+    export type CreateSubscriberMutationBody = BodyType<SubscriberInput>
+    export type CreateSubscriberMutationError = ErrorType<void>
+    export type CreateSubscriberMutationVariables = {data: BodyType<SubscriberInput>}
+
+    /** @summary Ask for the weekly brief. Sends a confirmation email */
+export const useCreateSubscriber = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSubscriber>>, TError,CreateSubscriberMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createSubscriber>>,
+        TError,
+        CreateSubscriberMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateSubscriberMutationOptions(options));
+    }
+
+export const getConfirmSubscriberUrl = () => {
+
+
+
+
+  return `/api/v1/subscribers/confirm`
+}
+
+/**
+ * @summary Confirm an email address
+ */
+export const confirmSubscriber = async (subscriberToken: SubscriberToken, options?: Parameters<typeof customFetch>[1]): Promise<SubscriberStatus> => {
+
+  return customFetch<SubscriberStatus>(getConfirmSubscriberUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(subscriberToken)
+  }
+);}
+
+
+
+
+
+export const getConfirmSubscriberMutationKey = () => ['confirmSubscriber'] as const;
+
+export const getConfirmSubscriberMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmSubscriber>>, TError,ConfirmSubscriberMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof confirmSubscriber>>, TError,ConfirmSubscriberMutationVariables, TContext> => {
+
+const mutationKey = getConfirmSubscriberMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof confirmSubscriber>>, ConfirmSubscriberMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  confirmSubscriber(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConfirmSubscriberMutationResult = NonNullable<Awaited<ReturnType<typeof confirmSubscriber>>>
+    export type ConfirmSubscriberMutationBody = BodyType<SubscriberToken>
+    export type ConfirmSubscriberMutationError = ErrorType<void>
+    export type ConfirmSubscriberMutationVariables = {data: BodyType<SubscriberToken>}
+
+    /** @summary Confirm an email address */
+export const useConfirmSubscriber = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmSubscriber>>, TError,ConfirmSubscriberMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof confirmSubscriber>>,
+        TError,
+        ConfirmSubscriberMutationVariables,
+        TContext
+      > => {
+      return useMutation(getConfirmSubscriberMutationOptions(options));
+    }
+
+export const getUnsubscribeUrl = (params?: UnsubscribeParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/subscribers/unsubscribe?${stringifiedParams}` : `/api/v1/subscribers/unsubscribe`
+}
+
+/**
+ * @summary Stop the weekly brief
+ */
+export const unsubscribe = async (subscriberToken?: SubscriberToken,
+    params?: UnsubscribeParams, options?: Parameters<typeof customFetch>[1]): Promise<SubscriberStatus> => {
+
+  return customFetch<SubscriberStatus>(getUnsubscribeUrl(params),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(subscriberToken)
+  }
+);}
+
+
+
+
+
+export const getUnsubscribeMutationKey = () => ['unsubscribe'] as const;
+
+export const getUnsubscribeMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unsubscribe>>, TError,UnsubscribeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof unsubscribe>>, TError,UnsubscribeMutationVariables, TContext> => {
+
+const mutationKey = getUnsubscribeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof unsubscribe>>, UnsubscribeMutationVariables> = (props) => {
+          const {data,params} = props ?? {};
+
+          return  unsubscribe(data,params,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UnsubscribeMutationResult = NonNullable<Awaited<ReturnType<typeof unsubscribe>>>
+    export type UnsubscribeMutationBody = BodyType<SubscriberToken> | undefined
+    export type UnsubscribeMutationError = ErrorType<void>
+    export type UnsubscribeMutationVariables = {data?: BodyType<SubscriberToken>;params?: UnsubscribeParams}
+
+    /** @summary Stop the weekly brief */
+export const useUnsubscribe = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof unsubscribe>>, TError,UnsubscribeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof unsubscribe>>,
+        TError,
+        UnsubscribeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUnsubscribeMutationOptions(options));
+    }
 

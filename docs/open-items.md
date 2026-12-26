@@ -31,3 +31,13 @@ ships. Last reviewed 2026-12-24.
   version and commit it is running (for example `/api/version`) and to include
   both in error logs. Not built yet.
 
+
+## Weekly brief
+- **Sending the brief.** Signup is built, but nothing sends the weekly email
+  yet. It must include the unsubscribe link (`/unsubscribe?token=...`) and the
+  `List-Unsubscribe` and `List-Unsubscribe-Post` headers, which point to
+  `POST /api/v1/subscribers/unsubscribe?token=...`.
+- **Bounces and complaints.** Handle these with Resend webhooks before the
+  list grows.
+- **Sending domain.** Until aukizan.com is verified in Resend, `EMAIL_FROM` can
+  use another domain that Auvane Limited owns. Change the setting afterwards.

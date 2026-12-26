@@ -11,3 +11,4 @@ export * from "./userIdMapping";
 export * from "./regulationItems";
 export * from "./vendorAliases";
 export * from "./newsItemVendors";
+export * from "./subscribers";

@@ -198,6 +198,10 @@ function SidebarContent({
             Sign in
           </button>
         )}
+
+        <Link href="/privacy" onClick={onLinkClick} className="block py-1 text-center text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
+          Privacy
+        </Link>
       </div>
     </>
   );

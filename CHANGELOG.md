@@ -7,6 +7,18 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-26
+
+### Added
+- Signup for a weekly AI vendor brief, on the main feed and the Daily Brief.
+  New subscribers confirm their address from an email before they are added.
+- Pages to confirm an address and to unsubscribe.
+- A privacy page, linked from the menu and the signup form.
+
+### Changed
+- The main feed is headed "Latest AI vendor updates" instead of "Today's AI
+  Intelligence", because it also shows older updates.
+
 ## [1.7.1] - 2026-12-26
 
 ### Fixed
@@ -164,7 +176,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.1...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.3...v1.7.0
 [1.6.3]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.2...v1.6.3

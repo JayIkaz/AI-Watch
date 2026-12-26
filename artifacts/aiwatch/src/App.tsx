@@ -23,6 +23,8 @@ import ModelReleases from "./pages/ModelReleases";
 import ApiChanges from "./pages/ApiChanges";
 import RegulationPolicy from "./pages/RegulationPolicy";
 import Alerts from "./pages/Alerts";
+import Privacy from "./pages/Privacy";
+import { ConfirmSubscription, Unsubscribe } from "./pages/SubscriptionLink";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -52,6 +54,9 @@ function Router() {
       <Route path="/alerts" component={Alerts} />
       <Route path="/settings" component={Settings} />
       <Route path="/login" component={Login} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/subscribe/confirm" component={ConfirmSubscription} />
+      <Route path="/unsubscribe" component={Unsubscribe} />
       <Route component={NotFound} />
     </Switch>
   );
