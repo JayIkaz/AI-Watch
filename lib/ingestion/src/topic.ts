@@ -6,7 +6,7 @@ const AI_TERMS = [
   "a\\.?i\\.?", "agi", "artificial intelligence", "superintelligence", "machine learning", "deep learning",
   "neural net(?:work)?s?", "generative", "genai", "agentic", "vibe[- ]cod\\w*", "deepfakes?", "chatbots?",
   "llms?", "language models?", "(?:foundation|frontier|reasoning|open[- ]weights?) models?",
-  "openai", "chatgpt", "gpt(?:-?\\d[\\w.]*)?", "sam altman", "anthropic", "claude", "deepmind", "gemini", "xai", "grok",
+  "openai", "chatgpt", "gpt(?:-?\\d[\\w.]*)?", "sam altman", "anthropic", "claude", "deepmind", "gemini", "xai", "spacex ?ai", "spacexsi", "spacex super intelligence", "grok",
   "llama", "mistral", "deepseek", "copilot", "perplexity", "midjourney", "hugging ?face", "nvidia", "jensen huang",
 ];
 const AI_PATTERN = new RegExp(`(?<![\\p{L}\\p{N}])(?:${AI_TERMS.join("|")})(?![\\p{L}\\p{N}])`, "iu");
