@@ -12,9 +12,11 @@
 Events are added by `artifacts/api-server/src/routes/subscribers.ts` and never
 changed. They hold no email addresses.
 
-`source` comes from `utm_source` on the link, or the referring website.
-`campaign` comes from `utm_campaign`. Links in posts should carry both, for
-example `https://www.aukizan.com/?utm_source=linkedin&utm_campaign=ico-test`.
+`source` comes from `ref` on the link, then `utm_source`, then the referring
+website. `campaign` comes from `post`, then `utm_campaign`. Links in posts should
+carry `ref` and `post`, because some browsers and extensions remove `utm_`
+labels. For example `https://www.aukizan.com/?ref=linkedin&post=ico-test`.
+Use letters, numbers, dots, hyphens and underscores only, up to 60 characters.
 
 ## Page views
 Vercel Web Analytics, without cookies. Page paths only.
