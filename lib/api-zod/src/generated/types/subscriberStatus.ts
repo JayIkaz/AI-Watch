@@ -3,10 +3,19 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.8.0
+ * OpenAPI spec version: 1.9.0
  */
 import type { SubscriberStatusStatus } from './subscriberStatusStatus';
 
 export interface SubscriberStatus {
   status: SubscriberStatusStatus;
+  /** Delivery day in the UK. 1 is Monday and 5 is Friday */
+  day?: number;
+  /** Delivery hour in UK time. 8, 12 or 17 */
+  hour?: number;
+  /**
+     * When the next brief is due, as an ISO 8601 time
+     * @nullable
+     */
+  nextSendAt?: string | null;
 }

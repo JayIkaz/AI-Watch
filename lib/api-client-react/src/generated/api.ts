@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.8.0
+ * OpenAPI spec version: 1.9.0
  */
 import {
   useMutation,
@@ -21,7 +21,9 @@ import type {
 
 import type {
   ApiKeyCreated,
+  BriefApproval,
   CreateApiKeyBody,
+  DeliveryPreferencesInput,
   ErrorResponse,
   FlagUpdateBody,
   GetVendorCountsParams,
@@ -1741,6 +1743,150 @@ export const useConfirmSubscriber = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getConfirmSubscriberMutationOptions(options));
+    }
+
+export const getDeliveryPreferencesUrl = () => {
+
+
+
+
+  return `/api/v1/subscribers/preferences`
+}
+
+/**
+ * @summary Read or change the delivery day and hour
+ */
+export const deliveryPreferences = async (deliveryPreferencesInput: DeliveryPreferencesInput, options?: Parameters<typeof customFetch>[1]): Promise<SubscriberStatus> => {
+
+  return customFetch<SubscriberStatus>(getDeliveryPreferencesUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(deliveryPreferencesInput)
+  }
+);}
+
+
+
+
+
+export const getDeliveryPreferencesMutationKey = () => ['deliveryPreferences'] as const;
+
+export const getDeliveryPreferencesMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deliveryPreferences>>, TError,DeliveryPreferencesMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deliveryPreferences>>, TError,DeliveryPreferencesMutationVariables, TContext> => {
+
+const mutationKey = getDeliveryPreferencesMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deliveryPreferences>>, DeliveryPreferencesMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  deliveryPreferences(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeliveryPreferencesMutationResult = NonNullable<Awaited<ReturnType<typeof deliveryPreferences>>>
+    export type DeliveryPreferencesMutationBody = BodyType<DeliveryPreferencesInput>
+    export type DeliveryPreferencesMutationError = ErrorType<void>
+    export type DeliveryPreferencesMutationVariables = {data: BodyType<DeliveryPreferencesInput>}
+
+    /** @summary Read or change the delivery day and hour */
+export const useDeliveryPreferences = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deliveryPreferences>>, TError,DeliveryPreferencesMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deliveryPreferences>>,
+        TError,
+        DeliveryPreferencesMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeliveryPreferencesMutationOptions(options));
+    }
+
+export const getApproveBriefIssueUrl = () => {
+
+
+
+
+  return `/api/v1/brief-issues/approve`
+}
+
+/**
+ * @summary Approve an issue of the weekly brief. For the owner
+ */
+export const approveBriefIssue = async (subscriberToken: SubscriberToken, options?: Parameters<typeof customFetch>[1]): Promise<BriefApproval> => {
+
+  return customFetch<BriefApproval>(getApproveBriefIssueUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(subscriberToken)
+  }
+);}
+
+
+
+
+
+export const getApproveBriefIssueMutationKey = () => ['approveBriefIssue'] as const;
+
+export const getApproveBriefIssueMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof approveBriefIssue>>, TError,ApproveBriefIssueMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof approveBriefIssue>>, TError,ApproveBriefIssueMutationVariables, TContext> => {
+
+const mutationKey = getApproveBriefIssueMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof approveBriefIssue>>, ApproveBriefIssueMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  approveBriefIssue(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ApproveBriefIssueMutationResult = NonNullable<Awaited<ReturnType<typeof approveBriefIssue>>>
+    export type ApproveBriefIssueMutationBody = BodyType<SubscriberToken>
+    export type ApproveBriefIssueMutationError = ErrorType<void>
+    export type ApproveBriefIssueMutationVariables = {data: BodyType<SubscriberToken>}
+
+    /** @summary Approve an issue of the weekly brief. For the owner */
+export const useApproveBriefIssue = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof approveBriefIssue>>, TError,ApproveBriefIssueMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof approveBriefIssue>>,
+        TError,
+        ApproveBriefIssueMutationVariables,
+        TContext
+      > => {
+      return useMutation(getApproveBriefIssueMutationOptions(options));
     }
 
 export const getUnsubscribeUrl = (params?: UnsubscribeParams,) => {

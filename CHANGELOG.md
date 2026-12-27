@@ -7,6 +7,19 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-27
+
+### Added
+- The weekly brief is sent by email, starting in the week of 4 January 2027.
+- Subscribers can choose the day, Monday to Friday, and the time: 8am, 12 noon
+  or 5pm in the UK. The default is Tuesday at 8am.
+- A welcome email, with the date of the first brief.
+- The Aukizan logo on every email, and an unsubscribe button in mail apps that
+  support it.
+
+### Changed
+- The confirmation email has a new design and clearer wording.
+
 ## [1.8.0] - 2026-12-26
 
 ### Added
@@ -176,7 +189,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.6.3...v1.7.0

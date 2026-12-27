@@ -94,6 +94,10 @@ Always typecheck from the root. Every package extends `tsconfig.base.json` and u
 | `RESEND_API_KEY` | Resend key with sending access, used for signup emails |
 | `EMAIL_FROM` | Full sender, for example `Aukizan <brief@aukizan.com>`. The domain must be verified in Resend. Signup is unavailable until this and `RESEND_API_KEY` are set |
 | `EMAIL_REPLY_TO` | Optional. Address that receives replies |
+| `CRON_SECRET` | Protects the hourly job that sends the weekly brief. Vercel Cron sends it. Without it, nothing is sent |
+| `BRIEF_REVIEW_TO` | Address that receives each draft brief with its approval link |
+| `BRIEF_DAILY_EMAIL_LIMIT` | Optional. Most briefs sent in 24 hours. Defaults to 80 |
+| `PUBLIC_API_URL` | Optional. API address for one-click unsubscribe. Defaults to the production API |
 | `SITE_URL` | Optional. Used in email links. Defaults to `https://www.aukizan.com` |
 | `SIGNUP_DAILY_EMAIL_LIMIT` | Optional. Most confirmation emails sent in 24 hours. Defaults to 50 |
 
@@ -121,7 +125,7 @@ All routes are mounted under `/api`. The full contract is in [`lib/api-spec/open
 | `GET /api/v1/news` | News items |
 | `GET /api/v1/regulations` | AI regulation tracker |
 | `GET /api/v1/ingestion/status`, `/news/status` | Ingestion pipeline status |
-| `POST /api/v1/subscribers`, `/subscribers/confirm`, `/subscribers/unsubscribe` | Weekly brief signup |
+| `POST /api/v1/subscribers`, `/subscribers/confirm`, `/subscribers/preferences`, `/subscribers/unsubscribe` | Weekly brief signup and delivery times |
 
 Signed-in routes cover user preferences and API keys (`/api/v1/users/preferences`, `/api/v1/apikeys`). Public read routes are edge-cached.
 

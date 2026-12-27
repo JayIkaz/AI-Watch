@@ -15,7 +15,7 @@ export default function Privacy() {
     <Layout>
       <article className="max-w-2xl">
         <h1 className="text-3xl font-display font-bold text-foreground mb-1">Privacy</h1>
-        <p className="text-muted-foreground">Last updated 26 December 2026</p>
+        <p className="text-muted-foreground">Last updated 27 December 2026</p>
 
         <Section title="Who is responsible">
           <p>Auvane Limited, trading as Aukizan, is responsible for the personal data described here. It is registered in England and Wales, company number 13726607. Registered office: 61 Bridge Street, Kington, United Kingdom, HR5 3DJ.</p>
@@ -27,6 +27,7 @@ export default function Privacy() {
           <ul>
             <li>your email address</li>
             <li>the dates you signed up, confirmed and unsubscribed</li>
+            <li>the day and time you want the brief, and which issues we sent you</li>
             <li>the website or campaign that brought you here, if your browser or the link shows it</li>
           </ul>
           <p>We use this to send the brief and to see which channels bring subscribers. The legal basis for sending the brief is your consent. You can withdraw it at any time with the unsubscribe link in every brief. The legal basis for measuring channels is our legitimate interest in knowing where to promote Aukizan.</p>

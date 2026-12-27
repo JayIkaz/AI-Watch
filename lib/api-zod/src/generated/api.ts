@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.8.0
+ * OpenAPI spec version: 1.9.0
  */
 import * as zod from 'zod';
 
@@ -457,7 +457,10 @@ export const CreateSubscriberBody = zod.object({
 })
 
 export const CreateSubscriberResponse = zod.object({
-  "status": zod.enum(['check_inbox', 'confirmed', 'unsubscribed'])
+  "status": zod.enum(['check_inbox', 'confirmed', 'unsubscribed']),
+  "day": zod.int().optional().describe('Delivery day in the UK. 1 is Monday and 5 is Friday'),
+  "hour": zod.int().optional().describe('Delivery hour in UK time. 8, 12 or 17'),
+  "nextSendAt": zod.string().nullish().describe('When the next brief is due, as an ISO 8601 time')
 })
 
 
@@ -469,7 +472,45 @@ export const ConfirmSubscriberBody = zod.object({
 })
 
 export const ConfirmSubscriberResponse = zod.object({
-  "status": zod.enum(['check_inbox', 'confirmed', 'unsubscribed'])
+  "status": zod.enum(['check_inbox', 'confirmed', 'unsubscribed']),
+  "day": zod.int().optional().describe('Delivery day in the UK. 1 is Monday and 5 is Friday'),
+  "hour": zod.int().optional().describe('Delivery hour in UK time. 8, 12 or 17'),
+  "nextSendAt": zod.string().nullish().describe('When the next brief is due, as an ISO 8601 time')
+})
+
+
+/**
+ * @summary Read or change the delivery day and hour
+ */
+export const deliveryPreferencesBodyDayMin = 1;
+export const deliveryPreferencesBodyDayMax = 5;
+
+
+
+export const DeliveryPreferencesBody = zod.object({
+  "token": zod.string(),
+  "day": zod.int().min(deliveryPreferencesBodyDayMin).max(deliveryPreferencesBodyDayMax).optional(),
+  "hour": zod.union([zod.literal(8),zod.literal(12),zod.literal(17)]).optional()
+})
+
+export const DeliveryPreferencesResponse = zod.object({
+  "status": zod.enum(['check_inbox', 'confirmed', 'unsubscribed']),
+  "day": zod.int().optional().describe('Delivery day in the UK. 1 is Monday and 5 is Friday'),
+  "hour": zod.int().optional().describe('Delivery hour in UK time. 8, 12 or 17'),
+  "nextSendAt": zod.string().nullish().describe('When the next brief is due, as an ISO 8601 time')
+})
+
+
+/**
+ * @summary Approve an issue of the weekly brief. For the owner
+ */
+export const ApproveBriefIssueBody = zod.object({
+  "token": zod.string().optional()
+})
+
+export const ApproveBriefIssueResponse = zod.object({
+  "status": zod.enum(['approved']),
+  "weekOf": zod.string().describe('The Monday of the week in which the issue goes out')
 })
 
 
@@ -485,7 +526,10 @@ export const UnsubscribeBody = zod.object({
 })
 
 export const UnsubscribeResponse = zod.object({
-  "status": zod.enum(['check_inbox', 'confirmed', 'unsubscribed'])
+  "status": zod.enum(['check_inbox', 'confirmed', 'unsubscribed']),
+  "day": zod.int().optional().describe('Delivery day in the UK. 1 is Monday and 5 is Friday'),
+  "hour": zod.int().optional().describe('Delivery hour in UK time. 8, 12 or 17'),
+  "nextSendAt": zod.string().nullish().describe('When the next brief is due, as an ISO 8601 time')
 })
 
 

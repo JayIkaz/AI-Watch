@@ -7,6 +7,8 @@
 | How many people subscribe? | Subscribers with status `confirmed` | `subscribers` |
 | Which channels bring them? | Confirmed subscribers by `source` and `campaign` | `subscribers` |
 | How many confirm? | `subscription_confirmed` divided by `confirmation_sent`, per subscriber | `subscriber_events` |
+| Which days and times are popular? | Confirmed subscribers by `send_day` and `send_hour`, and `delivery_time_changed` | `subscribers`, `subscriber_events` |
+| Is each issue delivered? | Rows with `sent_at`, per issue | `brief_deliveries` |
 | How many leave? | `subscription_ended` per week | `subscriber_events` |
 
 Events are added by `artifacts/api-server/src/routes/subscribers.ts` and never
