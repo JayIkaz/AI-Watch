@@ -3,8 +3,38 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.7.0
+ * OpenAPI spec version: 1.8.0
  */
+export interface SubscriberInput {
+  email: string;
+  /**
+     * Where the person came from, for example "linkedin"
+     * @nullable
+     */
+  source?: string | null;
+  /** @nullable */
+  campaign?: string | null;
+  /** Leave empty. Used to catch bots */
+  website?: string;
+}
+
+export interface SubscriberToken {
+  token?: string;
+}
+
+export type SubscriberStatusStatus = typeof SubscriberStatusStatus[keyof typeof SubscriberStatusStatus];
+
+
+export const SubscriberStatusStatus = {
+  check_inbox: 'check_inbox',
+  confirmed: 'confirmed',
+  unsubscribed: 'unsubscribed',
+} as const;
+
+export interface SubscriberStatus {
+  status: SubscriberStatusStatus;
+}
+
 export interface AuthUser {
   id: string;
   /** @nullable */
@@ -489,5 +519,10 @@ export type ListRegulationsParams = {
   limit?: number;
   /** @minimum 0 */
   offset?: number;
+};
+
+export type UnsubscribeParams = {
+  /** Used by one-click unsubscribe in mail apps, instead of the request body */
+  token?: string;
 };
 

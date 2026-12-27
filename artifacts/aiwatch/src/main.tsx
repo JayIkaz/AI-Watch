@@ -2,6 +2,8 @@ import { createRoot } from "react-dom/client";
 import { setBaseUrl } from "@workspace/api-client-react";
 import App from "./App";
 import "./index.css";
+// Loaded first so that it reads the address the visitor arrived with.
+import "./lib/signupSource";
 
 // Call the API on its own origin rather than being proxied through this
 // project's /api/* rewrite.

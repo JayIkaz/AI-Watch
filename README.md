@@ -91,6 +91,11 @@ Always typecheck from the root. Every package extends `tsconfig.base.json` and u
 | `DATABASE_POOL_URL` | Optional. The same Supabase pooler in transaction mode (port 6543), used for ordinary queries so they stop counting against the session-mode connection cap. Falls back to `DATABASE_URL` when unset |
 | `DATABASE_POOL_MAX` | Optional. Maximum database connections per instance |
 | `LOG_LEVEL` | Optional. Log verbosity |
+| `RESEND_API_KEY` | Resend key with sending access, used for signup emails |
+| `EMAIL_FROM` | Full sender, for example `Aukizan <brief@aukizan.com>`. The domain must be verified in Resend. Signup is unavailable until this and `RESEND_API_KEY` are set |
+| `EMAIL_REPLY_TO` | Optional. Address that receives replies |
+| `SITE_URL` | Optional. Used in email links. Defaults to `https://www.aukizan.com` |
+| `SIGNUP_DAILY_EMAIL_LIMIT` | Optional. Most confirmation emails sent in 24 hours. Defaults to 50 |
 
 ### Frontend (build time)
 
@@ -116,6 +121,7 @@ All routes are mounted under `/api`. The full contract is in [`lib/api-spec/open
 | `GET /api/v1/news` | News items |
 | `GET /api/v1/regulations` | AI regulation tracker |
 | `GET /api/v1/ingestion/status`, `/news/status` | Ingestion pipeline status |
+| `POST /api/v1/subscribers`, `/subscribers/confirm`, `/subscribers/unsubscribe` | Weekly brief signup |
 
 Signed-in routes cover user preferences and API keys (`/api/v1/users/preferences`, `/api/v1/apikeys`). Public read routes are edge-cached.
 

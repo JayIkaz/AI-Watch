@@ -9,3 +9,13 @@ export const adminTriggerRateLimit = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
 });
+
+// Signup form. The daily email limit in routes/subscribers.ts is the firm one,
+// because it is counted in the database.
+export const signupRateLimit = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "busy", message: "Too many attempts. Try again in an hour." },
+});

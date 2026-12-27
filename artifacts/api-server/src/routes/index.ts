@@ -9,6 +9,7 @@ import ingestionRouter from "./ingestion";
 import newsRouter from "./news";
 import likesRouter from "./likes";
 import regulationsRouter from "./regulations";
+import subscribersRouter from "./subscribers";
 
 const router: IRouter = Router();
 
@@ -22,5 +23,6 @@ router.use(ingestionRouter);
 router.use(newsRouter);
 router.use(likesRouter);
 router.use(regulationsRouter);
+router.use(subscribersRouter);
 
 export default router;

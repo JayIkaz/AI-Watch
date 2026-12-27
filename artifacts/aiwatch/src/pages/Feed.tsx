@@ -9,6 +9,7 @@ import { Filter, X, Database, CheckCircle2, Zap, Search, TrendingUp, DollarSign,
 import { cn } from "@/lib/utils";
 import { useFeedPrefs } from "@/contexts/FeedPrefsContext";
 import { useSearchParams } from "wouter";
+import { BriefSignup } from "@/components/BriefSignup";
 import { MobileSearchBar } from "@/components/MobileSearchBar";
 
 type QuickFilter = "high-impact" | "model-releases" | "pricing" | "api-changes" | "safety" | "last-24h";
@@ -233,7 +234,7 @@ export default function Feed() {
 
           {/* Header */}
           <div className="mb-6">
-            <h1 className="text-3xl font-display font-bold text-foreground mb-1">Today's AI Intelligence</h1>
+            <h1 className="text-3xl font-display font-bold text-foreground mb-1">Latest AI vendor updates</h1>
             <p className="text-muted-foreground">Ranked AI model releases, API changes, pricing updates, and industry signals.</p>
           </div>
 
@@ -254,6 +255,8 @@ export default function Feed() {
               </div>
             ))}
           </div>
+
+          <BriefSignup className="mb-6" />
 
           {/* Quick filter chips */}
           <div className="flex flex-wrap gap-2 mb-5">

@@ -57,6 +57,13 @@
       "when": 1798321744608,
       "tag": "0007_in_effect_status",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798327638082,
+      "tag": "0008_subscribers",
+      "breakpoints": true
     }
   ]
 }

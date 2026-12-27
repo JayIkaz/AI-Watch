@@ -4,6 +4,7 @@ import { Loader2, Zap, BookOpen, ExternalLink, ShieldAlert, ArrowRight, DollarSi
 import { formatDistanceToNow } from "date-fns";
 import { cn, getCategoryColor, decodeHtml, getPublishedDate } from "@/lib/utils";
 import { Link } from "wouter";
+import { BriefSignup } from "@/components/BriefSignup";
 
 function getRecommendedAction(slug: string): string {
   const map: Record<string, string> = {
@@ -198,6 +199,8 @@ export default function DailyBrief() {
                 </div>
               );
             })}
+
+            <BriefSignup />
 
             <div className="pt-4 text-center">
               <Link

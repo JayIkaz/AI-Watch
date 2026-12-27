@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.7.0
+ * OpenAPI spec version: 1.8.0
  */
 import * as zod from 'zod';
 
@@ -443,6 +443,49 @@ export const GetIngestionStatusResponse = zod.object({
   "lastRunItemsProcessed": zod.int(),
   "lastRunErrors": zod.int(),
   "queuedVendors": zod.int()
+})
+
+
+/**
+ * @summary Ask for the weekly brief. Sends a confirmation email
+ */
+export const CreateSubscriberBody = zod.object({
+  "email": zod.email(),
+  "source": zod.string().nullish().describe('Where the person came from, for example "linkedin"'),
+  "campaign": zod.string().nullish(),
+  "website": zod.string().optional().describe('Leave empty. Used to catch bots')
+})
+
+export const CreateSubscriberResponse = zod.object({
+  "status": zod.enum(['check_inbox', 'confirmed', 'unsubscribed'])
+})
+
+
+/**
+ * @summary Confirm an email address
+ */
+export const ConfirmSubscriberBody = zod.object({
+  "token": zod.string().optional()
+})
+
+export const ConfirmSubscriberResponse = zod.object({
+  "status": zod.enum(['check_inbox', 'confirmed', 'unsubscribed'])
+})
+
+
+/**
+ * @summary Stop the weekly brief
+ */
+export const UnsubscribeQueryParams = zod.object({
+  "token": zod.coerce.string().optional().describe('Used by one-click unsubscribe in mail apps, instead of the request body')
+})
+
+export const UnsubscribeBody = zod.object({
+  "token": zod.string().optional()
+})
+
+export const UnsubscribeResponse = zod.object({
+  "status": zod.enum(['check_inbox', 'confirmed', 'unsubscribed'])
 })
 
 
