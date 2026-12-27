@@ -15,7 +15,12 @@ function read(): { source?: string; campaign?: string } {
   } catch {
     // An unreadable referrer is treated as none.
   }
-  return { source: clean(params.get("utm_source")) ?? referrer, campaign: clean(params.get("utm_campaign")) };
+  // Some browsers and extensions remove utm_ labels from links, so our own links
+  // use "ref" and "post" instead. The utm_ ones still work.
+  return {
+    source: clean(params.get("ref")) ?? clean(params.get("utm_source")) ?? referrer,
+    campaign: clean(params.get("post")) ?? clean(params.get("utm_campaign")),
+  };
 }
 
 // Read once, when the site first loads.
