@@ -64,6 +64,13 @@
       "when": 1798327638082,
       "tag": "0008_subscribers",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798385022549,
+      "tag": "0009_weekly_brief",
+      "breakpoints": true
     }
   ]
 }

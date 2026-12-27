@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.8.0
+ * OpenAPI spec version: 1.9.0
  */
 
 export * from './apiKeyCreated';
@@ -11,9 +11,13 @@ export * from './apiKeyInfo';
 export * from './authorizationSessionHeaderParameter';
 export * from './authUser';
 export * from './authUserEnvelope';
+export * from './briefApproval';
+export * from './briefApprovalStatus';
 export * from './category';
 export * from './categoryRef';
 export * from './createApiKeyBody';
+export * from './deliveryPreferencesInput';
+export * from './deliveryPreferencesInputHour';
 export * from './errorEnvelope';
 export * from './errorResponse';
 export * from './flagUpdateBody';

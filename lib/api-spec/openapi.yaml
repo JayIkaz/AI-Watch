@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Api
-  version: 1.8.0
+  version: 1.9.0
   description: AIWatch API - Unified AI update intelligence feed
 servers:
   - url: /api
@@ -583,6 +583,50 @@ paths:
         "410":
           description: The link has expired
 
+  /v1/subscribers/preferences:
+    post:
+      operationId: deliveryPreferences
+      tags: [subscribers]
+      summary: Read or change the delivery day and hour
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeliveryPreferencesInput"
+      responses:
+        "200":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubscriberStatus"
+        "400":
+          description: The day or hour is not offered
+        "404":
+          description: The link is not valid
+
+  /v1/brief-issues/approve:
+    post:
+      operationId: approveBriefIssue
+      tags: [subscribers]
+      summary: Approve an issue of the weekly brief. For the owner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscriberToken"
+      responses:
+        "200":
+          description: Done
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BriefApproval"
+        "404":
+          description: The link is not valid
+
   /v1/subscribers/unsubscribe:
     post:
       operationId: unsubscribe
@@ -652,6 +696,31 @@ components:
         token:
           type: string
 
+    DeliveryPreferencesInput:
+      type: object
+      required: [token]
+      properties:
+        token:
+          type: string
+        day:
+          type: integer
+          minimum: 1
+          maximum: 5
+        hour:
+          type: integer
+          enum: [8, 12, 17]
+
+    BriefApproval:
+      type: object
+      required: [status, weekOf]
+      properties:
+        status:
+          type: string
+          enum: [approved]
+        weekOf:
+          type: string
+          description: The Monday of the week in which the issue goes out
+
     SubscriberStatus:
       type: object
       required: [status]
@@ -659,6 +728,16 @@ components:
         status:
           type: string
           enum: [check_inbox, confirmed, unsubscribed]
+        day:
+          type: integer
+          description: Delivery day in the UK. 1 is Monday and 5 is Friday
+        hour:
+          type: integer
+          description: Delivery hour in UK time. 8, 12 or 17
+        nextSendAt:
+          type: string
+          nullable: true
+          description: When the next brief is due, as an ISO 8601 time
 
     AuthUser:
       type: object

@@ -10,6 +10,7 @@ import newsRouter from "./news";
 import likesRouter from "./likes";
 import regulationsRouter from "./regulations";
 import subscribersRouter from "./subscribers";
+import briefRouter from "./brief";
 
 const router: IRouter = Router();
 
@@ -24,5 +25,6 @@ router.use(newsRouter);
 router.use(likesRouter);
 router.use(regulationsRouter);
 router.use(subscribersRouter);
+router.use(briefRouter);
 
 export default router;

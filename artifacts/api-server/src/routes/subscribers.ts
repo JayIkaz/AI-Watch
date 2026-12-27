@@ -1,10 +1,12 @@
 import { randomBytes } from "node:crypto";
 import { Router, type IRouter } from "express";
-import { db, subscribersTable, subscriberEventsTable } from "@workspace/db";
+import { db, briefDeliveriesTable, briefIssuesTable, subscribersTable, subscriberEventsTable, type Subscriber } from "@workspace/db";
 import { and, eq, gt, lt, sql } from "drizzle-orm";
 import { z } from "zod/v4";
-import { confirmationEmail, emailSettings, sendEmail } from "../lib/email";
+import { emailSettings, sendEmail, unsubscribeHeaders } from "../lib/email";
+import { confirmationEmail, welcomeEmail } from "../lib/emailTemplates";
 import { logger } from "../lib/logger";
+import { SEND_DAYS, SEND_HOURS, endOfWeek, nextSlot, weekOf } from "../lib/schedule";
 import { signupRateLimit } from "../middlewares/rateLimit";
 
 const router: IRouter = Router();
@@ -32,10 +34,18 @@ const signupSchema = z.object({
   // Hidden from people. Only bots fill it in.
   website: z.string().optional(),
 });
-const tokenSchema = z.string().regex(/^[a-f0-9]{48}$/);
+export const tokenSchema = z.string().regex(/^[a-f0-9]{48}$/);
+
+const preferencesSchema = z.object({
+  day: z.number().refine((v) => (SEND_DAYS as readonly number[]).includes(v)),
+  hour: z.number().refine((v) => (SEND_HOURS as readonly number[]).includes(v)),
+});
+
+const delivery = (s: Pick<Subscriber, "sendDay" | "sendHour" | "nextSendAt">) =>
+  ({ status: "confirmed", day: s.sendDay, hour: s.sendHour, nextSendAt: s.nextSendAt?.toISOString() ?? null });
 
 type Tx = Pick<typeof db, "insert">;
-const record = (tx: Tx, subscriberId: number, eventName: string, properties: Record<string, string | null> = {}) =>
+const record = (tx: Tx, subscriberId: number, eventName: string, properties: Record<string, string | number | null> = {}) =>
   tx.insert(subscriberEventsTable).values({ subscriberId, eventName, properties });
 
 // POST /v1/subscribers — ask for the weekly brief. The answer is the same
@@ -124,22 +134,74 @@ router.post("/v1/subscribers/confirm", async (req, res) => {
       res.status(404).json({ error: "invalid_link" });
       return;
     }
+    let current: Pick<Subscriber, "sendDay" | "sendHour" | "nextSendAt"> = subscriber;
     if (subscriber.status === "pending") {
       if (Date.now() - (subscriber.confirmationSentAt?.getTime() ?? 0) > LINK_VALID_FOR) {
         res.status(410).json({ error: "expired_link" });
         return;
       }
-      await db.transaction(async (tx) => {
+      const nextSendAt = nextSlot(subscriber.sendDay, subscriber.sendHour, new Date());
+      current = { ...subscriber, nextSendAt };
+      const confirmed = await db.transaction(async (tx) => {
         const changed = await tx.update(subscribersTable)
-          .set({ status: "confirmed", confirmedAt: new Date(), unsubscribedAt: null })
+          .set({ status: "confirmed", confirmedAt: new Date(), unsubscribedAt: null, nextSendAt })
           .where(and(eq(subscribersTable.id, subscriber.id), eq(subscribersTable.status, "pending")))
           .returning({ id: subscribersTable.id });
         if (changed.length) await record(tx, subscriber.id, "subscription_confirmed", { source: subscriber.source, campaign: subscriber.campaign });
+        return changed.length > 0;
       });
+      // They are subscribed even if this email fails, so a failure is only logged.
+      if (confirmed) {
+        const key = `welcome-${subscriber.id}-${Math.floor(Date.now() / RESEND_AFTER)}`;
+        await sendEmail(subscriber.email, welcomeEmail(subscriber.token, nextSendAt), key, unsubscribeHeaders(subscriber.token));
+      }
     }
-    res.json({ status: "confirmed" });
+    res.json(delivery(current));
   } catch (err) {
     logger.error({ reason: err instanceof Error ? err.name : "unknown" }, "Confirming a subscription failed");
+    res.status(500).json({ error: "failed" });
+  }
+});
+
+// POST /v1/subscribers/preferences — reads the delivery day and hour, or changes
+// them when both are given.
+router.post("/v1/subscribers/preferences", async (req, res) => {
+  const token = tokenSchema.safeParse(req.body?.token);
+  if (!token.success) {
+    res.status(404).json({ error: "invalid_link" });
+    return;
+  }
+  const changing = req.body.day !== undefined || req.body.hour !== undefined;
+  const wanted = preferencesSchema.safeParse(req.body);
+  if (changing && !wanted.success) {
+    res.status(400).json({ error: "invalid_time", message: "Choose one of the days and times listed." });
+    return;
+  }
+  try {
+    const [subscriber] = await db.select().from(subscribersTable).where(eq(subscribersTable.token, token.data));
+    if (!subscriber || subscriber.status !== "confirmed") {
+      res.status(404).json({ error: "invalid_link" });
+      return;
+    }
+    const same = wanted.success && wanted.data.day === subscriber.sendDay && wanted.data.hour === subscriber.sendHour;
+    if (!changing || !wanted.success || same) {
+      res.json(delivery(subscriber));
+      return;
+    }
+    const { day, hour } = wanted.data;
+    // Anyone who has had this week's issue is next due one the week after.
+    const now = new Date();
+    const [received] = await db.select({ id: briefDeliveriesTable.id }).from(briefDeliveriesTable)
+      .innerJoin(briefIssuesTable, eq(briefIssuesTable.id, briefDeliveriesTable.issueId))
+      .where(and(eq(briefDeliveriesTable.subscriberId, subscriber.id), eq(briefIssuesTable.weekOf, weekOf(now))));
+    const next = { sendDay: day, sendHour: hour, nextSendAt: nextSlot(day, hour, received ? endOfWeek(now) : now) };
+    await db.transaction(async (tx) => {
+      await tx.update(subscribersTable).set(next).where(eq(subscribersTable.id, subscriber.id));
+      await record(tx, subscriber.id, "delivery_time_changed", { day, hour });
+    });
+    res.json(delivery(next));
+  } catch (err) {
+    logger.error({ reason: err instanceof Error ? err.name : "unknown" }, "Changing a delivery time failed");
     res.status(500).json({ error: "failed" });
   }
 });
