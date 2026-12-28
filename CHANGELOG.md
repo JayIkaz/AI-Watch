@@ -7,6 +7,14 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-28
+
+### Changed
+- The weekly brief has a new design. Each update starts with what to do, and
+  dates appear as calendar tiles.
+- All emails have darker text and larger headings.
+- The confirmation and welcome emails are shorter.
+
 ## [1.9.0] - 2026-12-27
 
 ### Added
@@ -189,7 +197,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.0...v1.7.1

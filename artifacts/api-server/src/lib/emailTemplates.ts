@@ -25,29 +25,38 @@ export const briefContentSchema = z.object({
 export type BriefContent = z.infer<typeof briefContentSchema>;
 export interface EmailMessage { subject: string; text: string; html: string }
 
-const INK = "#211A35";
-const MUTED = "#575066";
-const PURPLE = "#5B45C9";
-const LINE = "#DDD3BC";
+const INK = "#120E22";
+const MUTED = "#443D57";
+const PURPLE = "#4B35BD";
+const LILAC = "#ECE8FD";
 const PAPER = "#FAF7EF";
 const SANS = "font-family:Arial,Helvetica,sans-serif;";
 const SERIF = "font-family:Georgia,'Times New Roman',serif;";
 
 const esc = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const para = (html: string, size = 16, colour = INK, gap = 16) =>
-  `<p style="margin:0 0 ${gap}px;${SANS}font-size:${size}px;line-height:1.6;color:${colour};">${html}</p>`;
-const h1 = (text: string) => `<h1 style="margin:0 0 14px;${SERIF}font-size:27px;line-height:1.25;color:${INK};">${esc(text)}</h1>`;
-const h2 = (text: string) => `<h2 style="margin:0 0 12px;${SERIF}font-size:20px;line-height:1.3;color:${INK};">${esc(text)}</h2>`;
-const rule = `<div style="border-top:1px solid ${LINE};margin:22px 0;font-size:0;line-height:0;">&nbsp;</div>`;
+// Escapes text, and keeps model names such as GPT-4o on one line.
+const copy = (value: string) => esc(value).replace(/\bGPT-[\w.]*\w/g, `<span style="white-space:nowrap;">$&</span>`);
+const table = (rows: string, style = "") =>
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"${style ? ` style="${style}"` : ""}>${rows}</table>`;
+const para = (html: string, size = 16, colour = INK, gap = 14) =>
+  `<p style="margin:0 0 ${gap}px;${SANS}font-size:${size}px;line-height:1.55;color:${colour};">${html}</p>`;
+const heading = (tag: "h1" | "h2", text: string, size: number, gap: number, colour = INK) =>
+  `<${tag} style="margin:0 0 ${gap}px;${SERIF}font-size:${size}px;font-weight:700;line-height:1.22;color:${colour};">${copy(text)}</${tag}>`;
 const link = (href: string, text: string, colour = PURPLE) => `<a href="${esc(href)}" style="color:${colour};">${esc(text)}</a>`;
 const button = (href: string, text: string) =>
   `<p style="margin:8px 0 24px;"><a href="${esc(href)}" style="display:inline-block;background:${PURPLE};color:#FFFFFF;${SANS}font-size:16px;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:8px;">${esc(text)}</a></p>`;
-const panel = (html: string, colour: string) =>
-  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${colour};border-radius:8px;"><tr><td style="padding:16px 18px;">${html}</td></tr></table>`;
+const panel = (html: string) =>
+  table(`<tr><td bgcolor="${LILAC}" style="background:${LILAC};border-radius:6px;padding:16px 18px;">${html}</td></tr>`);
+const section = (html: string, padding = "30px 24px 28px") =>
+  `<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding:${padding};">${html}</td></tr>`;
+const lastSection = (html: string) =>
+  `<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border-radius:0 0 12px 12px;padding:26px 24px;">${html}</td></tr>`;
+const gap = `<tr><td height="8" style="height:8px;font-size:0;line-height:0;">&nbsp;</td></tr>`;
 
-// The logo is decoration, because the name beside it is text and still shows
-// when images are blocked.
-function layout(title: string, preview: string, body: string, footer: string, aside = ""): string {
+// The body is a list of table rows, made with section() and lastSection(). The
+// logo is decoration, because the name beside it is text and still shows when
+// images are blocked.
+function layout(title: string, preview: string, rows: string, footer: string, aside = ""): string {
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -57,19 +66,17 @@ function layout(title: string, preview: string, body: string, footer: string, as
 </head>
 <body style="margin:0;padding:0;background:${PAPER};">
 <div style="display:none;max-height:0;overflow:hidden;">${esc(preview)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPER};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${PAPER}" style="background:${PAPER};">
 <tr><td align="center" style="padding:28px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
-<tr><td style="padding:0 4px 16px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td width="56" valign="middle"><img src="${esc(siteUrl())}/images/email-logo.png" width="48" height="48" alt="" style="display:block;border:0;"></td>
-<td valign="middle" style="${SERIF}font-size:23px;font-weight:700;color:${INK};">Aukizan</td>
-<td valign="middle" align="right" style="${SANS}font-size:13px;line-height:1.4;color:${MUTED};">${aside}</td>
-</tr></table>
+<tr><td bgcolor="${INK}" style="background:${INK};border-radius:12px 12px 0 0;padding:18px 24px;">
+${table(`<tr>
+<td width="58" valign="middle"><img src="${esc(siteUrl())}/images/email-logo.png" width="48" height="48" alt="" style="display:block;border:0;"></td>
+<td valign="middle" style="${SERIF}font-size:24px;font-weight:700;color:#FFFFFF;">Aukizan</td>
+<td valign="middle" align="right" style="${SANS}font-size:13px;line-height:1.4;color:#E4DFF5;">${aside}</td>
+</tr>`)}
 </td></tr>
-<tr><td style="background:#FFFFFF;border:1px solid ${LINE};border-radius:12px;padding:28px 24px;">
-${body}
-</td></tr>
+${rows}
 <tr><td style="padding:18px 4px 0;">
 ${para(`${footer}<br><br>${COMPANY.map(esc).join("<br>")}`, 12, MUTED, 0)}
 </td></tr>
@@ -79,6 +86,9 @@ ${para(`${footer}<br><br>${COMPANY.map(esc).join("<br>")}`, 12, MUTED, 0)}
 </body>
 </html>`;
 }
+
+const QUESTION = "Which AI tools does your business use?";
+const REPLY = "Reply and tell us. We read every reply, and it helps us decide what to cover.";
 
 const links = (token: string) => ({
   preferences: `${siteUrl()}/preferences?token=${token}`,
@@ -103,25 +113,23 @@ ${COMPANY.join("\n")}
 export function confirmationEmail(token: string): EmailMessage {
   const url = `${siteUrl()}/subscribe/confirm?token=${token}`;
   const privacy = `${siteUrl()}/privacy`;
-  const what = "Each week, we'll bring you the latest updates from major AI providers, explain what they mean for your business, and highlight anything worth acting on.";
-  const promise = "No unnecessary jargon. No information overload. Just the updates that matter, delivered once a week.";
-  const ignore = "If you didn't sign up for the Aukizan Weekly Brief, there's nothing you need to do. Simply ignore this email and you won't hear from us again.";
+  const title = "Please confirm your email address";
+  const thanks = "Thanks for signing up to the Aukizan Weekly Brief.";
+  const what = "Once a week, we'll tell you what changed at the big AI vendors, what it means for your business and whether you need to do anything about it.";
+  const start = "Confirm your address and we'll get started.";
+  const small = "The link works for 7 days. If you didn't sign up, ignore this email and you won't hear from us again.";
   return {
-    subject: "Please confirm your email address",
-    text: `Please confirm your email address
+    subject: title,
+    text: `${title}
 
-Thanks for signing up to the Aukizan Weekly Brief.
+${thanks}
 
 ${what}
 
-${promise}
-
-To get started, please confirm your email address:
+${start}
 ${url}
 
-This confirmation link is valid for 7 days.
-
-${ignore}
+${small}
 
 The Aukizan Team
 
@@ -129,15 +137,10 @@ Privacy: ${privacy}
 
 ${COMPANY.join("\n")}
 `,
-    html: layout("Please confirm your email address", "One click and your weekly AI updates are on the way.",
-      h1("Please confirm your email address")
-      + para("Thanks for signing up to the Aukizan Weekly Brief.")
-      + para(what) + para(promise)
-      + para("To get started, please confirm your email address below.")
-      + button(url, "Confirm my email address")
-      + para("This confirmation link is valid for 7 days.", 14, MUTED, 10)
-      + para(ignore, 14, MUTED)
-      + para("The Aukizan Team", 16, INK, 0),
+    html: layout(title, start,
+      lastSection(heading("h1", title, 30, 16) + para(thanks) + para(what) + para(start)
+        + button(url, "Confirm my email address")
+        + para(small, 14, MUTED, 18) + para("The Aukizan Team", 16, INK, 0)),
       link(privacy, "Privacy", MUTED)),
   };
 }
@@ -145,106 +148,103 @@ ${COMPANY.join("\n")}
 export function welcomeEmail(token: string, firstSend: Date): EmailMessage {
   const when = describeSlot(firstSend);
   const { preferences } = links(token);
+  const thanks = "Thanks for joining the Aukizan Weekly Brief.";
+  const change = "If another day or time suits you better, change it whenever you like.";
   const expect: [string, string][] = [
-    ["The latest AI developments", "A clear breakdown of 3–5 important updates from leading AI providers, including what's changed, why it matters and whether there's anything you need to do."],
-    ["UK regulatory updates", "One relevant UK AI regulation or policy update, with key dates and practical implications to help you stay informed."],
-    ["Reliable sources", "Links to the original sources, so you can explore the details and verify the information for yourself."],
+    ["Three to five updates from the big AI vendors.", "What changed, what it means for your business and what to do about it."],
+    ["One UK rule or policy worth knowing about.", "With any dates you need to keep in mind."],
+    ["A link to every original source.", "So you can check our work."],
   ];
-  const why = "We know keeping up with AI developments can be time-consuming. That's why we focus on the updates that really matter to your business.";
-  const read = "We read every response, and your feedback helps us focus on the developments that matter most to businesses like yours.";
   return {
     subject: "Welcome to the Aukizan Weekly Brief",
     text: `You're all set!
 
-Welcome to the Aukizan Weekly Brief. It's great to have you with us.
+${thanks}
 
-Your first update will arrive on ${when}.
-
-Would another day or time suit you better? You can change your delivery preferences whenever you like:
+Your first one arrives on ${when}. ${change}
 ${preferences}
 
-HERE'S WHAT YOU CAN EXPECT EACH WEEK
+WHAT YOU'LL GET EACH WEEK
 
-${why}
+${expect.map(([title, body]) => `${title} ${body}`).join("\n\n")}
 
-${expect.map(([title, body]) => `${title}\n${body}`).join("\n\n")}
+${QUESTION.toUpperCase()}
 
-HELP US MAKE YOUR UPDATES MORE RELEVANT
-
-Which AI platforms or providers does your business currently use?
-Simply reply to this email and let us know.
-
-${read}
-
-Thanks for joining us.
+${REPLY}
 
 The Aukizan Team
 
 ${subscriberFooterText(token)}`,
-    html: layout("Welcome to the Aukizan Weekly Brief", `Your first update will arrive on ${when}.`,
-      h1("You're all set!")
-      + para("Welcome to the Aukizan Weekly Brief. It's great to have you with us.")
-      + para(`Your first update will arrive on <strong>${esc(when)}</strong>.`)
-      + para("Would another day or time suit you better? You can change your delivery preferences whenever you like.")
-      + button(preferences, "Change my delivery preferences")
-      + h2("Here's what you can expect each week") + para(why)
-      + expect.map(([title, body]) => para(`<strong>${esc(title)}</strong><br>${esc(body)}`)).join("")
-      + rule + h2("Help us make your updates more relevant")
-      + para("<strong>Which AI platforms or providers does your business currently use?</strong><br>Simply reply to this email and let us know.")
-      + para(read) + para("Thanks for joining us.") + para("The Aukizan Team", 16, INK, 0),
+    html: layout("Welcome to the Aukizan Weekly Brief", `Your first brief arrives on ${when}.`,
+      section(heading("h1", "You're all set!", 30, 16) + para(thanks)
+        + para(`Your first one arrives on <strong>${esc(when)}</strong>. ${change}`)
+        + button(preferences, "Change my delivery preferences")
+        + heading("h2", "What you'll get each week", 22, 12)
+        + expect.map(([title, body]) => para(`<strong>${esc(title)}</strong> ${esc(body)}`)).join(""), "30px 24px 14px")
+      + gap
+      + lastSection(heading("h2", QUESTION, 22, 10) + para(REPLY, 16, INK, 18) + para("The Aukizan Team", 16, INK, 0)),
       subscriberFooter(token)),
   };
 }
 
+// "14 January" becomes a calendar tile. Any other wording is shown as written.
+function dateRow({ date, text }: BriefContent["dates"][number]): string {
+  const [, day, month] = /^(\d{1,2}) ([A-Z][a-z]{2,})$/.exec(date) ?? [];
+  const label = day && month
+    ? `<span style="${SERIF}font-size:22px;color:${INK};">${day}</span><br>${month.slice(0, 3)}`
+    : copy(date);
+  const tile = table(`<tr><td align="center" bgcolor="#FFFFFF" style="background:#FFFFFF;border-radius:6px;padding:7px 4px;${SANS}font-size:12px;font-weight:700;line-height:1.2;color:${PURPLE};">${label}</td></tr>`);
+  return `<tr><td width="64" valign="top" style="padding:0 0 10px;">${tile}</td><td valign="middle" style="padding:0 0 10px 14px;">${para(copy(text), 15, "#FFFFFF", 0)}</td></tr>`;
+}
+
 export function briefEmail(subject: string, content: BriefContent, sentOn: Date, token: string): EmailMessage {
-  const date = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(sentOn).replace(",", "");
-  const field = (name: string, value: string, colour: string) =>
-    para(`<strong style="font-size:13px;color:${colour};">${name}</strong><br>${esc(value)}`, 16, INK, 12);
-  const items = content.items.map((item) =>
-    `${rule}<p style="margin:0 0 4px;${SANS}font-size:13px;font-weight:700;color:${MUTED};">${esc(item.label)}</p>${h2(item.title)}`
-    + field("What changed", item.changed, MUTED)
-    + field("What this means for your business", item.means, MUTED)
-    + field("What to do", item.action, PURPLE)
-    + para(link(item.sourceUrl, `Read the source: ${item.sourceName}`), 14, INK, 0)).join("");
+  const day = (style: "long" | "short") => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: style, day: "numeric", month: style, year: "numeric" }).format(sentOn).replace(",", "");
+  const summary = table(content.summary.map((text, i) =>
+    `<tr><td width="34" valign="top" style="${SERIF}font-size:24px;font-weight:700;line-height:1.1;color:${PURPLE};padding:0 0 14px;">${i + 1}</td><td style="padding:0 0 14px;">${para(copy(text), 16, INK, 0)}</td></tr>`).join(""));
+  const items = content.items.map((item) => gap + section(
+    para(`<strong>${esc(item.label)}</strong>`, 14, PURPLE, 4)
+    + heading("h2", item.title, 24, 14)
+    + panel(para("<strong>Do this</strong>", 15, PURPLE, 4) + para(copy(item.action), 16, INK, 0))
+    + `<div style="height:16px;font-size:0;line-height:0;">&nbsp;</div>`
+    + para(`<strong>Why it matters.</strong> ${copy(item.means)}`)
+    + para(`<strong>What changed.</strong> ${copy(item.changed)}`)
+    + para(link(item.sourceUrl, `Read the source: ${item.sourceName}`), 14, INK, 0))).join("");
   const dates = content.dates.length
-    ? rule + h2("Here's what to keep an eye on") + para(content.dates.map((d) => `<strong>${esc(d.date)}:</strong> ${esc(d.text)}`).join("<br>"), 16, INK, 0)
-    : "";
+    ? `<tr><td bgcolor="${INK}" style="background:${INK};padding:26px 24px 16px;">${heading("h2", "Dates for your diary", 22, 16, "#FFFFFF")}${table(content.dates.map(dateRow).join(""))}</td></tr>`
+    : gap;
   return {
     subject,
     text: `AUKIZAN WEEKLY BRIEF
-${date}
+${day("long")}
 
 ${content.headline}
 
-HERE'S WHAT YOU NEED TO KNOW
 ${content.summary.map((s, i) => `${i + 1}. ${s}`).join("\n")}
 
 ${content.items.map((item) => `----------------------------------------
 ${item.label}
 ${item.title}
 
+Do this: ${item.action}
+
+Why it matters: ${item.means}
+
 What changed: ${item.changed}
 
-What this means for your business: ${item.means}
-
-What to do: ${item.action}
-
 Source: ${item.sourceUrl}`).join("\n\n")}
-${content.dates.length ? `\n----------------------------------------\nHERE'S WHAT TO KEEP AN EYE ON\n${content.dates.map((d) => `${d.date}: ${d.text}`).join("\n")}\n` : ""}
-Which AI platforms or providers does your business currently use? Simply reply to this email and let us know.
+${content.dates.length ? `\n----------------------------------------\nDATES FOR YOUR DIARY\n${content.dates.map((d) => `${d.date}: ${d.text}`).join("\n")}\n` : ""}
+${QUESTION} ${REPLY}
 
 AI moves quickly. We help you keep up with what matters.
 The Aukizan Team
 
 ${subscriberFooterText(token)}`,
     html: layout(subject, content.summary[0]!,
-      h1(content.headline)
-      + panel(para("<strong>Here's what you need to know</strong>", 14, INK, 8) + para(content.summary.map((s, i) => `${i + 1}. ${esc(s)}`).join("<br>"), 16, INK, 0), PAPER)
+      section(heading("h1", content.headline, 34, 20) + summary, "30px 24px 16px")
       + items + dates
-      + `<div style="height:24px;font-size:0;line-height:0;">&nbsp;</div>`
-      + panel(para("<strong>Which AI platforms or providers does your business currently use?</strong> Simply reply to this email and let us know.", 16, INK, 0), "#F1EEFC")
-      + para("<br>AI moves quickly. We help you keep up with what matters.<br>The Aukizan Team", 16, INK, 0),
-      subscriberFooter(token), `Weekly Brief<br>${esc(date)}`),
+      + lastSection(para(`<strong>${QUESTION}</strong><br>${REPLY}`, 16, INK, 20)
+        + para("AI moves quickly. We help you keep up with what matters.<br>The Aukizan Team", 16, INK, 0)),
+      subscriberFooter(token), `Weekly Brief<br>${esc(day("short"))}`),
   };
 }
 
