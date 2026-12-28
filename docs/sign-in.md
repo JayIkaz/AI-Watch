@@ -26,4 +26,23 @@ These are set in the dashboard, not in this repository.
    would let anybody register an admin's address and use admin actions. Set the
    code to 6 digits and its expiry to 900 seconds.
 
+5. **Authentication > Bot and Abuse Protection.** Turn on CAPTCHA protection,
+   choose Turnstile and enter the widget's secret key.
+
+## Bot check
+Cloudflare Turnstile checks each request for a code. Most people never see it.
+The code is in `artifacts/aiwatch/src/hooks/useTurnstile.ts`.
+
+- The widget is in the Cloudflare dashboard, in Managed mode, with the hostname
+  `aukizan.com` (this covers `www`) and the hostname of any Vercel preview used
+  for testing.
+- The site key is public. It goes in `VITE_TURNSTILE_SITE_KEY` on the
+  `ai-watch-aiwatch` project in Vercel, for Production and Preview. Redeploy
+  after changing it.
+- The secret key goes in Supabase only.
+- Deploy the site key before turning CAPTCHA protection on. With protection on
+  and no site key, nobody can get a code. To undo it, turn protection off in
+  Supabase first.
+
+## Accounts
 An email and a GitHub account with the same confirmed address are one account.

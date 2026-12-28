@@ -51,6 +51,7 @@ export default function Privacy() {
             <li>Vercel hosts the site and provides visitor statistics.</li>
             <li>Supabase stores the database and handles sign-in.</li>
             <li>Resend sends our emails, including sign-in codes.</li>
+            <li>Cloudflare checks that sign-in codes are requested by people, not bots. When you open the sign-in page, it receives your IP address and details of your browser.</li>
           </ul>
           <p>Your browser also loads fonts from Google, which receives your IP address when it does. Some of these companies process data outside the UK, including in the United States. We do not sell personal data.</p>
         </Section>

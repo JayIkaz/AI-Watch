@@ -13,6 +13,7 @@ are generated from this file.
 - A landing page at aukizan.com, with sign-in, the weekly brief signup and the
   latest high-impact updates. Anyone already signed in goes straight to the feed.
 - Sign-in by email, using a code instead of a password. GitHub sign-in stays.
+  Cloudflare Turnstile keeps bots from requesting codes.
 
 ### Changed
 - The main feed has moved to aukizan.com/feed. Older links to a search or a

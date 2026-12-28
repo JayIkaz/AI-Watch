@@ -108,6 +108,7 @@ Always typecheck from the root. Every package extends `tsconfig.base.json` and u
 | `VITE_API_ORIGIN` | Base URL of the API |
 | `VITE_SUPABASE_URL` | Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Supabase anon (public) key |
+| `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key (public). Leave it out to sign in without the bot check, which only works while CAPTCHA protection is off in Supabase |
 
 Never commit real values. Keep secrets in Vercel, GitHub Actions secrets or a local `.env` that is git-ignored.
 
