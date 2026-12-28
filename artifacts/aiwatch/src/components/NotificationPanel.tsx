@@ -174,7 +174,7 @@ export function NotificationBell() {
                         ? formatDistanceToNow(new Date(u.publishedAt), { addSuffix: true })
                         : undefined,
                     ].filter(Boolean).join(" · ")}
-                    href="/"
+                    href="/feed"
                   />
                 ))}
               </Section>

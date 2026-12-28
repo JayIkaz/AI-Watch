@@ -15,7 +15,7 @@ export default function Privacy() {
     <Layout>
       <article className="max-w-2xl">
         <h1 className="text-3xl font-display font-bold text-foreground mb-1">Privacy</h1>
-        <p className="text-muted-foreground">Last updated 27 December 2026</p>
+        <p className="text-muted-foreground">Last updated 28 December 2026</p>
 
         <Section title="Who is responsible">
           <p>Auvane Limited, trading as Aukizan, is responsible for the personal data described here. It is registered in England and Wales, company number 13726607. Registered office: 61 Bridge Street, Kington, United Kingdom, HR5 3DJ.</p>
@@ -35,7 +35,7 @@ export default function Privacy() {
         </Section>
 
         <Section title="Accounts">
-          <p>You can read Aukizan without an account. If you sign in with GitHub, we receive your email address, name and profile picture from GitHub. We also keep the items you save and your settings, so that they are there when you return. The legal basis is providing the service you asked for.</p>
+          <p>You can read Aukizan without an account. If you sign in by email, we keep your email address and the date you last signed in. If you sign in with GitHub, we receive your email address, name and profile picture from GitHub. We also keep the items you save and your settings, so that they are there when you return. The legal basis is providing the service you asked for.</p>
         </Section>
 
         <Section title="Visitor statistics">
@@ -50,7 +50,8 @@ export default function Privacy() {
           <ul>
             <li>Vercel hosts the site and provides visitor statistics.</li>
             <li>Supabase stores the database and handles sign-in.</li>
-            <li>Resend sends our emails.</li>
+            <li>Resend sends our emails, including sign-in codes.</li>
+            <li>Cloudflare checks that sign-in codes are requested by people, not bots. When you open the sign-in page, it receives your IP address and details of your browser.</li>
           </ul>
           <p>Your browser also loads fonts from Google, which receives your IP address when it does. Some of these companies process data outside the UK, including in the United States. We do not sell personal data.</p>
         </Section>

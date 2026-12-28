@@ -3,9 +3,12 @@
 Known gaps and deferred work. Remove an item when the release that closes it
 ships. Last reviewed 2026-12-24.
 
-## Login page
-- **Heading is invisible in the light theme.** "Aukizan" on `/login` is white
-  text on a white card. Use the theme text colour instead.
+## Sign-in
+- **Sign-out after inactivity.** Signed-in people stay signed in until they
+  sign out. The owner's build standard asks for sign-out after 30 minutes
+  without activity (15 for admins).
+- **Shared email allowance.** Sign-in codes, the weekly brief and African News
+  Feed share the Resend allowance of 100 emails a day.
 
 ## Checks
 - **Lint.** No linter is set up, so the checks cover type check and build only.

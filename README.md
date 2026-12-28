@@ -108,6 +108,7 @@ Always typecheck from the root. Every package extends `tsconfig.base.json` and u
 | `VITE_API_ORIGIN` | Base URL of the API |
 | `VITE_SUPABASE_URL` | Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Supabase anon (public) key |
+| `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key (public). Leave it out to sign in without the bot check, which only works while CAPTCHA protection is off in Supabase |
 
 Never commit real values. Keep secrets in Vercel, GitHub Actions secrets or a local `.env` that is git-ignored.
 
@@ -126,6 +127,8 @@ All routes are mounted under `/api`. The full contract is in [`lib/api-spec/open
 | `GET /api/v1/regulations` | AI regulation tracker |
 | `GET /api/v1/ingestion/status`, `/news/status` | Ingestion pipeline status |
 | `POST /api/v1/subscribers`, `/subscribers/confirm`, `/subscribers/preferences`, `/subscribers/unsubscribe` | Weekly brief signup and delivery times |
+
+People sign in with an emailed code or GitHub. The Supabase settings this needs are in [`docs/sign-in.md`](docs/sign-in.md).
 
 Signed-in routes cover user preferences and API keys (`/api/v1/users/preferences`, `/api/v1/apikeys`). Public read routes are edge-cached.
 

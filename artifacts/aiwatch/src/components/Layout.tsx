@@ -24,6 +24,7 @@ import { NewsTicker } from "./NewsTicker";
 import { AnimatedBrand } from "./AnimatedBrand";
 import { SantaHat } from "./SantaHat";
 import { useAuth } from "@/contexts/AuthContext";
+import { loginPath } from "@/lib/returnPath";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -32,7 +33,7 @@ interface LayoutProps {
 }
 
 const BOTTOM_TABS = [
-  { href: "/",            label: "Feed",  icon: Activity },
+  { href: "/feed",        label: "Feed",  icon: Activity },
   { href: "/news",        label: "News",  icon: Newspaper },
   { href: "/daily-brief", label: "Daily Brief", icon: BookOpen },
   { href: "/liked",       label: "Saved", icon: Heart },
@@ -69,7 +70,7 @@ function SidebarContent({
   isTriggerPending,
   user,
 }: SidebarContentProps) {
-  const { signIn, signOut } = useAuth();
+  const { signOut } = useAuth();
 
   return (
     <>
@@ -190,13 +191,13 @@ function SidebarContent({
             </div>
           </button>
         ) : (
-          <button
-            type="button"
-            onClick={() => signIn()}
+          <Link
+            href={loginPath()}
+            onClick={onLinkClick}
             className="flex items-center justify-center w-full py-2 px-4 rounded-xl bg-primary/10 border border-primary/20 text-primary text-sm font-medium hover:bg-primary/20 transition-colors"
           >
             Sign in
-          </button>
+          </Link>
         )}
 
         <Link href="/privacy" onClick={onLinkClick} className="block py-1 text-center text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
@@ -262,7 +263,7 @@ export function Layout({ children }: LayoutProps) {
     {
       label: "Intelligence",
       items: [
-        { href: "/",            label: "Intelligence Feed", icon: Activity },
+        { href: "/feed",        label: "Intelligence Feed", icon: Activity },
         { href: "/daily-brief", label: "Daily Brief",       icon: BookOpen },
         { href: "/news",        label: "News & Gossip",     icon: Newspaper },
       ],

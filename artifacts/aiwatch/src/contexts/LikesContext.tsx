@@ -1,16 +1,10 @@
 import { createContext, useContext, useCallback } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { LikeIds } from "@/lib/likesTypes";
-import { useGetMe, getGetMeQueryKey } from "@workspace/api-client-react";
-import { supabase } from "@/lib/supabaseClient";
+import { customFetch, useGetMe, getGetMeQueryKey } from "@workspace/api-client-react";
+import { loginPath } from "@/lib/returnPath";
 import { useToast } from "@/hooks/use-toast";
 import { ToastAction } from "@/components/ui/toast";
-
-async function authHeaders(): Promise<HeadersInit> {
-  const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
-  return token ? { authorization: `Bearer ${token}` } : {};
-}
 
 export const LIKES_QK = ["/api/v1/likes"] as const;
 export const LIKED_ITEMS_QK = ["/api/v1/likes/items"] as const;
@@ -45,16 +39,12 @@ export function LikesProvider({ children }: { children: React.ReactNode }) {
   const qc = useQueryClient();
   const { toast } = useToast();
   const goToLogin = () => {
-    window.location.href = `${import.meta.env.BASE_URL}login`;
+    window.location.href = `${import.meta.env.BASE_URL.replace(/\/$/, "")}${loginPath()}`;
   };
 
   const { data } = useQuery<LikeIds>({
     queryKey: LIKES_QK,
-    queryFn: async ({ signal }) => {
-      const res = await fetch("/api/v1/likes", { signal, headers: await authHeaders() });
-      if (!res.ok) return { updateIds: [], newsIds: [], regulationIds: [] };
-      return res.json();
-    },
+    queryFn: ({ signal }) => customFetch<LikeIds>("/api/v1/likes", { signal }),
     enabled: !!user,
     staleTime: 30000,
   });
@@ -75,11 +65,11 @@ export function LikesProvider({ children }: { children: React.ReactNode }) {
   const toggle = useCallback(async (type: LikeType, id: number) => {
     if (!user) {
       toast({
-        title: "Log in to save items",
+        title: "Sign in to save items",
         description: "Create a free account to save updates and come back to them later.",
         action: (
-          <ToastAction altText="Log in" onClick={goToLogin}>
-            Log in
+          <ToastAction altText="Sign in" onClick={goToLogin}>
+            Sign in
           </ToastAction>
         ),
       });
@@ -100,19 +90,21 @@ export function LikesProvider({ children }: { children: React.ReactNode }) {
     });
 
     try {
-      const auth = await authHeaders();
       if (currently) {
-        await fetch(`/api/v1/likes/${type}/${id}`, { method: "DELETE", headers: auth });
+        await customFetch(`/api/v1/likes/${type}/${id}`, { method: "DELETE" });
       } else {
-        await fetch("/api/v1/likes", {
+        await customFetch("/api/v1/likes", {
           method: "POST",
-          headers: { "Content-Type": "application/json", ...auth },
           body: JSON.stringify({ itemType: type, itemId: id }),
         });
       }
       qc.invalidateQueries({ queryKey: LIKED_ITEMS_QK });
     } catch {
       qc.invalidateQueries({ queryKey: LIKES_QK });
+      toast({
+        title: currently ? "The item was not removed" : "The item was not saved",
+        description: "Check your connection and try again.",
+      });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, qc, user, toast]);

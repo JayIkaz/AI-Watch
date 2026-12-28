@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { FeedPrefsProvider } from "@/contexts/FeedPrefsContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { LikesProvider } from "@/contexts/LikesContext";
+import Landing from "./pages/Landing";
 import Feed from "./pages/Feed";
 import Vendors from "./pages/Vendors";
 import VendorDetail from "./pages/VendorDetail";
@@ -41,7 +42,8 @@ const queryClient = new QueryClient({
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Feed} />
+      <Route path="/" component={Landing} />
+      <Route path="/feed" component={Feed} />
       <Route path="/daily-brief" component={DailyBrief} />
       <Route path="/pricing" component={PricingWatch} />
       <Route path="/model-releases" component={ModelReleases} />

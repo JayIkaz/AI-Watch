@@ -7,6 +7,23 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-28
+
+### Added
+- A landing page at aukizan.com, with sign-in, the weekly brief signup and the
+  latest high-impact updates. Anyone already signed in goes straight to the feed.
+- Sign-in by email, using a code instead of a password. GitHub sign-in stays.
+  Cloudflare Turnstile keeps bots from requesting codes.
+
+### Changed
+- The main feed has moved to aukizan.com/feed. Older links to a search or a
+  filtered feed still work.
+
+### Fixed
+- Saving an update, story or regulation works again, and the Saved page loads.
+  A failed save now shows a message.
+- The heading on the login page can be read in the light theme.
+
 ## [1.10.0] - 2026-12-28
 
 ### Changed
@@ -197,7 +214,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.7.1...v1.8.0

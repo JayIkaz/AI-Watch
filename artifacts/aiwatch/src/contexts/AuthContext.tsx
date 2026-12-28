@@ -5,18 +5,22 @@ import { getGetMeQueryKey } from "@workspace/api-client-react";
 import { supabase } from "@/lib/supabaseClient";
 
 interface AuthContextValue {
-  signIn: () => Promise<void>;
+  /** Null until the stored session has been read. */
+  signedIn: boolean | null;
+  signInWithGitHub: () => Promise<void>;
   signOut: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue>({
-  signIn: async () => {},
+  signedIn: null,
+  signInWithGitHub: async () => {},
   signOut: async () => {},
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const [ready, setReady] = useState(false);
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
 
   useEffect(() => {
     setAuthTokenGetter(async () => {
@@ -24,7 +28,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return data.session?.access_token ?? null;
     });
 
-    const { data: subscription } = supabase.auth.onAuthStateChange(() => {
+    const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSignedIn(!!session);
       queryClient.invalidateQueries({ queryKey: getGetMeQueryKey() });
     });
 
@@ -36,10 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const signIn = async () => {
-    // GitHub is the natural replacement for "Authenticate with Replit" —
-    // confirm/adjust the enabled provider(s) against the real Supabase
-    // project's Auth settings.
+  const signInWithGitHub = async () => {
     await supabase.auth.signInWithOAuth({
       provider: "github",
       options: { redirectTo: window.location.origin },
@@ -53,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   if (!ready) return null;
 
   return (
-    <AuthContext.Provider value={{ signIn, signOut }}>
+    <AuthContext.Provider value={{ signedIn, signInWithGitHub, signOut }}>
       {children}
     </AuthContext.Provider>
   );
