@@ -32,7 +32,7 @@ interface LayoutProps {
 }
 
 const BOTTOM_TABS = [
-  { href: "/",            label: "Feed",  icon: Activity },
+  { href: "/feed",        label: "Feed",  icon: Activity },
   { href: "/news",        label: "News",  icon: Newspaper },
   { href: "/daily-brief", label: "Daily Brief", icon: BookOpen },
   { href: "/liked",       label: "Saved", icon: Heart },
@@ -262,7 +262,7 @@ export function Layout({ children }: LayoutProps) {
     {
       label: "Intelligence",
       items: [
-        { href: "/",            label: "Intelligence Feed", icon: Activity },
+        { href: "/feed",        label: "Intelligence Feed", icon: Activity },
         { href: "/daily-brief", label: "Daily Brief",       icon: BookOpen },
         { href: "/news",        label: "News & Gossip",     icon: Newspaper },
       ],

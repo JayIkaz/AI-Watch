@@ -31,7 +31,7 @@ export default function Login() {
                 <SantaHat />
               </div>
             </div>
-            <h1 className="text-3xl font-display font-bold text-white tracking-tight mb-2">
+            <h1 className="text-3xl font-display font-bold text-foreground tracking-tight mb-2">
               Aukizan
             </h1>
             <p className="text-primary/80 text-sm font-medium tracking-wide mb-2">

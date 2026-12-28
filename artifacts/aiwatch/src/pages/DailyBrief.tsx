@@ -204,7 +204,7 @@ export default function DailyBrief() {
 
             <div className="pt-4 text-center">
               <Link
-                href="/"
+                href="/feed"
                 className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
               >
                 View full Intelligence Feed <ArrowRight className="w-4 h-4" />

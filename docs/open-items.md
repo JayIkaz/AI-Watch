@@ -3,10 +3,6 @@
 Known gaps and deferred work. Remove an item when the release that closes it
 ships. Last reviewed 2026-12-24.
 
-## Login page
-- **Heading is invisible in the light theme.** "Aukizan" on `/login` is white
-  text on a white card. Use the theme text colour instead.
-
 ## Checks
 - **Lint.** No linter is set up, so the checks cover type check and build only.
 - **Tests.** There are no automated tests. Start with the public API

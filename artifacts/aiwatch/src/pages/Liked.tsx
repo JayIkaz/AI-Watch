@@ -174,7 +174,7 @@ export default function Liked() {
             Hit the heart icon on any update or news story to save it here for later.
           </p>
           <div className="flex gap-3 flex-wrap justify-center">
-            <Link href="/" className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+            <Link href="/feed" className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
               Browse Intelligence Feed
             </Link>
             <Link href="/news" className="px-4 py-2 rounded-xl bg-secondary border border-border text-sm font-medium hover:bg-secondary/80 transition-colors text-foreground">
@@ -190,7 +190,7 @@ export default function Liked() {
           <div className="flex flex-col items-center justify-center py-16 text-muted-foreground bg-card/20 border border-dashed border-border rounded-3xl">
             <Activity className="w-10 h-10 mb-4 opacity-20" />
             <p className="text-base font-medium text-foreground mb-1">No saved updates</p>
-            <p className="text-sm">Like updates from the <Link href="/" className="text-primary hover:underline">Intelligence Feed</Link> to see them here.</p>
+            <p className="text-sm">Like updates from the <Link href="/feed" className="text-primary hover:underline">Intelligence Feed</Link> to see them here.</p>
           </div>
         ) : (
           <div className="space-y-4">
