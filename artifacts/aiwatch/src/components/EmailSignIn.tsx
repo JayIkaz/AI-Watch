@@ -95,7 +95,7 @@ export function EmailSignIn() {
       <form noValidate onSubmit={e => { e.preventDefault(); void sendCode(); }}>
         <div className="mt-2 mb-6 space-y-2 text-muted-foreground">
           <p>Enter your email address to receive a secure sign-in code. No password required.</p>
-          <p>Don't have an account? You can get started for free.</p>
+          <p>New to Aukizan? Enter your email address and we'll create a free account.</p>
         </div>
         <label htmlFor={`${id}-email`} className="block text-sm font-medium mb-1.5">Email address</label>
         <input
