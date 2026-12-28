@@ -93,6 +93,10 @@ export function EmailSignIn() {
   if (step === "email") {
     return (
       <form noValidate onSubmit={e => { e.preventDefault(); void sendCode(); }}>
+        <div className="mt-2 mb-6 space-y-2 text-muted-foreground">
+          <p>Enter your email address to receive a secure sign-in code. No password required.</p>
+          <p>Don't have an account? You can get started for free.</p>
+        </div>
         <label htmlFor={`${id}-email`} className="block text-sm font-medium mb-1.5">Email address</label>
         <input
           id={`${id}-email`}
@@ -105,14 +109,14 @@ export function EmailSignIn() {
           className={FIELD}
         />
         {problem}
-        {submit("Email me a code")}
+        {submit("Send sign-in code")}
       </form>
     );
   }
 
   return (
     <form noValidate onSubmit={e => { e.preventDefault(); void checkCode(); }}>
-      <p role="status" className="mb-4 text-sm text-muted-foreground break-words">
+      <p role="status" className="mt-2 mb-6 text-sm text-muted-foreground break-words">
         A code is on its way to <span className="font-semibold text-foreground">{address}</span>. Check the spam folder if it does not arrive.
       </p>
       <label htmlFor={`${id}-code`} className="block text-sm font-medium mb-1.5">Sign-in code</label>

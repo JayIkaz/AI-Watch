@@ -21,20 +21,18 @@ export default function Login() {
           </span>
           <span className="text-xl font-display font-bold">Aukizan</span>
         </Link>
-        <h1 className="mt-6 text-3xl font-display font-bold">Sign in</h1>
-        <p className="mt-2 mb-6 text-muted-foreground">
-          Get a code by email. There is no password, and a new address gets a free account.
-        </p>
+        <h1 className="mt-6 text-3xl font-display font-bold">Sign in to Aukizan</h1>
         <EmailSignIn />
         <div className="my-6 flex items-center gap-3 text-sm text-muted-foreground">
           <span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" />
         </div>
         <button type="button" onClick={() => signInWithGitHub()} className={`w-full h-12 px-5 rounded-lg border border-foreground/60 font-semibold hover:border-foreground ${FOCUS}`}>
-          Sign in with GitHub
+          Continue with GitHub
         </button>
-        <p className="mt-6 text-sm text-muted-foreground">
-          <Link href="/feed" className={`inline-block py-1 underline underline-offset-2 hover:text-foreground rounded ${FOCUS}`}>Read without an account</Link>
-          {" "}or see the <Link href="/privacy" className={`inline-block py-1 underline underline-offset-2 hover:text-foreground rounded ${FOCUS}`}>privacy page</Link>.
+        <p className="mt-6 flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
+          <Link href="/feed" className={`inline-block py-1 underline underline-offset-2 hover:text-foreground rounded ${FOCUS}`}>Continue without an account</Link>
+          <span aria-hidden="true" className="hidden sm:inline">|</span>
+          <Link href="/privacy" className={`inline-block py-1 underline underline-offset-2 hover:text-foreground rounded ${FOCUS}`}>Privacy Policy</Link>
         </p>
       </div>
     </main>
