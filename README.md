@@ -127,6 +127,8 @@ All routes are mounted under `/api`. The full contract is in [`lib/api-spec/open
 | `GET /api/v1/ingestion/status`, `/news/status` | Ingestion pipeline status |
 | `POST /api/v1/subscribers`, `/subscribers/confirm`, `/subscribers/preferences`, `/subscribers/unsubscribe` | Weekly brief signup and delivery times |
 
+People sign in with an emailed code or GitHub. The Supabase settings this needs are in [`docs/sign-in.md`](docs/sign-in.md).
+
 Signed-in routes cover user preferences and API keys (`/api/v1/users/preferences`, `/api/v1/apikeys`). Public read routes are edge-cached.
 
 ## Ingestion

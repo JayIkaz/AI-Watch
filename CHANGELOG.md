@@ -12,12 +12,15 @@ are generated from this file.
 ### Added
 - A landing page at aukizan.com, with sign-in, the weekly brief signup and the
   latest high-impact updates. Anyone already signed in goes straight to the feed.
+- Sign-in by email, using a code instead of a password. GitHub sign-in stays.
 
 ### Changed
 - The main feed has moved to aukizan.com/feed. Older links to a search or a
   filtered feed still work.
 
 ### Fixed
+- Saving an update, story or regulation works again, and the Saved page loads.
+  A failed save now shows a message.
 - The heading on the login page can be read in the light theme.
 
 ## [1.10.0] - 2026-12-28

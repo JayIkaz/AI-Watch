@@ -13,7 +13,8 @@ router.get("/auth/me", async (req, res) => {
   const user = (req as any).user;
   res.json({
     id: user.id,
-    username: user.username ?? null,
+    // People who sign in by email have no name, so show them their own address.
+    username: user.username ?? user.email ?? null,
     displayName: user.firstName && user.lastName
       ? `${user.firstName} ${user.lastName}`.trim()
       : user.firstName ?? user.username ?? null,

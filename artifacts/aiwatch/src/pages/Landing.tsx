@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link, Redirect, useSearch } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { format } from "date-fns";
@@ -6,7 +5,6 @@ import { useListUpdates } from "@workspace/api-client-react";
 import { AnimatedBrand } from "@/components/AnimatedBrand";
 import { BriefSignup } from "@/components/BriefSignup";
 import { useAuth } from "@/contexts/AuthContext";
-import { supabase } from "@/lib/supabaseClient";
 
 // The feed was at "/" until 1.11.0, so older links can carry its filters.
 const FEED_PARAMS = ["q", "vendors", "cats", "qf"];
@@ -46,18 +44,9 @@ function LatestUpdates() {
 }
 
 export default function Landing() {
-  const { signIn } = useAuth();
-  const search = useSearch();
   // GitHub sign-in returns here, so wait for the session before showing anything.
-  const [signedIn, setSignedIn] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    supabase.auth.getSession()
-      .then(({ data }) => { if (active) setSignedIn(!!data.session); })
-      .catch(() => { if (active) setSignedIn(false); });
-    return () => { active = false; };
-  }, []);
+  const { signedIn } = useAuth();
+  const search = useSearch();
 
   const params = new URLSearchParams(search);
   if (FEED_PARAMS.some(name => params.has(name))) return <Redirect to={`/feed?${params}`} replace />;
@@ -78,14 +67,14 @@ export default function Landing() {
               Aukizan tracks model releases, API changes, pricing and regulation, and explains why each one matters.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <button type="button" onClick={() => signIn()} className={`h-12 px-6 rounded-lg bg-foreground text-background font-semibold hover:bg-foreground/90 ${FOCUS}`}>
-                Sign in with GitHub
-              </button>
+              <Link href="/login" className={`h-12 px-6 rounded-lg bg-foreground text-background font-semibold inline-flex items-center justify-center hover:bg-foreground/90 ${FOCUS}`}>
+                Sign in
+              </Link>
               <Link href="/feed" className={`h-12 px-6 rounded-lg border border-foreground/60 bg-card font-semibold inline-flex items-center justify-center hover:border-foreground ${FOCUS}`}>
                 Read without an account
               </Link>
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">Sign in to save updates and keep your settings.</p>
+            <p className="mt-3 text-sm text-muted-foreground">Sign in with your email address or GitHub to save updates and keep your settings.</p>
           </div>
           <BriefSignup className="md:p-7" />
         </div>

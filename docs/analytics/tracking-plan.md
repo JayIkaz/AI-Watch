@@ -20,6 +20,16 @@ carry `ref` and `post`, because some browsers and extensions remove `utm_`
 labels. For example `https://www.aukizan.com/?ref=linkedin&post=ico-test`.
 Use letters, numbers, dots, hyphens and underscores only, up to 60 characters.
 
+## Accounts
+
+| Question | Metric | Source |
+|---|---|---|
+| How many people have an account? | Users with `email_confirmed_at` set | `auth.users` |
+| Do they use email or GitHub? | Users by `provider` | `auth.identities` |
+
+No events are recorded for sign-in. An unconfirmed user asked for a code and
+never entered it.
+
 ## Page views
 Vercel Web Analytics, without cookies. Page paths only.
 From 1.11.0, `/` is the landing page and `/feed` is the main feed. Before that,

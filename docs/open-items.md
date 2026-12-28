@@ -3,6 +3,15 @@
 Known gaps and deferred work. Remove an item when the release that closes it
 ships. Last reviewed 2026-12-24.
 
+## Sign-in
+- **Sign-out after inactivity.** Signed-in people stay signed in until they
+  sign out. The owner's build standard asks for sign-out after 30 minutes
+  without activity (15 for admins).
+- **Bot protection for sign-in codes.** Anybody can ask for a code to be sent
+  to any address, and the Resend allowance of 100 emails a day is shared with
+  the weekly brief and African News Feed. The Supabase hourly limit is the only
+  guard. Add Cloudflare Turnstile through Supabase before promoting the site.
+
 ## Checks
 - **Lint.** No linter is set up, so the checks cover type check and build only.
 - **Tests.** There are no automated tests. Start with the public API
