@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.9.0
+ * OpenAPI spec version: 1.10.0
  */
 export interface SubscriberInput {
   email: string;
