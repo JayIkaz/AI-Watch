@@ -85,7 +85,7 @@ Always typecheck from the root. Every package extends `tsconfig.base.json` and u
 | `DATABASE_URL` | PostgreSQL connection string |
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_JWT_SECRET` | Used to verify Supabase-issued JWTs |
-| `ANTHROPIC_API_KEY` | Claude API key for classification and summaries |
+| `ANTHROPIC_API_KEY` | Claude API key for classification and summaries. The ingestion workflow on GitHub uses it. The API on Vercel does not need it |
 | `ALLOWED_ORIGINS` | Comma-separated CORS origins |
 | `ADMIN_EMAILS` | Emails treated as admins |
 | `DATABASE_POOL_URL` | Optional. The same Supabase pooler in transaction mode (port 6543), used for ordinary queries so they stop counting against the session-mode connection cap. Falls back to `DATABASE_URL` when unset |
@@ -94,8 +94,9 @@ Always typecheck from the root. Every package extends `tsconfig.base.json` and u
 | `RESEND_API_KEY` | Resend key with sending access, used for signup emails |
 | `EMAIL_FROM` | Full sender, for example `Aukizan <brief@aukizan.com>`. The domain must be verified in Resend. Signup is unavailable until this and `RESEND_API_KEY` are set |
 | `EMAIL_REPLY_TO` | Optional. Address that receives replies |
-| `CRON_SECRET` | Protects the hourly job that sends the weekly brief. Vercel Cron sends it. Without it, nothing is sent |
-| `BRIEF_REVIEW_TO` | Address that receives each draft brief with its approval link |
+| `CRON_SECRET` | Protects the jobs that Vercel Cron calls: sending the weekly brief and starting ingestion. Vercel Cron sends it. Without it, neither runs |
+| `GITHUB_DISPATCH_TOKEN` | GitHub token that starts the ingestion workflow. See [`docs/ingestion-schedule.md`](docs/ingestion-schedule.md) |
+| `BRIEF_REVIEW_TO` | Address that receives each draft brief with its approval link, and a warning when ingestion cannot be started |
 | `BRIEF_DAILY_EMAIL_LIMIT` | Optional. Most briefs sent in 24 hours. Defaults to 80 |
 | `PUBLIC_API_URL` | Optional. API address for one-click unsubscribe. Defaults to the production API |
 | `SITE_URL` | Optional. Used in email links. Defaults to `https://www.aukizan.com` |

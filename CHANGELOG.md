@@ -7,6 +7,18 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-29
+
+### Added
+- Vercel starts the ingestion job on GitHub every two hours, because GitHub's own
+  schedule delays and skips runs. The owner gets an email if it cannot.
+
+### Changed
+- The admin buttons that start a run now start it on GitHub.
+
+### Fixed
+- Runs started from the site no longer publish updates without AI summaries.
+
 ## [1.12.1] - 2026-12-29
 
 ### Fixed
@@ -233,7 +245,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.1...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.1...v1.13.0
 [1.12.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.10.0...v1.11.0

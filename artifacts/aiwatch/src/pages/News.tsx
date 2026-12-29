@@ -25,7 +25,8 @@ import {
   TrendingUp, BarChart3, List, X,
 } from "lucide-react";
 import { formatDistanceToNow, subHours, subDays } from "date-fns";
-import { RUN_FAILED, lastChecked } from "@/lib/lastChecked";
+import { useRequestedRun } from "@/hooks/useRequestedRun";
+import { lastChecked } from "@/lib/lastChecked";
 import { cn, decodeHtml } from "@/lib/utils";
 
 // ── Credibility config (renamed labels per spec) ─────────────────────────────
@@ -482,26 +483,24 @@ function FilterChip({
 
 // ── News Scan Status module ───────────────────────────────────────────────────
 function NewsScanStatus() {
-  const { toast } = useToast();
+  const requestedRun = useRequestedRun();
   const { data: user } = useGetMe({ query: { queryKey: getGetMeQueryKey(), retry: false } });
   const isAdmin = !!user?.isAdmin;
   const trigger = useTriggerNewsIngestion({
     mutation: {
-      onSuccess: () => { void refetch(); },
-      onError: () => {
-        void refetch();
-        toast(RUN_FAILED);
-      },
+      onSuccess: result => requestedRun.onRequested(result.started, status?.lastRunAt),
+      onError: requestedRun.onFailed,
     },
   });
-  const { data: status, refetch } = useGetNewsStatus({
+  const { data: status } = useGetNewsStatus({
     query: {
       queryKey: getGetNewsStatusQueryKey(),
-      refetchInterval: query => isAdmin && (trigger.isPending || query.state.data?.isRunning) ? 10000 : false,
+      refetchInterval: query => isAdmin && (requestedRun.isWaiting(query.state.data) || query.state.data?.isRunning) ? 10000 : false,
     },
   });
 
   const isRunning = status?.isRunning ?? false;
+  const isStarting = trigger.isPending || requestedRun.isWaiting(status);
   const lastRunAt = status?.lastRunAt ? new Date(status.lastRunAt) : null;
   const totalItems = status?.totalItems ?? 0;
 
@@ -540,7 +539,7 @@ function NewsScanStatus() {
         </div>
         <button
           onClick={() => trigger.mutate()}
-          disabled={trigger.isPending || isRunning}
+          disabled={isStarting || isRunning}
           className="p-1.5 rounded-lg hover:bg-foreground/10 text-muted-foreground hover:text-primary transition-colors disabled:opacity-50"
           title="Trigger news scan"
           aria-label="Trigger news scan"
@@ -553,7 +552,7 @@ function NewsScanStatus() {
         <div className="flex justify-between">
           <span className="text-muted-foreground">Status</span>
           <span className={cn("font-medium", isRunning ? "text-primary" : "text-muted-foreground")}>
-            {isRunning ? "Scanning…" : "Idle"}
+            {isRunning ? "Scanning…" : isStarting ? "Starting…" : "Idle"}
           </span>
         </div>
         {lastRunAt && (

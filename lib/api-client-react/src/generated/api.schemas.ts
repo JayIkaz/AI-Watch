@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.12.0
+ * OpenAPI spec version: 1.13.0
  */
 export interface SubscriberInput {
   email: string;
@@ -450,7 +450,7 @@ export const TriggerIngestionBodyTier = {
 } as const;
 
 export interface TriggerIngestionBody {
-  /** Specific vendors to ingest. Empty means all. */
+  /** Ignored. Every active vendor is checked. */
   vendorSlugs?: string[];
   tier?: TriggerIngestionBodyTier;
 }

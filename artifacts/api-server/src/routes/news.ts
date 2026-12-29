@@ -1,9 +1,10 @@
 import { Router, type IRouter } from "express";
 import { db, newsItemsTable, newsSourcesTable } from "@workspace/db";
 import { desc, eq, and, or, ilike, inArray, count, max, getTableColumns, sql, SQL } from "drizzle-orm";
-import { runNewsIngestion, withAdvisoryLock, isLockHeld, NEWS_INGESTION_LOCK_KEY } from "@workspace/ingestion";
+import { isLockHeld, NEWS_INGESTION_LOCK_KEY } from "@workspace/ingestion";
 import { requireAdmin } from "../middlewares/requireAdmin";
 import { adminTriggerRateLimit } from "../middlewares/rateLimit";
+import { dispatchIngestion } from "../lib/startIngestion";
 
 const router: IRouter = Router();
 
@@ -89,15 +90,17 @@ router.get("/v1/news", async (req, res) => {
 });
 
 router.post("/v1/news/trigger", requireAdmin, adminTriggerRateLimit, async (req, res) => {
-  // Awaited, not fire-and-forget — see routes/ingestion.ts for why.
-  const outcome = await withAdvisoryLock(NEWS_INGESTION_LOCK_KEY, () => runNewsIngestion());
-
-  if (outcome.skipped) {
+  if (await isLockHeld(NEWS_INGESTION_LOCK_KEY)) {
     res.json({ started: false, message: "News ingestion already running" });
     return;
   }
-
-  res.json({ started: true, message: "News ingestion complete", result: outcome.result });
+  const problem = await dispatchIngestion("news");
+  if (problem) {
+    req.log.error({ problem }, "News ingestion could not be started");
+    res.status(502).json({ error: "not_started", message: problem });
+    return;
+  }
+  res.json({ started: true, message: "News ingestion requested" });
 });
 
 router.get("/v1/news/status", async (req, res) => {

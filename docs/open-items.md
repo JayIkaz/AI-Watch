@@ -19,16 +19,12 @@ ships. Last reviewed 2026-12-24.
   checks build only the API and the frontend.
 
 ## Ingestion schedule
-- **Check the two-hourly schedule.** `.github/workflows/ingest.yml` went from
-  every six hours to every two in 1.12.0, because GitHub delays or skips some
-  runs. In the week after release, check the gaps between runs in
-  `ingestion_runs`, and Supabase egress. If gaps are still too long, have Vercel
-  Cron start the workflow through the GitHub API. This replaces the plan of
-  2026-12-18 to run ingestion on Vercel: a vendor run has taken nearly ten
-  minutes, against a function limit of 800 seconds.
-- **Runs started from the site.** The API function stops after 300 seconds
-  (`artifacts/api-server/vercel.json`). An average vendor run takes about 60,
-  but one has taken 579. Use the workflow's manual run in GitHub for a long one.
+- **Check the gaps between runs.** Since 1.13.0 Vercel Cron starts the GitHub
+  job. A week after release, check the gaps in `ingestion_runs`, and Supabase
+  egress. See `docs/ingestion-schedule.md`.
+- **Old updates with a stock reason.** 17 high-impact updates from before
+  2026-12-29 say "This is a significant update from the AI vendor that may affect
+  your workflows", from runs without the AI key. Redo their summaries and labels.
 
 ## Release standard
 - **Version endpoint.** `docs/release-standard.md` asks each app to report the

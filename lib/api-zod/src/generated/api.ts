@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.12.0
+ * OpenAPI spec version: 1.13.0
  */
 import * as zod from 'zod';
 
@@ -424,7 +424,7 @@ export const GetNewsStatusResponse = zod.object({
  * @summary Manually trigger the ingestion pipeline
  */
 export const TriggerIngestionBody = zod.object({
-  "vendorSlugs": zod.array(zod.string()).optional().describe('Specific vendors to ingest. Empty means all.'),
+  "vendorSlugs": zod.array(zod.string()).optional().describe('Ignored. Every active vendor is checked.'),
   "tier": zod.union([zod.literal(1),zod.literal(2),zod.literal(3)]).optional()
 })
 
