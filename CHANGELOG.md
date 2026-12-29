@@ -16,7 +16,8 @@ are generated from this file.
 - Pages no longer ask the server for the run status every 10 seconds.
 
 ### Fixed
-- Starting a run that fails or takes too long now shows a message.
+- A run started from the site has 300 seconds to finish instead of 60, and one
+  that fails or takes too long now shows a message.
 - Empty pages no longer tell visitors to start a scan, which only admins can do.
 
 ## [1.11.0] - 2026-12-28

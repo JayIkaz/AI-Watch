@@ -3,7 +3,7 @@
   "crons": [{ "path": "/api/cron/brief", "schedule": "0 * * * *" }],
   "functions": {
     "api/index.js": {
-      "maxDuration": 60
+      "maxDuration": 300
     }
   }
 }

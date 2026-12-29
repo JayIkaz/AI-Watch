@@ -26,9 +26,9 @@ ships. Last reviewed 2026-12-24.
   Cron start the workflow through the GitHub API. This replaces the plan of
   2026-12-18 to run ingestion on Vercel: a vendor run has taken nearly ten
   minutes, against a function limit of 800 seconds.
-- **Runs started from the site.** The API function stops after 60 seconds
-  (`artifacts/api-server/vercel.json`), and an average vendor run takes that
-  long. Use the workflow's manual run in GitHub until this is raised.
+- **Runs started from the site.** The API function stops after 300 seconds
+  (`artifacts/api-server/vercel.json`). An average vendor run takes about 60,
+  but one has taken 579. Use the workflow's manual run in GitHub for a long one.
 
 ## Release standard
 - **Version endpoint.** `docs/release-standard.md` asks each app to report the
