@@ -7,6 +7,12 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.12.1] - 2026-12-29
+
+### Fixed
+- The labels under the four figures on the feed are no longer cut short on
+  medium-sized windows.
+
 ## [1.12.0] - 2026-12-29
 
 ### Changed
@@ -227,7 +233,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.1...HEAD
+[1.12.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.9.0...v1.10.0
