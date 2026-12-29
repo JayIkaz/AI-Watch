@@ -242,7 +242,7 @@ export default function Feed() {
           <MobileSearchBar />
 
           {/* Stats strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 mb-6">
             {statCards.map(card => (
               <div key={card.label} className="bg-card border border-border rounded-xl p-3 flex items-center gap-3">
                 <div className={cn("p-1.5 rounded-lg bg-secondary shrink-0", card.color)}>
@@ -250,7 +250,7 @@ export default function Feed() {
                 </div>
                 <div className="min-w-0">
                   <div className={cn("text-xl font-bold leading-none mb-0.5", card.color)}>{String(card.value)}</div>
-                  <div className="text-xs text-muted-foreground leading-tight truncate">{card.label}</div>
+                  <div className="text-xs text-muted-foreground leading-tight">{card.label}</div>
                 </div>
               </div>
             ))}
