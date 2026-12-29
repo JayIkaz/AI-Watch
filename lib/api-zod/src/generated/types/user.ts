@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.0.2
+ * OpenAPI spec version: 1.12.0
  */
 
 export interface User {
@@ -15,4 +15,6 @@ export interface User {
   /** @nullable */
   profileImageUrl?: string | null;
   createdAt: Date;
+  /** Whether to show admin controls */
+  isAdmin?: boolean;
 }

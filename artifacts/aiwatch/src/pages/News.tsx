@@ -4,6 +4,8 @@ import { useSearchParams } from "wouter";
 import {
   useListNews,
   useTriggerNewsIngestion,
+  useGetMe,
+  getGetMeQueryKey,
   useGetNewsStatus,
   getGetNewsStatusQueryKey,
   type NewsItem,
@@ -23,6 +25,7 @@ import {
   TrendingUp, BarChart3, List, X,
 } from "lucide-react";
 import { formatDistanceToNow, subHours, subDays } from "date-fns";
+import { RUN_FAILED, lastChecked } from "@/lib/lastChecked";
 import { cn, decodeHtml } from "@/lib/utils";
 
 // ── Credibility config (renamed labels per spec) ─────────────────────────────
@@ -478,14 +481,55 @@ function FilterChip({
 }
 
 // ── News Scan Status module ───────────────────────────────────────────────────
-function NewsScanStatus({ onTrigger, isPending }: { onTrigger: () => void; isPending: boolean }) {
-  const { data: status } = useGetNewsStatus({ query: { queryKey: getGetNewsStatusQueryKey(), refetchInterval: 10000 } });
+function NewsScanStatus() {
+  const { toast } = useToast();
+  const { data: user } = useGetMe({ query: { queryKey: getGetMeQueryKey(), retry: false } });
+  const isAdmin = !!user?.isAdmin;
+  const trigger = useTriggerNewsIngestion({
+    mutation: {
+      onSuccess: () => { void refetch(); },
+      onError: () => {
+        void refetch();
+        toast(RUN_FAILED);
+      },
+    },
+  });
+  const { data: status, refetch } = useGetNewsStatus({
+    query: {
+      queryKey: getGetNewsStatusQueryKey(),
+      refetchInterval: query => isAdmin && (trigger.isPending || query.state.data?.isRunning) ? 10000 : false,
+    },
+  });
 
   const isRunning = status?.isRunning ?? false;
   const lastRunAt = status?.lastRunAt ? new Date(status.lastRunAt) : null;
   const totalItems = status?.totalItems ?? 0;
 
   const recent = status?.last24Hours;
+
+  if (!isAdmin) {
+    const checked = lastChecked(status?.lastRunAt);
+    if (!checked && !status?.activeSources) return null;
+    return (
+      <div className="bg-card border border-border rounded-2xl p-4 shadow-lg">
+        <h2 className="text-sm font-semibold text-foreground mb-3">News sources</h2>
+        <dl className="space-y-1.5 text-xs">
+          {checked && (
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">Last checked</dt>
+              <dd className="text-foreground/70">{checked}</dd>
+            </div>
+          )}
+          {!!status?.activeSources && (
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">Sources</dt>
+              <dd className="text-foreground/70">{status.activeSources}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-card border border-border rounded-2xl p-4 shadow-lg">
@@ -495,10 +539,11 @@ function NewsScanStatus({ onTrigger, isPending }: { onTrigger: () => void; isPen
           <span className="text-sm font-semibold text-foreground">News Scan</span>
         </div>
         <button
-          onClick={onTrigger}
-          disabled={isPending || isRunning}
+          onClick={() => trigger.mutate()}
+          disabled={trigger.isPending || isRunning}
           className="p-1.5 rounded-lg hover:bg-foreground/10 text-muted-foreground hover:text-primary transition-colors disabled:opacity-50"
           title="Trigger news scan"
+          aria-label="Trigger news scan"
         >
           <RefreshCw className={cn("w-3.5 h-3.5", isRunning && "animate-spin text-primary")} />
         </button>
@@ -554,7 +599,6 @@ export default function News() {
   const limit = 20;
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get("q") ?? undefined;
-  const triggerIngestion = useTriggerNewsIngestion();
 
   // On mount: if no filter params in URL, restore last session's filters from sessionStorage
   useEffect(() => {
@@ -695,7 +739,7 @@ export default function News() {
     ? "No chatter found for this filter set."
     : hasActiveFilters
     ? "No items match these filters. Try clearing filters or widening your watchlist."
-    : "Adjust your filters or trigger a news scan to pull in the latest items.";
+    : "Change your filters, or come back later. New stories are added through the day.";
 
   return (
     <Layout>
@@ -930,10 +974,7 @@ export default function News() {
           <div className="sticky top-6 max-h-[calc(100vh-5rem)] overflow-y-auto space-y-4 pr-1">
 
             {/* News Scan module */}
-            <NewsScanStatus
-              onTrigger={() => triggerIngestion.mutate()}
-              isPending={triggerIngestion.isPending}
-            />
+            <NewsScanStatus />
 
             {/* Filters */}
             <div className="bg-card border border-border rounded-2xl p-5 shadow-lg">

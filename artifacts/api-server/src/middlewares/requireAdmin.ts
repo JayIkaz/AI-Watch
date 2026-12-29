@@ -7,17 +7,15 @@ function getAdminEmails(): Set<string> {
   );
 }
 
+export function isAdmin(user: { email?: string | null } | undefined): boolean {
+  return !!user?.email && getAdminEmails().has(user.email.toLowerCase());
+}
+
 // Unlike every other route in this API (which use a soft-auth pattern and
 // never hard-fail), admin-only routes are genuinely privileged actions
 // (triggering ingestion, flagging content) and must hard-reject non-admins.
 export function requireAdmin(req: Request, res: Response, next: NextFunction) {
-  if (!req.isAuthenticated() || !req.user?.email) {
-    res.status(403).json({ error: "forbidden", message: "Admin access required" });
-    return;
-  }
-
-  const adminEmails = getAdminEmails();
-  if (!adminEmails.has(req.user.email.toLowerCase())) {
+  if (!req.isAuthenticated() || !isAdmin(req.user)) {
     res.status(403).json({ error: "forbidden", message: "Admin access required" });
     return;
   }

@@ -19,15 +19,16 @@ ships. Last reviewed 2026-12-24.
   checks build only the API and the frontend.
 
 ## Ingestion schedule
-- **Move ingestion from GitHub Actions to Vercel Cron.** Agreed 2026-12-18.
-  `.github/workflows/ingest.yml` is scheduled every six hours, but GitHub runs
-  it late or skips it when busy: on 17 and 18 December it ran at 13:05,
-  22:05 and 05:23, and some days have one run only. Vercel Cron runs on time,
-  so the news and vendor feeds stay fresh. Check before moving: the run time
-  against the Vercel function time limit (runs take one to three minutes),
-  where the secrets live, and that the manual trigger is still available. Keep
-  the GitHub workflow for manual runs until the Vercel schedule has run
-  reliably for a week.
+- **Check the two-hourly schedule.** `.github/workflows/ingest.yml` went from
+  every six hours to every two in 1.12.0, because GitHub delays or skips some
+  runs. In the week after release, check the gaps between runs in
+  `ingestion_runs`, and Supabase egress. If gaps are still too long, have Vercel
+  Cron start the workflow through the GitHub API. This replaces the plan of
+  2026-12-18 to run ingestion on Vercel: a vendor run has taken nearly ten
+  minutes, against a function limit of 800 seconds.
+- **Runs started from the site.** The API function stops after 60 seconds
+  (`artifacts/api-server/vercel.json`), and an average vendor run takes that
+  long. Use the workflow's manual run in GitHub until this is raised.
 
 ## Release standard
 - **Version endpoint.** `docs/release-standard.md` asks each app to report the

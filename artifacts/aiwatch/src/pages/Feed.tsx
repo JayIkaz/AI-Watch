@@ -322,7 +322,7 @@ export default function Feed() {
               <p className="text-sm text-center max-w-md">
                 {hasActiveFilters
                   ? "Try clearing filters or widening your watchlist."
-                  : "Wait for the ingestion pipeline to pick up new updates."}
+                  : "New updates are added through the day."}
               </p>
               {hasActiveFilters && (
                 <button

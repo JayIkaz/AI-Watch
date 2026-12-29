@@ -7,6 +7,18 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-29
+
+### Changed
+- Vendor and news sources are checked every two hours instead of every six.
+- The sidebar shows when Aukizan last checked for updates. The run status and the
+  button that starts a run are shown to admins only.
+- Pages no longer ask the server for the run status every 10 seconds.
+
+### Fixed
+- Starting a run that fails or takes too long now shows a message.
+- Empty pages no longer tell visitors to start a scan, which only admins can do.
+
 ## [1.11.0] - 2026-12-28
 
 ### Added
@@ -214,7 +226,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.8.0...v1.9.0

@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.10.0
+ * OpenAPI spec version: 1.12.0
  */
 import * as zod from 'zod';
 
@@ -227,7 +227,8 @@ export const GetMeResponse = zod.object({
   "username": zod.string().nullish(),
   "displayName": zod.string().nullish(),
   "profileImageUrl": zod.string().nullish(),
-  "createdAt": zod.date()
+  "createdAt": zod.date(),
+  "isAdmin": zod.boolean().optional().describe('Whether to show admin controls')
 })
 
 

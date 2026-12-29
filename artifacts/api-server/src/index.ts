@@ -17,7 +17,7 @@ if (Number.isNaN(port) || port <= 0) {
 }
 
 // Ingestion scheduling no longer happens in-process — GitHub Actions
-// (.github/workflows/ingest.yml) owns the 6h cron entirely, so a restart or
+// (.github/workflows/ingest.yml) owns the two-hourly cron entirely, so a restart or
 // serverless cold start can no longer double-run or silently drop a cycle.
 app.listen(port, (err) => {
   if (err) {

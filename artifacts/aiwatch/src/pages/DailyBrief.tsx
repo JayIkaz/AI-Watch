@@ -113,7 +113,7 @@ export default function DailyBrief() {
           <div className="flex flex-col items-center justify-center py-20 text-muted-foreground bg-card/30 border border-dashed border-border rounded-3xl">
             <BookOpen className="w-12 h-12 mb-4 opacity-20" />
             <p className="text-lg font-medium text-foreground mb-1">No brief available yet</p>
-            <p className="text-sm text-center max-w-md">Trigger an ingestion scan to populate your Daily Brief.</p>
+            <p className="text-sm text-center max-w-md">High-impact updates appear here when a vendor publishes one.</p>
           </div>
         ) : (
           <div className="space-y-4">
