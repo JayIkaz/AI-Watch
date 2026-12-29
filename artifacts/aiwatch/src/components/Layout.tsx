@@ -24,8 +24,8 @@ import { NewsTicker } from "./NewsTicker";
 import { AnimatedBrand } from "./AnimatedBrand";
 import { SantaHat } from "./SantaHat";
 import { useAuth } from "@/contexts/AuthContext";
-import { useToast } from "@/hooks/use-toast";
-import { RUN_FAILED, lastChecked } from "@/lib/lastChecked";
+import { useRequestedRun } from "@/hooks/useRequestedRun";
+import { lastChecked } from "@/lib/lastChecked";
 import { loginPath } from "@/lib/returnPath";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -168,7 +168,7 @@ function SidebarContent({
                 "w-2 h-2 rounded-full",
                 ingestionStatus.isRunning ? "bg-primary text-primary animate-pulse" : "bg-muted-foreground text-muted-foreground"
               )} />
-              {ingestionStatus.isRunning ? "Ingesting updates..." : "Idle"}
+              {ingestionStatus.isRunning ? "Ingesting updates..." : isTriggerPending ? "Starting..." : "Idle"}
             </div>
           </div>
         )}
@@ -261,14 +261,11 @@ export function Layout({ children }: LayoutProps) {
   const { data: user, isLoading: isLoadingUser } = useGetMe({
     query: { queryKey: getGetMeQueryKey(), retry: false },
   });
-  const { toast } = useToast();
+  const requestedRun = useRequestedRun();
   const triggerIngestion = useTriggerIngestion({
     mutation: {
-      onSuccess: () => { void refetchStatus(); },
-      onError: () => {
-        void refetchStatus();
-        toast(RUN_FAILED);
-      },
+      onSuccess: result => requestedRun.onRequested(result.started, ingestionStatus?.lastRunAt),
+      onError: requestedRun.onFailed,
     },
   });
   const { data: ingestionStatus, refetch: refetchStatus } = useGetIngestionStatus({
@@ -276,7 +273,7 @@ export function Layout({ children }: LayoutProps) {
       queryKey: getGetIngestionStatusQueryKey(),
       // Only an admin sees a run in progress, so nobody else needs to ask again.
       refetchInterval: query =>
-        user?.isAdmin && (triggerIngestion.isPending || query.state.data?.isRunning) ? 10000 : false,
+        user?.isAdmin && (requestedRun.isWaiting(query.state.data) || query.state.data?.isRunning) ? 10000 : false,
     },
   });
 
@@ -319,7 +316,7 @@ export function Layout({ children }: LayoutProps) {
     navGroups,
     ingestionStatus,
     onTriggerIngestion: () => triggerIngestion.mutate({ data: {} }),
-    isTriggerPending: triggerIngestion.isPending,
+    isTriggerPending: triggerIngestion.isPending || requestedRun.isWaiting(ingestionStatus),
     user,
   };
 

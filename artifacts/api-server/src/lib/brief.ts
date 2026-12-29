@@ -6,7 +6,7 @@ import { logger } from "./logger";
 import { nextSlot, ukDate, weekOf } from "./schedule";
 
 const DAY = 24 * 60 * 60 * 1000;
-// The function may run for 300 seconds. Anyone left over is sent to an hour later.
+// The function may run for 60 seconds. Anyone left over is sent to an hour later.
 const TIME_BUDGET = 40_000;
 // The email account is shared with other sites and has a daily limit.
 const dailyLimit = () => Number(process.env.BRIEF_DAILY_EMAIL_LIMIT) || 80;

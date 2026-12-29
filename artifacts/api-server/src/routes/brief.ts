@@ -1,23 +1,15 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import { Router, type IRouter } from "express";
 import { db, briefIssuesTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { runBrief } from "../lib/brief";
 import { logger } from "../lib/logger";
+import { requireCron } from "../middlewares/requireCron";
 import { tokenSchema } from "./subscribers";
 
 const router: IRouter = Router();
 
-const digest = (value: string) => createHash("sha256").update(value).digest();
-
-// GET /cron/brief — called every hour by Vercel Cron, which sends CRON_SECRET.
-router.get("/cron/brief", async (req, res) => {
-  res.setHeader("Cache-Control", "no-store");
-  const secret = process.env.CRON_SECRET;
-  if (!secret || !timingSafeEqual(digest(req.headers.authorization ?? ""), digest(`Bearer ${secret}`))) {
-    res.status(401).json({ error: "unauthorised" });
-    return;
-  }
+// GET /cron/brief — called every hour by Vercel Cron.
+router.get("/cron/brief", requireCron, async (_req, res) => {
   try {
     const result = await runBrief();
     logger.info(result, "Weekly brief run");

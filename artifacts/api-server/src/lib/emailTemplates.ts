@@ -262,3 +262,22 @@ export function approvalEmail(subject: string, content: BriefContent, week: stri
     html: brief.html.replace(/(<body[^>]*>)/, `$1<div style="padding:20px;background:#FFFFFF;border-bottom:3px solid ${PURPLE};">${para(esc(note))}${button(url, "Review and approve")}</div>`),
   };
 }
+
+// Goes to the owner when Vercel cannot start the ingestion job on GitHub.
+export function ingestionAlertEmail(problem: string, lastRun: Date | null): EmailMessage {
+  const subject = "Aukizan could not start its update check";
+  const when = lastRun
+    ? `The last check started on ${new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", dateStyle: "long", timeStyle: "short" }).format(lastRun)}.`
+    : "No earlier check is recorded.";
+  const lines = [
+    `${problem}.`,
+    when,
+    "GitHub's own schedule still runs, but it can be hours late. The steps to replace the token are in docs/ingestion-schedule.md in the repository.",
+    "This email is sent at most once a day.",
+  ];
+  return {
+    subject,
+    text: lines.join("\n\n"),
+    html: layout(subject, problem, lastSection(heading("h1", "The update check did not start", 26, 16) + lines.map(line => para(esc(line))).join("")), "Sent to the owner of Aukizan."),
+  };
+}

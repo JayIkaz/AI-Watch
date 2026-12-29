@@ -3,12 +3,12 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.0.2
+ * OpenAPI spec version: 1.13.0
  */
 import type { TriggerIngestionBodyTier } from './triggerIngestionBodyTier';
 
 export interface TriggerIngestionBody {
-  /** Specific vendors to ingest. Empty means all. */
+  /** Ignored. Every active vendor is checked. */
   vendorSlugs?: string[];
   tier?: TriggerIngestionBodyTier;
 }
