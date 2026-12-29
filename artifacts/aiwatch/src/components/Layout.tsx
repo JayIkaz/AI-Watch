@@ -24,6 +24,8 @@ import { NewsTicker } from "./NewsTicker";
 import { AnimatedBrand } from "./AnimatedBrand";
 import { SantaHat } from "./SantaHat";
 import { useAuth } from "@/contexts/AuthContext";
+import { useToast } from "@/hooks/use-toast";
+import { RUN_FAILED, lastChecked } from "@/lib/lastChecked";
 import { loginPath } from "@/lib/returnPath";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -51,10 +53,10 @@ interface SidebarContentProps {
     label: string;
     items: { href: string; label: string; icon: React.FC<{ className?: string }> }[];
   }[];
-  ingestionStatus: { isRunning: boolean } | undefined;
+  ingestionStatus: { isRunning: boolean; lastRunAt?: string | null } | undefined;
   onTriggerIngestion: () => void;
   isTriggerPending: boolean;
-  user: { profileImageUrl?: string | null; username?: string | null; displayName?: string | null } | null | undefined;
+  user: { isAdmin?: boolean; profileImageUrl?: string | null; username?: string | null; displayName?: string | null } | null | undefined;
 }
 
 function SidebarContent({
@@ -71,6 +73,7 @@ function SidebarContent({
   user,
 }: SidebarContentProps) {
   const { signOut } = useAuth();
+  const checked = lastChecked(ingestionStatus?.lastRunAt);
 
   return (
     <>
@@ -146,7 +149,7 @@ function SidebarContent({
 
       {/* Footer */}
       <div className="p-4 border-t border-border mt-auto shrink-0">
-        {ingestionStatus && (
+        {ingestionStatus && user?.isAdmin && (
           <div className="mb-4 p-3 rounded-xl bg-background/50 border border-border/50 text-xs">
             <div className="flex items-center justify-between mb-2">
               <span className="text-muted-foreground font-medium">Pipeline Status</span>
@@ -155,6 +158,7 @@ function SidebarContent({
                 disabled={isTriggerPending || ingestionStatus.isRunning}
                 className="p-1 rounded-md hover:bg-foreground/10 text-muted-foreground hover:text-primary transition-colors disabled:opacity-50"
                 title="Trigger ingestion"
+                aria-label="Trigger ingestion"
               >
                 <RefreshCw className={cn("w-3 h-3", ingestionStatus.isRunning && "animate-spin text-primary")} />
               </button>
@@ -167,6 +171,9 @@ function SidebarContent({
               {ingestionStatus.isRunning ? "Ingesting updates..." : "Idle"}
             </div>
           </div>
+        )}
+        {checked && !user?.isAdmin && (
+          <p className="mb-3 px-1 text-xs text-muted-foreground">Checked for updates {checked}</p>
         )}
 
         {user ? (
@@ -254,10 +261,24 @@ export function Layout({ children }: LayoutProps) {
   const { data: user, isLoading: isLoadingUser } = useGetMe({
     query: { queryKey: getGetMeQueryKey(), retry: false },
   });
-  const { data: ingestionStatus } = useGetIngestionStatus({
-    query: { queryKey: getGetIngestionStatusQueryKey(), refetchInterval: 10000 },
+  const { toast } = useToast();
+  const triggerIngestion = useTriggerIngestion({
+    mutation: {
+      onSuccess: () => { void refetchStatus(); },
+      onError: () => {
+        void refetchStatus();
+        toast(RUN_FAILED);
+      },
+    },
   });
-  const triggerIngestion = useTriggerIngestion();
+  const { data: ingestionStatus, refetch: refetchStatus } = useGetIngestionStatus({
+    query: {
+      queryKey: getGetIngestionStatusQueryKey(),
+      // Only an admin sees a run in progress, so nobody else needs to ask again.
+      refetchInterval: query =>
+        user?.isAdmin && (triggerIngestion.isPending || query.state.data?.isRunning) ? 10000 : false,
+    },
+  });
 
   const navGroups = [
     {

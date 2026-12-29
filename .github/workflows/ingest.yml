@@ -2,9 +2,10 @@ name: Ingestion
 
 on:
   schedule:
-    # 17 minutes past every 6th hour — offset from the top of the hour to
-    # avoid piling onto the same minute as everyone else's cron jobs.
-    - cron: "17 */6 * * *"
+    # 17 minutes past every second hour — offset from the top of the hour to
+    # avoid piling onto the same minute as everyone else's cron jobs. GitHub
+    # delays or skips some runs, so frequent ones keep the gaps short.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
     inputs:
       target:

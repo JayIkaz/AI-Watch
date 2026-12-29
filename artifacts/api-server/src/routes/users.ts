@@ -1,6 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db, userPreferencesTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
+import { isAdmin } from "../middlewares/requireAdmin";
 
 const router: IRouter = Router();
 
@@ -20,6 +21,8 @@ router.get("/auth/me", async (req, res) => {
       : user.firstName ?? user.username ?? null,
     profileImageUrl: user.profileImageUrl ?? null,
     createdAt: user.createdAt,
+    // Only decides what the site shows. requireAdmin still guards each action.
+    isAdmin: isAdmin(user),
   });
 });
 

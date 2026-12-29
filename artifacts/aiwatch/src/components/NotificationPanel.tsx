@@ -18,6 +18,8 @@ import {
   getListUpdatesQueryKey,
   useListNews,
   getListNewsQueryKey,
+  useGetMe,
+  getGetMeQueryKey,
   useGetIngestionStatus,
   getGetIngestionStatusQueryKey,
   useGetNewsStatus,
@@ -62,12 +64,15 @@ export function NotificationBell() {
     { query: { queryKey: getListNewsQueryKey({ highInterest: true, limit: 10 }), refetchInterval: 30000 } }
   );
 
+  const { data: user } = useGetMe({ query: { queryKey: getGetMeQueryKey(), retry: false } });
+  const isAdmin = !!user?.isAdmin;
+
   const { data: ingestionStatus } = useGetIngestionStatus({
-    query: { queryKey: getGetIngestionStatusQueryKey(), refetchInterval: 10000 },
+    query: { queryKey: getGetIngestionStatusQueryKey(), enabled: isAdmin },
   });
 
   const { data: newsStatus } = useGetNewsStatus({
-    query: { queryKey: getGetNewsStatusQueryKey(), refetchInterval: 10000 },
+    query: { queryKey: getGetNewsStatusQueryKey(), enabled: isAdmin },
   });
 
   const newUpdates = updatesData?.updates ?? [];
@@ -147,10 +152,12 @@ export function NotificationBell() {
 
             <div className="divide-y divide-border/50">
               {/* Scan Status section */}
-              <ScanStatusSection
-                ingestionStatus={ingestionStatus}
-                newsStatus={newsStatus}
-              />
+              {isAdmin && (
+                <ScanStatusSection
+                  ingestionStatus={ingestionStatus}
+                  newsStatus={newsStatus}
+                />
+              )}
 
               {/* High-impact updates */}
               <Section
