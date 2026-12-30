@@ -3,13 +3,12 @@ import { formatDistanceToNow } from "date-fns";
 import { Link } from "wouter";
 import {
   ExternalLink, Cpu, CheckCircle2, AlertTriangle, Heart,
-  ShieldAlert, ThumbsUp, ThumbsDown, Zap,
+  ShieldAlert, Zap,
   ChevronDown, ChevronUp, Users
 } from "lucide-react";
 import { cn, decodeHtml, getPublishedDate } from "@/lib/utils";
 import { useFeedPrefs } from "@/contexts/FeedPrefsContext";
 import { useLikes } from "@/contexts/LikesContext";
-import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 
 interface UpdateCardProps {
@@ -64,7 +63,6 @@ export function UpdateCard({ update }: UpdateCardProps) {
   const compact = density === "compact";
   const { isLiked, toggle } = useLikes();
   const liked = isLiked("update", update.id);
-  const { toast } = useToast();
   const [expanded, setExpanded] = useState(false);
 
   const credibility = getCredibilityBadge(update);
@@ -261,24 +259,6 @@ export function UpdateCard({ update }: UpdateCardProps) {
             title={liked ? "Remove from Saved" : "Save"}
           >
             <Heart className={cn("w-4 h-4 transition-transform", liked && "fill-current scale-110")} />
-          </button>
-
-          {/* More like this */}
-          <button
-            onClick={() => toast({ title: "Preference noted", description: "You'll see more updates like this." })}
-            className="h-10 w-10 flex items-center justify-center rounded-lg text-muted-foreground hover:text-teal hover:bg-teal/10 transition-all"
-            title="More like this"
-          >
-            <ThumbsUp className="w-4 h-4" />
-          </button>
-
-          {/* Less like this */}
-          <button
-            onClick={() => toast({ title: "Preference noted", description: "You'll see fewer updates like this." })}
-            className="h-10 w-10 flex items-center justify-center rounded-lg text-muted-foreground hover:text-raspberry hover:bg-raspberry/10 transition-all"
-            title="Less like this"
-          >
-            <ThumbsDown className="w-4 h-4" />
           </button>
 
           {/* Source */}

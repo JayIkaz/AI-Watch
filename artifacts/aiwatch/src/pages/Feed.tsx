@@ -321,7 +321,7 @@ export default function Feed() {
               </p>
               <p className="text-sm text-center max-w-md">
                 {hasActiveFilters
-                  ? "Try clearing filters or widening your watchlist."
+                  ? "Try clearing a filter."
                   : "New updates are added through the day."}
               </p>
               {hasActiveFilters && (
