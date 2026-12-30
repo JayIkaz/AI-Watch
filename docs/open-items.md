@@ -7,8 +7,11 @@ ships. Last reviewed 2026-12-24.
 - **Sign-out after inactivity.** Signed-in people stay signed in until they
   sign out. The owner's build standard asks for sign-out after 30 minutes
   without activity (15 for admins).
-- **Shared email allowance.** Sign-in codes, the weekly brief and African News
-  Feed share the Resend allowance of 100 emails a day.
+- **Shared email allowance.** Aukizan, African News Feed and PRD-Tool share the
+  Resend allowance of 100 emails a day. The weekly brief can use up to 80 of it
+  (`BRIEF_DAILY_EMAIL_LIMIT`) and signup confirmations up to 50
+  (`SIGNUP_DAILY_EMAIL_LIMIT`), so a busy day can stop sign-in codes and the
+  other two projects' emails.
 
 ## Checks
 - **Lint.** No linter is set up, so the checks cover type check and build only.
@@ -17,6 +20,14 @@ ships. Last reviewed 2026-12-24.
 - **Design mockups do not build without settings.** `artifacts/mockup-sandbox`
   needs `PORT` and `BASE_PATH`, so `pnpm run build` from the root fails. The
   checks build only the API and the frontend.
+
+## Previews
+- **Previews can change live data.** Preview deployments of the API use the live
+  database, and frontend previews call the production API. Anyone with a preview
+  address can open it. Give previews a database login that can only read. Do not
+  switch on Vercel's deployment protection for the API without checking
+  `VITE_API_ORIGIN` first: the live site calls `ai-watch-api-server-aukizan.vercel.app`,
+  which that protection may block.
 
 ## Ingestion schedule
 - **Check the gaps between runs.** Since 1.13.0 Vercel Cron starts the GitHub
