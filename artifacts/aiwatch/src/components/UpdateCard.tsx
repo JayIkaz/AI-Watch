@@ -3,7 +3,7 @@ import { formatDistanceToNow } from "date-fns";
 import { Link } from "wouter";
 import {
   ExternalLink, Cpu, CheckCircle2, AlertTriangle, Heart,
-  ShieldAlert, ThumbsUp, ThumbsDown, Bell, Zap,
+  ShieldAlert, ThumbsUp, ThumbsDown, Zap,
   ChevronDown, ChevronUp, Users
 } from "lucide-react";
 import { cn, decodeHtml, getPublishedDate } from "@/lib/utils";
@@ -279,15 +279,6 @@ export function UpdateCard({ update }: UpdateCardProps) {
             title="Less like this"
           >
             <ThumbsDown className="w-4 h-4" />
-          </button>
-
-          {/* Create alert */}
-          <button
-            onClick={() => toast({ title: "Alert created", description: `You'll be notified about similar ${update.category.name} updates from ${update.vendor.name}.` })}
-            className="h-10 w-10 flex items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
-            title="Create alert"
-          >
-            <Bell className="w-4 h-4" />
           </button>
 
           {/* Source */}

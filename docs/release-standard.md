@@ -74,7 +74,7 @@ After a merge, the same checks run on `master`. Only if they pass are the tag an
 3. Add a test that would have caught it.
 
 ## 10. The public API
-Users hold API keys, so other people's code may call `/api/v1`. Removing or
+The API is open, so other people's code may call `/api/v1`. Removing or
 renaming a route, field or parameter there, or changing what one means, is a
 breaking change and a major release. Adding a route or an optional field is a
 minor release.

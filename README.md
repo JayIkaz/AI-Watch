@@ -131,7 +131,7 @@ All routes are mounted under `/api`. The full contract is in [`lib/api-spec/open
 
 People sign in with an emailed code or GitHub. The Supabase settings this needs are in [`docs/sign-in.md`](docs/sign-in.md).
 
-Signed-in routes cover user preferences and API keys (`/api/v1/users/preferences`, `/api/v1/apikeys`). Public read routes are edge-cached.
+The public read routes need no key. The API key and account preferences routes (`/api/v1/apikeys`, `/api/v1/users/preferences`) are deprecated, and the site does not use them. Public read routes are edge-cached.
 
 ## Ingestion
 

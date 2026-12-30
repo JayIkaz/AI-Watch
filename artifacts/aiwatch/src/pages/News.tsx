@@ -21,7 +21,7 @@ import {
   ExternalLink, Newspaper, RefreshCw, CheckCircle,
   HelpCircle, MessageCircle, Zap, Building2, Heart, Search,
   ChevronDown, ChevronUp, Eye, Share2, BookmarkPlus,
-  Bell, AlertCircle, ShieldCheck, Radio, Clock, Database,
+  AlertCircle, ShieldCheck, Radio, Clock, Database,
   TrendingUp, BarChart3, List, X,
 } from "lucide-react";
 import { formatDistanceToNow, subHours, subDays } from "date-fns";
@@ -419,15 +419,6 @@ function NewsCard({ item }: { item: NewsItem }) {
               title="Share"
             >
               <Share2 className="w-4 h-4" />
-            </button>
-
-            {/* Create alert */}
-            <button
-              onClick={() => toast({ title: "Alert created", description: `You'll be notified about similar items from ${item.sourceName}.` })}
-              className="h-10 w-10 flex items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
-              title="Create alert"
-            >
-              <Bell className="w-4 h-4" />
             </button>
 
             {/* Source */}

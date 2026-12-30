@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Api
-  version: 1.13.1
+  version: 1.14.0
   description: AIWatch API - Unified AI update intelligence feed
 servers:
   - url: /api
@@ -269,6 +269,7 @@ paths:
   /v1/users/preferences:
     get:
       operationId: getUserPreferences
+      deprecated: true
       tags: [users]
       summary: Get current user preferences
       responses:
@@ -286,6 +287,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     put:
       operationId: updateUserPreferences
+      deprecated: true
       tags: [users]
       summary: Update user preferences
       requestBody:
@@ -311,6 +313,7 @@ paths:
   /v1/apikeys:
     get:
       operationId: listApiKeys
+      deprecated: true
       tags: [apikeys]
       summary: List user API keys
       responses:
@@ -334,6 +337,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
     post:
       operationId: createApiKey
+      deprecated: true
       tags: [apikeys]
       summary: Create a new API key
       requestBody:
@@ -359,6 +363,7 @@ paths:
   /v1/apikeys/{id}:
     delete:
       operationId: deleteApiKey
+      deprecated: true
       tags: [apikeys]
       summary: Revoke an API key
       parameters:

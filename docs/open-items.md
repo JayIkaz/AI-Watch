@@ -27,6 +27,12 @@ ships. Last reviewed 2026-12-24.
   Vercel's deployment protection for the API, check that it does not cover the
   address in `VITE_API_ORIGIN`, which the live site calls.
 
+## Next major version
+- **Delete the unused account routes.** `/api/v1/apikeys` and
+  `/api/v1/users/preferences` are deprecated since 1.14.0. Remove the routes and
+  their schemas in `lib/api-spec/openapi.yaml` and, in a later release, the
+  `api_keys` and `user_preferences` tables.
+
 ## Ingestion schedule
 - **Check the gaps between runs.** Since 1.13.0 Vercel Cron starts the GitHub
   job. A week after release, check the gaps in `ingestion_runs`, and Supabase

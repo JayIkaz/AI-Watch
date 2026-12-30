@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.5.0
+ * OpenAPI spec version: 1.14.0
  */
 import type { NewsStatusLast24Hours } from './newsStatusLast24Hours';
 
