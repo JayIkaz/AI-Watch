@@ -13,6 +13,8 @@ are generated from this file.
 - Removed the "More like this" and "Less like this" buttons on updates and
   regulations. They said your preference was noted, but nothing was saved and
   the feed did not change.
+- Removed the "Add to watchlist" button on news, and wording that mentioned a
+  watchlist. There was never a watchlist. The heart button saves items.
 
 ## [1.14.0] - 2026-12-30
 

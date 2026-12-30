@@ -20,7 +20,7 @@ import { useToast } from "@/hooks/use-toast";
 import {
   ExternalLink, Newspaper, RefreshCw, CheckCircle,
   HelpCircle, MessageCircle, Zap, Building2, Heart, Search,
-  ChevronDown, ChevronUp, Eye, Share2, BookmarkPlus,
+  ChevronDown, ChevronUp, Eye, Share2,
   AlertCircle, ShieldCheck, Radio, Clock, Database,
   TrendingUp, BarChart3, List, X,
 } from "lucide-react";
@@ -109,7 +109,7 @@ function deriveAction(item: NewsItem): string {
   if (item.credibilityRating === "gossip")     return "Ignore";
   if (item.credibilityRating === "unverified") return "Monitor";
   if (item.highInterest)                        return "Share with team";
-  if (item.credibilityRating === "verified")   return "Add to watchlist";
+  if (item.credibilityRating === "verified")   return "Save for later";
   return "Monitor";
 }
 
@@ -118,7 +118,7 @@ function deriveWhyItMatters(item: NewsItem): string {
   const vendors = item.mentionedVendors?.length ? `from ${item.mentionedVendors.slice(0, 2).join(" and ")}` : "";
   const source = SOURCE_TYPE_LABELS[item.sourceType] ?? item.sourceType;
   if (item.highInterest) {
-    return `High-interest signal ${vendors}. This item has been flagged for market or ecosystem relevance. Worth sharing with your team or adding to your watchlist.`;
+    return `High-interest signal ${vendors}. This item has been flagged for market or ecosystem relevance. Worth sharing with your team or saving for later.`;
   }
   if (item.credibilityRating === "verified") {
     return `Confirmed reporting ${vendors} via ${source}. Reliable signal worth acting on if it falls within your focus areas.`;
@@ -148,7 +148,7 @@ function deriveHighInterestReason(item: NewsItem): string {
   if (item.mentionedVendors?.length) {
     return `Mentions major vendor activity: ${item.mentionedVendors.slice(0, 3).join(", ")}.`;
   }
-  return "Topic, source quality, and impact level match common watchlist patterns.";
+  return "Topic, source quality, and impact level suggest wider interest.";
 }
 
 // ── Mock clustering data ──────────────────────────────────────────────────────
@@ -396,15 +396,6 @@ function NewsCard({ item }: { item: NewsItem }) {
               title={liked ? "Saved" : "Save"}
             >
               <Heart className={cn("w-4 h-4", liked && "fill-current")} />
-            </button>
-
-            {/* Add to watchlist */}
-            <button
-              onClick={() => toast({ title: "Added to watchlist", description: `"${item.title.slice(0, 40)}…" added to your watchlist.` })}
-              className="h-10 w-10 flex items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
-              title="Add to watchlist"
-            >
-              <BookmarkPlus className="w-4 h-4" />
             </button>
 
             {/* Share */}
@@ -728,7 +719,7 @@ export default function News() {
     : selectedRatings.includes("gossip") && selectedRatings.length === 1
     ? "No chatter found for this filter set."
     : hasActiveFilters
-    ? "No items match these filters. Try clearing filters or widening your watchlist."
+    ? "No items match these filters. Try clearing a filter."
     : "Change your filters, or come back later. New stories are added through the day.";
 
   return (
