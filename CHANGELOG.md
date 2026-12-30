@@ -7,6 +7,12 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.13.1] - 2026-12-30
+
+### Fixed
+- The API runs in London, next to its database, instead of Washington DC. Pages
+  that are not already cached load faster.
+
 ## [1.13.0] - 2026-12-29
 
 ### Added
@@ -245,7 +251,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.13.0...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.13.1...HEAD
+[1.13.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.13.0...v1.13.1
 [1.13.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.1...v1.13.0
 [1.12.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.0...v1.12.1
 [1.12.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.11.0...v1.12.0

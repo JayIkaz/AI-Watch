@@ -135,11 +135,11 @@ Signed-in routes cover user preferences and API keys (`/api/v1/users/preferences
 
 ## Ingestion
 
-A GitHub Actions workflow (`.github/workflows/ingest.yml`) runs ingestion at 17 minutes past every sixth hour. It can also be started by hand from the Actions tab, with the target set to `vendors`, `news` or both. Runs are serialised so two never overlap.
+A GitHub Actions workflow (`.github/workflows/ingest.yml`) runs ingestion about every two hours. Vercel Cron starts it at 40 minutes past every second hour, and GitHub's own schedule, at 17 minutes past, is the backup. See [`docs/ingestion-schedule.md`](docs/ingestion-schedule.md). It can also be started by hand from the Actions tab, with the target set to `vendors`, `news` or both. Runs are serialised so two never overlap.
 
 ## Deployment
 
-The frontend and the API are deployed as separate Vercel projects from the same repository. Merging to `master` deploys to production. The API runs as a single serverless function (`artifacts/api-server/api/index.js`) with all paths rewritten to it.
+The frontend and the API are deployed as separate Vercel projects from the same repository. Merging to `master` deploys to production. The API runs as a single serverless function (`artifacts/api-server/api/index.js`) with all paths rewritten to it, in London (`lhr1`), the same region as the database.
 
 The frontend uses Vercel Web Analytics, which must be switched on in the frontend project. It records page paths only, without query strings (see `artifacts/aiwatch/src/components/SiteAnalytics.tsx`).
 
