@@ -7,6 +7,12 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.14.2] - 2026-12-30
+
+### Fixed
+- Opening the API's bare address takes you to aukizan.com instead of showing a
+  server error.
+
 ## [1.14.1] - 2026-12-30
 
 ### Fixed

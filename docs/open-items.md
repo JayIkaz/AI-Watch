@@ -29,6 +29,13 @@ ships. Last reviewed 2026-12-24.
   protection for the API, check that it does not cover the address in
   `VITE_API_ORIGIN`, which the live site calls.
 
+## Hosting
+- **Unused second function.** The API project uses Vercel's Express preset, which
+  also builds `src/app.ts` as a function for `/`. That build cannot load, so
+  `artifacts/api-server/vercel.json` redirects `/` to the site. Switching the
+  preset to "Other" should remove the function. Test it on a preview first,
+  because it changes how the live API is built.
+
 ## Next major version
 - **Delete the unused account routes.** `/api/v1/apikeys` and
   `/api/v1/users/preferences` are deprecated since 1.14.0. Remove the routes and
