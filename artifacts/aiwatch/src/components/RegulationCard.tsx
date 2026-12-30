@@ -1,6 +1,5 @@
 import { format, formatDistanceToNow, parseISO } from "date-fns";
 import {
-  Bell,
   CheckCircle2,
   ExternalLink,
   Heart,
@@ -183,15 +182,6 @@ export function RegulationCard({ item, vendorNames }: RegulationCardProps) {
             title="Less like this"
           >
             <ThumbsDown className="w-4 h-4" />
-          </button>
-
-          {/* Create alert */}
-          <button
-            onClick={() => toast({ title: "Alert created", description: `You'll be notified about ${jurisdictionCfg.label} regulatory changes.` })}
-            className="h-10 w-10 flex items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
-            title="Create alert"
-          >
-            <Bell className="w-4 h-4" />
           </button>
 
           {/* Source */}

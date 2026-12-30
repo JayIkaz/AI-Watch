@@ -1,4 +1,4 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Redirect, Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -23,7 +23,6 @@ import PricingWatch from "./pages/PricingWatch";
 import ModelReleases from "./pages/ModelReleases";
 import ApiChanges from "./pages/ApiChanges";
 import RegulationPolicy from "./pages/RegulationPolicy";
-import Alerts from "./pages/Alerts";
 import Privacy from "./pages/Privacy";
 import Preferences from "./pages/Preferences";
 import { ApproveBrief, ConfirmSubscription, Unsubscribe } from "./pages/SubscriptionLink";
@@ -54,7 +53,8 @@ function Router() {
       <Route path="/categories" component={Categories} />
       <Route path="/news" component={News} />
       <Route path="/liked" component={Liked} />
-      <Route path="/alerts" component={Alerts} />
+      {/* The Alerts page went in 1.14.0. Its closest replacement is the weekly brief signup. */}
+      <Route path="/alerts"><Redirect to="/daily-brief" replace /></Route>
       <Route path="/settings" component={Settings} />
       <Route path="/login" component={Login} />
       <Route path="/privacy" component={Privacy} />

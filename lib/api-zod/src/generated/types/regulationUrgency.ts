@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.7.0
+ * OpenAPI spec version: 1.14.0
  */
 
 export type RegulationUrgency = typeof RegulationUrgency[keyof typeof RegulationUrgency];

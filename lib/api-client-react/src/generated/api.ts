@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.10.0
+ * OpenAPI spec version: 1.14.0
  */
 import {
   useMutation,
@@ -792,6 +792,7 @@ export const getGetUserPreferencesUrl = () => {
 }
 
 /**
+ * @deprecated
  * @summary Get current user preferences
  */
 export const getUserPreferences = async ( options?: Parameters<typeof customFetch>[1]): Promise<UserPreferences> => {
@@ -838,7 +839,10 @@ export type GetUserPreferencesQueryResult = NonNullable<Awaited<ReturnType<typeo
 export type GetUserPreferencesQueryError = ErrorType<ErrorResponse>
 
 
-/** @summary Get current user preferences */
+/**
+ * @deprecated
+ * @summary Get current user preferences
+ */
 export function useGetUserPreferences<TData = Awaited<ReturnType<typeof getUserPreferences>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getUserPreferences>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
@@ -866,6 +870,7 @@ export const getUpdateUserPreferencesUrl = () => {
 }
 
 /**
+ * @deprecated
  * @summary Update user preferences
  */
 export const updateUserPreferences = async (userPreferencesBody: UserPreferencesBody, options?: Parameters<typeof customFetch>[1]): Promise<UserPreferences> => {
@@ -917,7 +922,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateUserPreferencesMutationError = ErrorType<ErrorResponse>
     export type UpdateUserPreferencesMutationVariables = {data: BodyType<UserPreferencesBody>}
 
-    /** @summary Update user preferences */
+    /**
+ * @deprecated
+ * @summary Update user preferences
+ */
 export const useUpdateUserPreferences = <TError = ErrorType<ErrorResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateUserPreferences>>, TError,UpdateUserPreferencesMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
@@ -938,6 +946,7 @@ export const getListApiKeysUrl = () => {
 }
 
 /**
+ * @deprecated
  * @summary List user API keys
  */
 export const listApiKeys = async ( options?: Parameters<typeof customFetch>[1]): Promise<ListApiKeys200> => {
@@ -984,7 +993,10 @@ export type ListApiKeysQueryResult = NonNullable<Awaited<ReturnType<typeof listA
 export type ListApiKeysQueryError = ErrorType<ErrorResponse>
 
 
-/** @summary List user API keys */
+/**
+ * @deprecated
+ * @summary List user API keys
+ */
 export function useListApiKeys<TData = Awaited<ReturnType<typeof listApiKeys>>, TError = ErrorType<ErrorResponse>>(
   options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listApiKeys>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
@@ -1012,6 +1024,7 @@ export const getCreateApiKeyUrl = () => {
 }
 
 /**
+ * @deprecated
  * @summary Create a new API key
  */
 export const createApiKey = async (createApiKeyBody: CreateApiKeyBody, options?: Parameters<typeof customFetch>[1]): Promise<ApiKeyCreated> => {
@@ -1063,7 +1076,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type CreateApiKeyMutationError = ErrorType<ErrorResponse>
     export type CreateApiKeyMutationVariables = {data: BodyType<CreateApiKeyBody>}
 
-    /** @summary Create a new API key */
+    /**
+ * @deprecated
+ * @summary Create a new API key
+ */
 export const useCreateApiKey = <TError = ErrorType<ErrorResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createApiKey>>, TError,CreateApiKeyMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<
@@ -1084,6 +1100,7 @@ export const getDeleteApiKeyUrl = (id: number,) => {
 }
 
 /**
+ * @deprecated
  * @summary Revoke an API key
  */
 export const deleteApiKey = async (id: number, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
@@ -1135,7 +1152,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type DeleteApiKeyMutationError = ErrorType<ErrorResponse>
     export type DeleteApiKeyMutationVariables = {id: number}
 
-    /** @summary Revoke an API key */
+    /**
+ * @deprecated
+ * @summary Revoke an API key
+ */
 export const useDeleteApiKey = <TError = ErrorType<ErrorResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiKey>>, TError,DeleteApiKeyMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
  ): UseMutationResult<

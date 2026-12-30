@@ -7,6 +7,22 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-30
+
+### Changed
+- Links to the Alerts page now open the Daily Brief, where you can sign up for
+  the weekly brief by email.
+
+### Deprecated
+- The API key routes (`/api/v1/apikeys`) and the account preferences routes
+  (`/api/v1/users/preferences`) will be deleted in the next major version. No
+  route ever checked a key, and the public API works without one.
+
+### Removed
+- The digest and email alert settings, the Alerts page and the bell buttons on
+  updates, news and regulations. They never sent anything.
+- The API Keys tab in Settings. The keys it created had no effect.
+
 ## [1.13.1] - 2026-12-30
 
 ### Fixed
@@ -251,7 +267,8 @@ are generated from this file.
 - Releases are numbered from here on. Earlier changes are in the merged pull
   requests (#1 to #14).
 
-[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.13.1...HEAD
+[Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.14.0...HEAD
+[1.14.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.13.1...v1.14.0
 [1.13.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.13.0...v1.13.1
 [1.13.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.1...v1.13.0
 [1.12.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.0...v1.12.1

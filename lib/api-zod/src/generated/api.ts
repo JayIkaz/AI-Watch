@@ -3,7 +3,7 @@
  * Do not edit manually.
  * Api
  * AIWatch API - Unified AI update intelligence feed
- * OpenAPI spec version: 1.13.0
+ * OpenAPI spec version: 1.14.0
  */
 import * as zod from 'zod';
 
@@ -233,6 +233,7 @@ export const GetMeResponse = zod.object({
 
 
 /**
+ * @deprecated
  * @summary Get current user preferences
  */
 export const GetUserPreferencesResponse = zod.object({
@@ -245,6 +246,7 @@ export const GetUserPreferencesResponse = zod.object({
 
 
 /**
+ * @deprecated
  * @summary Update user preferences
  */
 export const UpdateUserPreferencesBody = zod.object({
@@ -265,6 +267,7 @@ export const UpdateUserPreferencesResponse = zod.object({
 
 
 /**
+ * @deprecated
  * @summary List user API keys
  */
 export const ListApiKeysResponse = zod.object({
@@ -280,6 +283,7 @@ export const ListApiKeysResponse = zod.object({
 
 
 /**
+ * @deprecated
  * @summary Create a new API key
  */
 export const CreateApiKeyBody = zod.object({
@@ -296,6 +300,7 @@ export const CreateApiKeyResponse = zod.object({
 
 
 /**
+ * @deprecated
  * @summary Revoke an API key
  */
 export const DeleteApiKeyParams = zod.object({

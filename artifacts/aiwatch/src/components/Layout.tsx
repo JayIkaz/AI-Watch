@@ -13,7 +13,6 @@ import {
   BookOpen,
   DollarSign,
   Code2,
-  Bell,
   Menu,
   Scale,
 } from "lucide-react";
@@ -39,7 +38,6 @@ const BOTTOM_TABS = [
   { href: "/news",        label: "News",  icon: Newspaper },
   { href: "/daily-brief", label: "Daily Brief", icon: BookOpen },
   { href: "/liked",       label: "Saved", icon: Heart },
-  { href: "/alerts",      label: "Alerts",icon: Bell },
 ];
 
 interface SidebarContentProps {
@@ -301,7 +299,6 @@ export function Layout({ children }: LayoutProps) {
         { href: "/vendors",    label: "Vendors",    icon: Cpu },
         { href: "/categories", label: "Categories", icon: Layers },
         { href: "/liked",      label: "Saved",      icon: Heart },
-        { href: "/alerts",     label: "Alerts",     icon: Bell },
         { href: "/settings",   label: "Settings",   icon: Settings },
       ],
     },
