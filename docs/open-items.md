@@ -22,10 +22,12 @@ ships. Last reviewed 2026-12-24.
   checks build only the API and the frontend.
 
 ## Previews
-- **Separate preview data.** Previews use the live database and the production
-  API. Give them a database login that can only read. Before switching on
-  Vercel's deployment protection for the API, check that it does not cover the
-  address in `VITE_API_ORIGIN`, which the live site calls.
+- **Read-only login for API previews.** The script and steps are in
+  `docs/preview-database.md`. The owner has to run them. Until then, API
+  previews use the live database login.
+- **Website previews use the live API.** Before switching on Vercel's deployment
+  protection for the API, check that it does not cover the address in
+  `VITE_API_ORIGIN`, which the live site calls.
 
 ## Next major version
 - **Delete the unused account routes.** `/api/v1/apikeys` and

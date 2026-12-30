@@ -7,6 +7,13 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.14.1] - 2026-12-30
+
+### Fixed
+- Removed the "More like this" and "Less like this" buttons on updates and
+  regulations. They said your preference was noted, but nothing was saved and
+  the feed did not change.
+
 ## [1.14.0] - 2026-12-30
 
 ### Changed

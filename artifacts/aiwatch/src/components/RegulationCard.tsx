@@ -5,12 +5,9 @@ import {
   Heart,
   ShieldAlert,
   ShieldCheck,
-  ThumbsDown,
-  ThumbsUp,
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useToast } from "@/hooks/use-toast";
 import { useLikes } from "@/contexts/LikesContext";
 import type { RegulationItem } from "@workspace/api-client-react";
 import {
@@ -26,7 +23,6 @@ interface RegulationCardProps {
 }
 
 export function RegulationCard({ item, vendorNames }: RegulationCardProps) {
-  const { toast } = useToast();
   const { isLiked, toggle } = useLikes();
   const saved = isLiked("regulation", item.id);
 
@@ -164,24 +160,6 @@ export function RegulationCard({ item, vendorNames }: RegulationCardProps) {
             title={saved ? "Remove from Saved" : "Save"}
           >
             <Heart className={cn("w-4 h-4 transition-transform", saved && "fill-current scale-110")} />
-          </button>
-
-          {/* More like this */}
-          <button
-            onClick={() => toast({ title: "Preference noted", description: "You'll see more regulatory items like this." })}
-            className="h-10 w-10 flex items-center justify-center rounded-lg text-muted-foreground hover:text-teal hover:bg-teal/10 transition-all"
-            title="More like this"
-          >
-            <ThumbsUp className="w-4 h-4" />
-          </button>
-
-          {/* Less like this */}
-          <button
-            onClick={() => toast({ title: "Preference noted", description: "You'll see fewer regulatory items like this." })}
-            className="h-10 w-10 flex items-center justify-center rounded-lg text-muted-foreground hover:text-raspberry hover:bg-raspberry/10 transition-all"
-            title="Less like this"
-          >
-            <ThumbsDown className="w-4 h-4" />
           </button>
 
           {/* Source */}

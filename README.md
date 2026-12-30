@@ -82,7 +82,7 @@ Always typecheck from the root. Every package extends `tsconfig.base.json` and u
 
 | Variable | Purpose |
 | --- | --- |
-| `DATABASE_URL` | PostgreSQL connection string |
+| `DATABASE_URL` | PostgreSQL connection string. Vercel previews should use a read-only login. See [`docs/preview-database.md`](docs/preview-database.md) |
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_JWT_SECRET` | Used to verify Supabase-issued JWTs |
 | `ANTHROPIC_API_KEY` | Claude API key for classification and summaries. The ingestion workflow on GitHub uses it. The API on Vercel does not need it |
