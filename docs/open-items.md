@@ -22,12 +22,10 @@ ships. Last reviewed 2026-12-24.
   checks build only the API and the frontend.
 
 ## Previews
-- **Previews can change live data.** Preview deployments of the API use the live
-  database, and frontend previews call the production API. Anyone with a preview
-  address can open it. Give previews a database login that can only read. Do not
-  switch on Vercel's deployment protection for the API without checking
-  `VITE_API_ORIGIN` first: the live site calls `ai-watch-api-server-aukizan.vercel.app`,
-  which that protection may block.
+- **Separate preview data.** Previews use the live database and the production
+  API. Give them a database login that can only read. Before switching on
+  Vercel's deployment protection for the API, check that it does not cover the
+  address in `VITE_API_ORIGIN`, which the live site calls.
 
 ## Ingestion schedule
 - **Check the gaps between runs.** Since 1.13.0 Vercel Cron starts the GitHub
