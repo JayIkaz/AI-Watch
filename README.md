@@ -19,9 +19,10 @@ lib/
   api-zod/                 Generated Zod schemas
   db/                      Drizzle ORM schema, migrations and runbooks
   ingestion/               Vendor and news ingestion (RSS and API sources)
+  monitor/                 Checks that the owner's four sites are working
   integrations-anthropic-ai/  Claude client used for classification and summaries
 scripts/                   Seed, ingest and backfill scripts
-.github/workflows/         Checks and releases (ci.yml), scheduled ingestion, logo backfill
+.github/workflows/         Checks and releases (ci.yml), scheduled ingestion, backup monitor, logo backfill
 docs/                      Release standard and open items
 ```
 
@@ -94,9 +95,10 @@ Always typecheck from the root. Every package extends `tsconfig.base.json` and u
 | `RESEND_API_KEY` | Resend key with sending access, used for signup emails |
 | `EMAIL_FROM` | Full sender, for example `Aukizan <brief@aukizan.com>`. The domain must be verified in Resend. Signup is unavailable until this and `RESEND_API_KEY` are set |
 | `EMAIL_REPLY_TO` | Optional. Address that receives replies |
-| `CRON_SECRET` | Protects the jobs that Vercel Cron calls: sending the weekly brief and starting ingestion. Vercel Cron sends it. Without it, neither runs |
+| `CRON_SECRET` | Protects the jobs that Vercel Cron calls: sending the weekly brief, starting ingestion and checking the four sites. Vercel Cron sends it. Without it, none of them runs |
 | `GITHUB_DISPATCH_TOKEN` | GitHub token that starts the ingestion workflow. See [`docs/ingestion-schedule.md`](docs/ingestion-schedule.md) |
 | `BRIEF_REVIEW_TO` | Address that receives each draft brief with its approval link, and a warning when ingestion cannot be started |
+| `ALERT_TO` | Optional. Address that receives failure alerts for all four sites. Defaults to `BRIEF_REVIEW_TO`. See [`docs/monitoring.md`](docs/monitoring.md) |
 | `BRIEF_DAILY_EMAIL_LIMIT` | Optional. Most briefs sent in 24 hours. Defaults to 80 |
 | `PUBLIC_API_URL` | Optional. API address for one-click unsubscribe. Defaults to the production API |
 | `SITE_URL` | Optional. Used in email links. Defaults to `https://www.aukizan.com` |
@@ -119,7 +121,8 @@ All routes are mounted under `/api`. The full contract is in [`lib/api-spec/open
 
 | Route | Description |
 | --- | --- |
-| `GET /api/healthz` | Health check |
+| `GET /api/healthz` | Whether the API is running |
+| `GET /api/health` | Whether everything the site depends on is working. Read by the monitor |
 | `GET /api/v1/updates` | Paginated feed, filterable by vendor, category and search |
 | `GET /api/v1/updates/:id` | Single update |
 | `GET /api/v1/vendors`, `/vendors/:slug`, `/vendors/counts` | Vendor directory, detail and counts |
@@ -136,6 +139,10 @@ The public read routes need no key. The API key and account preferences routes (
 ## Ingestion
 
 A GitHub Actions workflow (`.github/workflows/ingest.yml`) runs ingestion about every two hours. Vercel Cron starts it at 40 minutes past every second hour, and GitHub's own schedule, at 17 minutes past, is the backup. See [`docs/ingestion-schedule.md`](docs/ingestion-schedule.md). It can also be started by hand from the Actions tab, with the target set to `vendors`, `news` or both. Runs are serialised so two never overlap.
+
+## Monitoring
+
+Vercel Cron checks Aukizan, African News Feed, Product Discovery and Horizon Tuition every 10 minutes and emails the owner when something stops working. A GitHub Actions workflow is the backup. See [`docs/monitoring.md`](docs/monitoring.md).
 
 ## Deployment
 
