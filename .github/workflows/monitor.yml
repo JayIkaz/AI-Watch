@@ -1,0 +1,39 @@
+# Backup for the alerts sent by the API (docs/monitoring.md). It runs the same
+# checks without Vercel or Resend, so it still works when either is down. A
+# failed run makes GitHub email the owner.
+name: Monitor
+
+on:
+  schedule:
+    # GitHub skips many of these: expect a run every few hours.
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_failure:
+        description: "Fail on purpose, to test that GitHub emails you"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Check the four sites
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Run the checks
+        env:
+          TEST_FAILURE: ${{ inputs.test_failure }}
+        run: node lib/monitor/src/run.ts

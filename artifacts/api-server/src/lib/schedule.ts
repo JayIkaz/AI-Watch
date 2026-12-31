@@ -24,6 +24,9 @@ export function ukDate(at: Date): string {
   return `${c.year}-${String(c.month).padStart(2, "0")}-${String(c.day).padStart(2, "0")}`;
 }
 
+// The hour in the UK, 0 to 23.
+export const ukHour = (at: Date): number => ukClock(at).hour;
+
 const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 
 // 1 is Monday, 7 is Sunday.

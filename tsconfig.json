@@ -17,6 +17,9 @@
     },
     {
       "path": "./lib/ingestion"
+    },
+    {
+      "path": "./lib/monitor"
     }
   ]
 }

@@ -281,3 +281,27 @@ export function ingestionAlertEmail(problem: string, lastRun: Date | null): Emai
     html: layout(subject, problem, lastSection(heading("h1", "The update check did not start", 26, 16) + lines.map(line => para(esc(line))).join("")), "Sent to the owner of Aukizan."),
   };
 }
+
+// The wording must be the same every time for the same faults: see monitor.ts.
+export function monitorAlertEmail(problems: { site: string; text: string }[]): EmailMessage {
+  const sites = [...new Set(problems.map((p) => p.site))];
+  const subject = `Alert: problem at ${sites.join(" and ")}`;
+  const lines = problems.map((p) => `${p.site}: ${p.text}`);
+  const after = "This was checked three times before you were told. You get one email a day while it lasts, and another if something else fails. There is no email when it is fixed. What to do for each fault is in docs/monitoring.md in the AI-Watch repository.";
+  return {
+    subject,
+    text: [...lines, after].join("\n\n"),
+    html: layout(subject, lines[0] ?? "", lastSection(heading("h1", subject, 26, 16) + lines.map((line) => para(esc(line))).join("") + para(esc(after), 14, MUTED)), "Sent to the owner of the four sites."),
+  };
+}
+
+export function monitorSummaryEmail(checked: number, notes: { site: string; text: string }[]): EmailMessage {
+  const subject = "Weekly check: all four sites are working";
+  const lines = [`All ${checked} checks passed this morning.`, ...notes.map((n) => `${n.site}: ${n.text}`)];
+  const after = "This email comes every Monday at 9am. If it does not arrive, either a site has a problem or the alerts have stopped.";
+  return {
+    subject,
+    text: [...lines, after].join("\n\n"),
+    html: layout(subject, lines[0] ?? "", lastSection(heading("h1", subject, 26, 16) + lines.map((line) => para(esc(line))).join("") + para(esc(after), 14, MUTED)), "Sent to the owner of the four sites."),
+  };
+}

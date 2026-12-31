@@ -48,6 +48,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Type check
         run: pnpm run typecheck
+      - name: Monitor tests
+        run: pnpm --filter @workspace/monitor run test
       # Only what goes live: the API and the frontend. The design mockups
       # package is not deployed and is not built here.
       - name: Build the API
