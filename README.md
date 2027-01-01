@@ -75,6 +75,8 @@ pnpm --filter @workspace/aiwatch run dev
 | `pnpm --filter @workspace/scripts run seed-regulations` | Seed regulation entries |
 | `pnpm --filter @workspace/scripts run backfill-logos` | Backfill vendor logos |
 
+Page titles, link previews, update pages and the sitemap are explained in [`docs/search-pages.md`](docs/search-pages.md).
+
 Always typecheck from the root. Every package extends `tsconfig.base.json` and uses project references.
 
 ## Environment variables
@@ -123,6 +125,7 @@ All routes are mounted under `/api`. The full contract is in [`lib/api-spec/open
 | --- | --- |
 | `GET /api/healthz` | Whether the API is running |
 | `GET /api/health` | Whether everything the site depends on is working. Read by the monitor |
+| `GET /api/sitemap` | What the site's sitemap lists. For the site only, and may change |
 | `GET /api/v1/updates` | Paginated feed, filterable by vendor, category and search |
 | `GET /api/v1/updates/:id` | Single update |
 | `GET /api/v1/vendors`, `/vendors/:slug`, `/vendors/counts` | Vendor directory, detail and counts |
@@ -147,6 +150,8 @@ Vercel Cron checks Aukizan, African News Feed, Product Discovery and Horizon Tui
 ## Deployment
 
 The frontend and the API are deployed as separate Vercel projects from the same repository. Merging to `master` deploys to production. The API runs as a single serverless function (`artifacts/api-server/api/index.js`) with all paths rewritten to it, in London (`lhr1`), the same region as the database.
+
+The frontend project also runs one function, `artifacts/aiwatch/api/page.js`, for vendor pages, update pages and the sitemap.
 
 The frontend uses Vercel Web Analytics, which must be switched on in the frontend project. It records page paths only, without query strings (see `artifacts/aiwatch/src/components/SiteAnalytics.tsx`).
 

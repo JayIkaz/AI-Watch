@@ -7,6 +7,7 @@ import {
   ChevronDown, ChevronUp, Users
 } from "lucide-react";
 import { cn, decodeHtml, getPublishedDate } from "@/lib/utils";
+import { updatePath } from "@/lib/pageMeta";
 import { useFeedPrefs } from "@/contexts/FeedPrefsContext";
 import { useLikes } from "@/contexts/LikesContext";
 import { useState } from "react";
@@ -15,7 +16,7 @@ interface UpdateCardProps {
   update: Update;
 }
 
-function getCredibilityBadge(update: Update) {
+export function getCredibilityBadge(update: Update) {
   if (update.flaggedForReview) {
     return { label: "Under review", color: "text-amber bg-amber/10 border-amber/20" };
   }
@@ -260,6 +261,15 @@ export function UpdateCard({ update }: UpdateCardProps) {
           >
             <Heart className={cn("w-4 h-4 transition-transform", liked && "fill-current scale-110")} />
           </button>
+
+          {/* The update's own page */}
+          <Link
+            href={updatePath(update)}
+            aria-label={`View update: ${decodeHtml(update.title)}`}
+            className="text-xs font-medium text-muted-foreground hover:text-primary transition-colors px-2.5 py-1.5 rounded-lg ml-0.5"
+          >
+            View update
+          </Link>
 
           {/* Source */}
           {update.sourceUrl && (

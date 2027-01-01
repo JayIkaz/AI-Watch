@@ -7,6 +7,20 @@ are generated from this file.
 
 ## [Unreleased]
 
+## [1.15.0] - 2027-01-01
+
+### Added
+- Every update has its own page, with its full summary, why it matters, the
+  source and more from the same vendor. Use "View update" on any card. You can
+  now share a link to a single update.
+- Every page has its own title and description in browser tabs, search results
+  and link previews. Before, every page showed the same ones.
+- The sitemap lists updates and adds new ones by itself.
+
+### Fixed
+- An address that does not exist now says so to search engines, and the "page
+  not found" page links to the latest updates.
+
 ## [1.14.2] - 2026-12-30
 
 ### Fixed
@@ -283,6 +297,7 @@ are generated from this file.
   requests (#1 to #14).
 
 [Unreleased]: https://github.com/JayIkaz/AI-Watch/compare/v1.14.0...HEAD
+[1.15.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.14.2...v1.15.0
 [1.14.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.13.1...v1.14.0
 [1.13.1]: https://github.com/JayIkaz/AI-Watch/compare/v1.13.0...v1.13.1
 [1.13.0]: https://github.com/JayIkaz/AI-Watch/compare/v1.12.1...v1.13.0

@@ -1,8 +1,12 @@
 {
+  "regions": ["lhr1"],
+  "redirects": [
+    { "source": "/alerts", "destination": "/daily-brief", "permanent": true },
+    { "source": "/updates", "destination": "/feed", "permanent": false }
+  ],
   "rewrites": [
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/sitemap.xml", "destination": "/api/page" },
+    { "source": "/updates/(.*)", "destination": "/api/page" },
+    { "source": "/vendors/(.*)", "destination": "/api/page" }
   ]
 }

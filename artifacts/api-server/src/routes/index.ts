@@ -11,6 +11,7 @@ import likesRouter from "./likes";
 import regulationsRouter from "./regulations";
 import subscribersRouter from "./subscribers";
 import briefRouter from "./brief";
+import sitemapRouter from "./sitemap";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(likesRouter);
 router.use(regulationsRouter);
 router.use(subscribersRouter);
 router.use(briefRouter);
+router.use(sitemapRouter);
 
 export default router;

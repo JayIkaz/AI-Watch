@@ -1,4 +1,4 @@
-import { Redirect, Switch, Route, Router as WouterRouter } from "wouter";
+import { Redirect, Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -12,6 +12,7 @@ import Landing from "./pages/Landing";
 import Feed from "./pages/Feed";
 import Vendors from "./pages/Vendors";
 import VendorDetail from "./pages/VendorDetail";
+import UpdateDetail from "./pages/UpdateDetail";
 import Categories from "./pages/Categories";
 import Settings from "./pages/Settings";
 import News from "./pages/News";
@@ -27,6 +28,10 @@ import Privacy from "./pages/Privacy";
 import Preferences from "./pages/Preferences";
 import { ApproveBrief, ConfirmSubscription, Unsubscribe } from "./pages/SubscriptionLink";
 
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { PAGES } from "@/lib/pageMeta";
+import { loadPageData } from "@/lib/pageData";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -38,7 +43,12 @@ const queryClient = new QueryClient({
   },
 });
 
+loadPageData(queryClient);
+
 function Router() {
+  const [location] = useLocation();
+  // Vendor, update and missing pages set their own.
+  usePageMeta(PAGES.find((p) => p.path === (location.replace(/\/$/, "") || "/")));
   return (
     <Switch>
       <Route path="/" component={Landing} />
@@ -50,6 +60,7 @@ function Router() {
       <Route path="/regulation" component={RegulationPolicy} />
       <Route path="/vendors" component={Vendors} />
       <Route path="/vendors/:slug" component={VendorDetail} />
+      <Route path="/updates/:slug" component={UpdateDetail} />
       <Route path="/categories" component={Categories} />
       <Route path="/news" component={News} />
       <Route path="/liked" component={Liked} />
