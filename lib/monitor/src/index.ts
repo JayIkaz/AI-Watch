@@ -28,6 +28,7 @@ const FORM = 'action="https://api.web3forms.com/submit"';
 export const TARGETS: Target[] = [
   { id: "aukizan-site", site: "Aukizan", what: "The website", url: "https://www.aukizan.com/", contains: 'id="root"' },
   { id: "aukizan-updates", site: "Aukizan", what: "The updates feed", url: `${AUKIZAN_API}/api/v1/updates?limit=1` },
+  { id: "aukizan-pages", site: "Aukizan", what: "The vendor and update pages", url: "https://www.aukizan.com/vendors/openai", contains: "<title>OpenAI updates" },
   { id: "aukizan-health", site: "Aukizan", what: "The health report", url: `${AUKIZAN_API}/api/health`, report: true },
 
   { id: "news-site", site: "African News Feed", what: "The website", url: "https://www.africannewsfeed.news/", contains: 'id="root"' },

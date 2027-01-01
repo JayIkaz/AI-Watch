@@ -5,6 +5,8 @@ import { UpdateCard } from "@/components/UpdateCard";
 import { SkeletonVendorDetailHeader, SkeletonUpdateCard } from "@/components/SkeletonCard";
 import { Cpu, ExternalLink, Activity, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { vendorMeta } from "@/lib/pageMeta";
 
 export default function VendorDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -13,6 +15,8 @@ export default function VendorDetail() {
     { vendor: slug, limit: 50 },
     { query: { queryKey: getListUpdatesQueryKey({ vendor: slug, limit: 50 }), enabled: !!slug } }
   );
+
+  usePageMeta(vendor && vendorMeta(vendor));
 
   if (isLoadingVendor) {
     return (

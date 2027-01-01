@@ -34,6 +34,7 @@ Emails go to `ALERT_TO`, or to `BRIEF_REVIEW_TO` if that is not set.
 |---|---|
 | A website, page or form did not answer or gave an error | Open it. If it is down, look at the latest deployment in Vercel (GitHub Pages for Horizon Tuition) and go back to the previous one |
 | A page loaded without its usual content | The same. For Horizon Tuition's forms, check that the page still sends to Web3Forms |
+| Aukizan: the vendor and update pages gave an error or loaded without their usual content | The frontend project's function logs in Vercel, then `docs/search-pages.md` |
 | The database is not answering | Supabase dashboard: is the project paused, restarting or over a limit? |
 | The sign-in service is not answering | status.supabase.com, then the Supabase dashboard |
 | Aukizan: no check for new updates in 6 hours | The Ingestion workflow in GitHub Actions, then `docs/ingestion-schedule.md` |

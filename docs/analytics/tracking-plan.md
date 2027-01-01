@@ -34,6 +34,7 @@ never entered it.
 Vercel Web Analytics, without cookies. Page paths only.
 From 1.11.0, `/` is the landing page and `/feed` is the main feed. Before that,
 `/` was the main feed, so do not compare the two periods for `/`.
+From 1.15.0, paths that start with `/updates/` show which updates people open.
 
 ## How long data is kept
 Unconfirmed addresses and their events are deleted after 30 days, the next time
