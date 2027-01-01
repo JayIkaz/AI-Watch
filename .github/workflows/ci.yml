@@ -69,7 +69,8 @@ jobs:
       # The same check as for the API bundle, for the function that serves vendor
       # and update pages.
       - name: Load the page function
-        run: node -e "import('./artifacts/aiwatch/api/page.js').then((m) => process.exit(typeof m.default === 'function' ? 0 : 1), (e) => { console.error(e); process.exit(1); })"
+        run: |
+          node -e "import('./artifacts/aiwatch/api/page.js').then((m) => process.exit(typeof m.default === 'function' ? 0 : 1), (e) => { console.error(e); process.exit(1); })"
 
   release:
     name: Release
